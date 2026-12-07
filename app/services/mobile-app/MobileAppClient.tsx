@@ -28,8 +28,7 @@ import {
 } from "@/components/ui/accordion";
 import { CTASection } from "@/components/sections/CTASection";
 import { PricingSection } from "@/components/sections/PricingSection";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
+import { getImgSrc } from "@/lib/utils";
 
 const offerings = [
   { icon: Smartphone, title: "Android Apps", description: "Native Android applications with Material Design and optimal performance." },

@@ -16,7 +16,6 @@ import {
   Loader2,
   CheckCircle2,
   CalendarDays,
-  Globe,
   ChevronDown,
   Coins,
   Bot,
@@ -24,7 +23,7 @@ import {
   Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Footer3DBackground } from "@/components/ui/footer-3d-background";
@@ -83,16 +82,6 @@ const currenciesList: { code: CurrencyType; symbol: string; flag: string; label:
   { code: "AED", symbol: "AED", flag: "🇦🇪", label: "AED" },
 ];
 
-const languagesList = [
-  { code: "en-US", name: "English (US)", flag: "🇺🇸" },
-  { code: "en-UK", name: "English (UK)", flag: "🇬🇧" },
-  { code: "en-IN", name: "English (IN)", flag: "🇮🇳" },
-  { code: "hi-IN", name: "Hindi (हिन्दी)", flag: "🇮🇳" },
-  { code: "es-ES", name: "Español", flag: "🇪🇸" },
-  { code: "fr-FR", name: "Français", flag: "🇫🇷" },
-  { code: "de-DE", name: "Deutsch", flag: "🇩🇪" },
-];
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -127,8 +116,6 @@ export const Footer = () => {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
-  const [selectedLang, setSelectedLang] = useState("en-US");
-  const [isLangOpen, setIsLangOpen] = useState(false);
   const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
 
   const newsletterRef = useRef<HTMLDivElement>(null);
@@ -136,24 +123,7 @@ export const Footer = () => {
   const newsletterInView = useInView(newsletterRef, { once: true, amount: 0.3 });
   const mainInView = useInView(mainRef, { once: true, amount: 0.1 });
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("itoby-language");
-      if (savedLang) setSelectedLang(savedLang);
-    }
-  }, []);
-
   const activeCurrency = currenciesList.find((c) => c.code === currency) || currenciesList[0];
-  const activeLang = languagesList.find((l) => l.code === selectedLang) || languagesList[0];
-
-  const handleLangChange = (code: string) => {
-    setSelectedLang(code);
-    setIsLangOpen(false);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("itoby-language", code);
-      toast.success(`Language set to ${languagesList.find((l) => l.code === code)?.name}`);
-    }
-  };
 
   return (
     <footer className="relative bg-card border-t border-border overflow-hidden text-foreground">
@@ -469,7 +439,7 @@ export const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Bar with Currency & Language Selectors */}
+      {/* Bottom Bar with Currency Selector */}
       <div className="border-t border-border py-6 relative bg-background/50 backdrop-blur-md">
         <div className="container-wide flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-muted-foreground">
           <p className="text-center md:text-left">
@@ -492,7 +462,6 @@ export const Footer = () => {
               <button
                 onClick={() => {
                   setIsCurrencyOpen(!isCurrencyOpen);
-                  setIsLangOpen(false);
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/80 bg-secondary/80 hover:border-primary/60 hover:bg-secondary transition-all text-xs font-bold text-foreground cursor-pointer shadow-sm"
               >
@@ -529,53 +498,6 @@ export const Footer = () => {
                         >
                           <span>
                             {cur.flag} {cur.label}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Footer Language Selector */}
-            <div className="relative">
-              <button
-                onClick={() => {
-                  setIsLangOpen(!isLangOpen);
-                  setIsCurrencyOpen(false);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/80 bg-secondary/80 hover:border-primary/60 hover:bg-secondary transition-all text-xs font-bold text-foreground cursor-pointer shadow-sm"
-              >
-                <Globe size={13} className="text-primary" />
-                <span>
-                  {activeLang.flag} {activeLang.name}
-                </span>
-                <ChevronDown size={12} className={`transition-transform ${isLangOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              <AnimatePresence>
-                {isLangOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute bottom-full right-0 mb-2 z-50 w-48 rounded-2xl border border-border/80 bg-card/95 backdrop-blur-xl shadow-2xl p-1.5"
-                  >
-                    <div className="text-[10px] font-bold text-muted-foreground uppercase px-2.5 py-1">Select Language</div>
-                    <div className="space-y-0.5 max-h-48 overflow-y-auto custom-scrollbar">
-                      {languagesList.map((lang) => (
-                        <button
-                          key={lang.code}
-                          onClick={() => handleLangChange(lang.code)}
-                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                            selectedLang === lang.code
-                              ? "bg-primary text-primary-foreground font-bold"
-                              : "hover:bg-secondary text-foreground"
-                          }`}
-                        >
-                          <span>
-                            {lang.flag} {lang.name}
                           </span>
                         </button>
                       ))}

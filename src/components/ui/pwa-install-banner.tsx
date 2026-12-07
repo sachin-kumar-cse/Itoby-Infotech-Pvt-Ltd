@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, X, Smartphone, Zap } from "lucide-react";
@@ -21,7 +23,6 @@ export const PWAInstallBanner = () => {
     try {
       if (window.self !== window.top) return;
     } catch { return; }
-    if (window.location.hostname.includes("id-preview--") || window.location.hostname.includes("lovableproject.com")) return;
 
     // Check if already installed
     if (window.matchMedia("(display-mode: standalone)").matches) {
@@ -33,20 +34,29 @@ export const PWAInstallBanner = () => {
     const dismissed = localStorage.getItem(DISMISS_KEY);
     if (dismissed && Date.now() - parseInt(dismissed) < DISMISS_DURATION) return;
 
+    let showTimer: ReturnType<typeof setTimeout> | null = null;
+
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
       // Show after 30 seconds of browsing
-      setTimeout(() => setShow(true), 30000);
+      if (showTimer) clearTimeout(showTimer);
+      showTimer = setTimeout(() => setShow(true), 30000);
+    };
+
+    const handleAppInstalled = () => {
+      setIsInstalled(true);
+      setShow(false);
     };
 
     window.addEventListener("beforeinstallprompt", handler);
-    window.addEventListener("appinstalled", () => {
-      setIsInstalled(true);
-      setShow(false);
-    });
+    window.addEventListener("appinstalled", handleAppInstalled);
 
-    return () => window.removeEventListener("beforeinstallprompt", handler);
+    return () => {
+      if (showTimer) clearTimeout(showTimer);
+      window.removeEventListener("beforeinstallprompt", handler);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
   }, []);
 
   const handleInstall = async () => {
@@ -65,19 +75,19 @@ export const PWAInstallBanner = () => {
     localStorage.setItem(DISMISS_KEY, Date.now().toString());
   };
 
-  if (isInstalled || !show) return null;
-
   return (
     <AnimatePresence>
+      {!isInstalled && show && (
       <motion.div
-        initial={{ y: 100, opacity: 0 }}
+        initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 100, opacity: 0 }}
+        exit={{ y: 24, opacity: 0 }}
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
-        className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[400px] z-[55] rounded-2xl border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl shadow-primary/10 p-4"
+        className="fixed top-20 left-4 right-4 sm:top-auto sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-[400px] z-[45] rounded-2xl border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl shadow-primary/10 p-4"
       >
         <button
           onClick={handleDismiss}
+          aria-label="Dismiss install banner"
           className="absolute top-3 right-3 w-6 h-6 rounded-full bg-secondary/80 flex items-center justify-center hover:bg-secondary transition-colors"
         >
           <X className="w-3.5 h-3.5 text-muted-foreground" />
@@ -114,6 +124,7 @@ export const PWAInstallBanner = () => {
           </div>
         </div>
       </motion.div>
+      )}
     </AnimatePresence>
   );
 };

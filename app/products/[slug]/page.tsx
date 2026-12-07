@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { productsList } from "@/data/productsData";
 import ProductSlugClient from "./ProductSlugClient";
 
@@ -43,5 +44,9 @@ export async function generateStaticParams() {
 
 export default async function ProductSlugPage({ params }: Props) {
   const { slug } = await params;
+  const product = productsList.find((p) => p.slug === slug);
+  if (!product) {
+    notFound();
+  }
   return <ProductSlugClient slug={slug} />;
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { caseStudiesList } from "@/data/caseStudiesData";
 import CaseStudySlugClient from "./CaseStudySlugClient";
 
@@ -43,5 +44,9 @@ export async function generateStaticParams() {
 
 export default async function CaseStudySlugPage({ params }: Props) {
   const { slug } = await params;
+  const caseStudy = caseStudiesList.find((cs) => cs.slug === slug);
+  if (!caseStudy) {
+    notFound();
+  }
   return <CaseStudySlugClient slug={slug} />;
 }

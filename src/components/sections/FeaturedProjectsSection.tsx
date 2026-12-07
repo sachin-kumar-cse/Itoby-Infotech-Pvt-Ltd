@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { Sparkles, ExternalLink, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getImgSrc } from "@/lib/utils";
 
 // 8 Verified Real Project Screenshots (Exact Sequence Requested by User)
 import iiplBillingImage from "@/assets/portfolio/iipl-billing.webp";
@@ -22,8 +23,6 @@ import jetsetterssImage from "@/assets/portfolio/jetsetterss-travel.webp";
 import rainfraRealImage from "@/assets/portfolio/rainfra-studio-real.webp";
 import juxtudioRealImage from "@/assets/portfolio/juxtudio-interior.webp";
 import solidedgeRealImage from "@/assets/portfolio/solidedge-construction-real.webp";
-
-const getImgSrc = (img: any) => (typeof img === "string" ? img : img?.src || img);
 
 export interface Project {
   slug: string;
@@ -211,15 +210,15 @@ const VyntraTunnelCard = ({
         {/* Caption Bar */}
         <div className="flex items-center justify-between gap-4 pt-2 px-1 pb-1">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-primary dark:text-cyan-400 mb-1">
+            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-primary mb-1">
               {project.meta}
             </p>
-            <h3 className="font-heading font-semibold text-lg xl:text-xl text-card-foreground tracking-tight group-hover:text-primary dark:group-hover:text-cyan-300 transition-colors">
+            <h3 className="font-heading font-semibold text-lg xl:text-xl text-card-foreground tracking-tight group-hover:text-primary transition-colors">
               {project.title}
             </h3>
           </div>
 
-          <span className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-cyan-400 group-hover:text-foreground group-hover:translate-x-1 transition-all duration-300">
+          <span className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-foreground group-hover:translate-x-1 transition-all duration-300">
             <span>View</span>
             <span className="text-base">&rarr;</span>
           </span>
@@ -310,8 +309,8 @@ export const FeaturedProjectsSection = () => {
              =================================================================== */}
           <div className="absolute top-12 xl:top-16 left-8 xl:left-16 z-20 pointer-events-none max-w-lg">
             {/* Pill: Selected Work */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 dark:bg-cyan-500/10 border border-primary/25 dark:border-cyan-500/30 text-primary dark:text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2.5 shadow-[0_0_20px_hsl(var(--primary)/0.2)] dark:shadow-[0_0_20px_rgba(6,182,212,0.25)] pointer-events-auto">
-              <Sparkles size={12} className="text-primary dark:text-cyan-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider mb-2.5 shadow-[0_0_20px_hsl(var(--primary)/0.2)] pointer-events-auto">
+              <Sparkles size={12} className="text-primary animate-pulse" />
               <span>Selected Work</span>
             </div>
 
@@ -321,7 +320,7 @@ export const FeaturedProjectsSection = () => {
             </h2>
 
             {/* Dynamic Real-Time Counter (01 / 08) */}
-            <p className="mt-2 font-heading text-xl sm:text-2xl font-bold text-primary dark:text-cyan-400/90 tracking-wider">
+            <p className="mt-2 font-heading text-xl sm:text-2xl font-bold text-primary/90 tracking-wider">
               {activeCounter}
             </p>
 

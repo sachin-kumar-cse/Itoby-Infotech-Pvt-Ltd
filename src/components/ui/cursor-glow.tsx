@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect } from "react";
 
@@ -32,7 +34,7 @@ export const CursorGlow = () => {
           x: cursorXSpring,
           y: cursorYSpring,
           background:
-            "radial-gradient(circle, hsl(75 100% 50% / 0.06) 0%, transparent 70%)",
+            "radial-gradient(circle, hsl(var(--primary) / 0.06) 0%, transparent 70%)",
         }}
       />
     </motion.div>

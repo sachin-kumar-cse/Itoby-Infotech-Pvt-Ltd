@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useState } from "react";
@@ -24,7 +26,7 @@ export const BackToTop = () => {
           whileHover={{ scale: 1.1, y: -3 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg hover:shadow-[0_0_30px_hsl(75_100%_50%/0.5)] transition-shadow"
+          className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg hover:shadow-[0_0_30px_hsl(var(--primary)/0.5)] transition-shadow"
           aria-label="Back to top"
         >
           <ArrowUp className="text-primary-foreground" size={22} />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 
 export interface AccentPreset {
   id: string;
@@ -10,11 +10,13 @@ export interface AccentPreset {
     hsl: string;
     gradientEnd: string;
     glowSecondary: string;
+    foreground?: string;
   };
   light: {
     hsl: string;
     gradientEnd: string;
     glowSecondary: string;
+    foreground?: string;
   };
 }
 
@@ -93,6 +95,7 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       hsl: "38 100% 50%",
       gradientEnd: "24 90% 44%", // Deep Warm Bronze
       glowSecondary: "42 95% 58%",
+      foreground: "222 47% 11%", // Dark slate ink for WCAG contrast on bright amber
     },
     light: {
       hsl: "35 90% 34%",
@@ -102,17 +105,36 @@ export const ACCENT_PRESETS: AccentPreset[] = [
   },
 ];
 
-export const useThemeAccent = () => {
+interface ThemeAccentContextValue {
+  activeAccent: AccentPreset;
+  setAccent: (preset: AccentPreset) => void;
+  presets: AccentPreset[];
+}
+
+const ThemeAccentContext = createContext<ThemeAccentContextValue | null>(null);
+
+const resolveSavedAccent = (): AccentPreset => {
+  if (typeof window === "undefined") return ACCENT_PRESETS[0];
+  const saved = localStorage.getItem("itoby-theme-accent");
+  if (saved) {
+    const found = ACCENT_PRESETS.find((p) => p.id === saved);
+    if (found) return found;
+  }
+  localStorage.setItem("itoby-theme-accent", ACCENT_PRESETS[0].id);
+  return ACCENT_PRESETS[0];
+};
+
+const useThemeAccentState = (): ThemeAccentContextValue => {
   const [activeAccent, setActiveAccent] = useState<AccentPreset>(ACCENT_PRESETS[0]);
 
-  const applyAccent = (preset: AccentPreset) => {
+  const applyAccent = useCallback((preset: AccentPreset) => {
     setActiveAccent(preset);
     if (typeof window !== "undefined") {
       localStorage.setItem("itoby-theme-accent", preset.id);
 
       const isLight = document.documentElement.classList.contains("light");
       const config = isLight ? preset.light : preset.dark;
-      const effectiveForeground = isLight ? "0 0% 100%" : "0 0% 100%";
+      const effectiveForeground = config.foreground ?? "0 0% 100%";
 
       const root = document.documentElement;
       root.style.setProperty("--primary", config.hsl);
@@ -135,37 +157,16 @@ export const useThemeAccent = () => {
         })
       );
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const saved = localStorage.getItem("itoby-theme-accent");
-    let currentPreset = ACCENT_PRESETS[0];
-    if (saved) {
-      const found = ACCENT_PRESETS.find((p) => p.id === saved);
-      if (found) {
-        currentPreset = found;
-      } else {
-        // If an old deleted preset (e.g. lime/fuchsia) was cached, reset to Royal Blue
-        currentPreset = ACCENT_PRESETS[0];
-        localStorage.setItem("itoby-theme-accent", currentPreset.id);
-      }
-    } else {
-      localStorage.setItem("itoby-theme-accent", currentPreset.id);
-    }
-
-    applyAccent(currentPreset);
+    applyAccent(resolveSavedAccent());
 
     // Watch for theme toggles (dark <-> light) and immediately update CSS variables
     const observer = new MutationObserver(() => {
-      const latestSaved = localStorage.getItem("itoby-theme-accent");
-      let latestPreset = ACCENT_PRESETS[0];
-      if (latestSaved) {
-        const found = ACCENT_PRESETS.find((p) => p.id === latestSaved);
-        if (found) latestPreset = found;
-      }
-      applyAccent(latestPreset);
+      applyAccent(resolveSavedAccent());
     });
 
     observer.observe(document.documentElement, {
@@ -174,11 +175,28 @@ export const useThemeAccent = () => {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [applyAccent]);
 
   return {
     activeAccent,
     setAccent: applyAccent,
     presets: ACCENT_PRESETS,
   };
+};
+
+export const ThemeAccentProvider = ({ children }: { children: React.ReactNode }) => {
+  const value = useThemeAccentState();
+  return React.createElement(ThemeAccentContext.Provider, { value }, children);
+};
+
+export const useThemeAccent = (): ThemeAccentContextValue => {
+  const ctx = useContext(ThemeAccentContext);
+  if (!ctx) {
+    return {
+      activeAccent: ACCENT_PRESETS[0],
+      setAccent: () => {},
+      presets: ACCENT_PRESETS,
+    };
+  }
+  return ctx;
 };

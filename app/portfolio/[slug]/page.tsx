@@ -10,6 +10,18 @@ const metadataMap: Record<string, { title: string; description: string }> = {
     title: "Easy2Buy Retail POS & E-Commerce Case Study | Itoby Infotech",
     description: "Case study on building Easy2Buy omnichannel e-commerce platform and cloud POS integration using Next.js and Stripe.",
   },
+  "iipl-billing": {
+    title: "IIPL Billing SaaS & GST ERP Case Study | Itoby Infotech",
+    description: "Case study on IIPL Billing SaaS, a high-velocity GST invoicing ERP with automated tax splits and real-time inventory synchronization.",
+  },
+  "iipl-cashmemo": {
+    title: "IIPL Cashmemo Digital Receipt SaaS Case Study | Itoby Infotech",
+    description: "Case study on IIPL Cashmemo, a digital cash memo and POS receipt generator with thermal print and WhatsApp PDF sharing.",
+  },
+  "jetsetterss-travel": {
+    title: "Jetsetterss Travel Flight & Cruise Portal Case Study | Itoby Infotech",
+    description: "Case study on Jetsetterss Travel luxury booking portal featuring global flight search, cruise packages, and multi-currency pricing.",
+  },
   juxtudio: {
     title: "Juxtudio Architecture Design Portfolio Case Study | Itoby Infotech",
     description: "Case study on Juxtudio architecture portfolio web application built with React, 3D rendering, and booking automation.",

@@ -27,8 +27,7 @@ import {
 } from "@/components/ui/accordion";
 import { CTASection } from "@/components/sections/CTASection";
 import { PricingSection } from "@/components/sections/PricingSection";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
+import { getImgSrc } from "@/lib/utils";
 
 const offerings = [
   { icon: Palette, title: "UI/UX Design", description: "Beautiful, intuitive interfaces that delight users and drive engagement." },

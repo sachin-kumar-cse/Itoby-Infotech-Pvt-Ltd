@@ -37,79 +37,43 @@ interface IndustryTheme {
 }
 
 const getIndustryTheme = (index: number): IndustryTheme => {
-  switch (index % 8) {
-    case 0: // Electric Studio Purple
+  switch (index % 4) {
+    case 0: // Brand Primary Featured Card
       return {
-        cardBg: "bg-[#6339F4] text-white border-white/10",
-        iconBg: "bg-white/15 text-white border-white/20",
-        pillBg: "bg-white/20 text-white border-white/20 font-bold",
-        arrowBtn: "bg-white text-[#6339F4] group-hover:bg-white/90",
-        titleColor: "text-white",
-        shadow: "hover:shadow-[0_20px_45px_rgba(99,57,244,0.35)]",
+        cardBg: "bg-primary text-primary-foreground border-primary/30",
+        iconBg: "bg-primary-foreground/15 text-primary-foreground border-primary-foreground/20",
+        pillBg: "bg-primary-foreground/15 text-primary-foreground border-primary-foreground/20 font-bold",
+        arrowBtn: "bg-primary-foreground text-primary group-hover:opacity-90",
+        titleColor: "text-primary-foreground",
+        shadow: "hover:shadow-[0_20px_45px_hsl(var(--primary)/0.28)]",
       };
-    case 1: // Electric Lime
+    case 1: // Executive Surface - Primary Accent
       return {
-        cardBg: "bg-[#B8F625] text-slate-950 border-black/10",
-        iconBg: "bg-black/10 text-black border-black/15",
-        pillBg: "bg-black/10 text-black border-black/15 font-extrabold",
-        arrowBtn: "bg-black text-[#B8F625] group-hover:bg-black/90",
-        titleColor: "text-slate-950",
-        shadow: "hover:shadow-[0_20px_45px_rgba(184,246,37,0.3)]",
+        cardBg: "bg-card/95 dark:bg-[#1C1C1C] text-foreground border-border/80 dark:border-white/[0.08] hover:border-primary/40",
+        iconBg: "bg-primary/10 text-primary border-primary/20",
+        pillBg: "bg-secondary/80 text-muted-foreground border-border/60 font-semibold",
+        arrowBtn: "bg-primary text-primary-foreground",
+        titleColor: "text-foreground",
+        shadow: "hover:shadow-[0_20px_45px_hsl(var(--primary)/0.14)]",
       };
-    case 2: // Crisp Pure White
+    case 2: // Executive Surface - Slate Indigo Accent
       return {
-        cardBg: "bg-white text-slate-900 border-slate-200/90 shadow-xl",
-        iconBg: "bg-emerald-50 text-emerald-600 border-emerald-200/80",
-        pillBg: "bg-slate-100 text-slate-700 border-slate-200/80 font-bold",
-        arrowBtn: "bg-slate-900 text-white group-hover:bg-slate-800",
-        titleColor: "text-slate-950",
-        shadow: "hover:shadow-[0_20px_45px_rgba(0,0,0,0.12)]",
+        cardBg: "bg-card/95 dark:bg-[#1C1C1C] text-foreground border-border/80 dark:border-white/[0.08] hover:border-indigo-500/40",
+        iconBg: "bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border-indigo-500/20",
+        pillBg: "bg-secondary/80 text-muted-foreground border-border/60 font-semibold",
+        arrowBtn: "bg-foreground text-background group-hover:bg-primary group-hover:text-primary-foreground",
+        titleColor: "text-foreground",
+        shadow: "hover:shadow-[0_20px_45px_rgba(99,102,241,0.12)]",
       };
-    case 3: // Cobalt Blue
-      return {
-        cardBg: "bg-[#2563EB] text-white border-white/10",
-        iconBg: "bg-white/15 text-white border-white/20",
-        pillBg: "bg-white/20 text-white border-white/20 font-bold",
-        arrowBtn: "bg-white text-[#2563EB] group-hover:bg-white/90",
-        titleColor: "text-white",
-        shadow: "hover:shadow-[0_20px_45px_rgba(37,99,235,0.35)]",
-      };
-    case 4: // Cyber Carbon / Obsidian
-      return {
-        cardBg: "bg-[#0E131F] text-white border-cyan-500/20",
-        iconBg: "bg-cyan-500/15 text-cyan-400 border-cyan-500/25",
-        pillBg: "bg-white/10 text-cyan-300 border-cyan-500/20 font-bold",
-        arrowBtn: "bg-cyan-400 text-slate-950 group-hover:bg-cyan-300",
-        titleColor: "text-white",
-        shadow: "hover:shadow-[0_20px_45px_rgba(6,182,212,0.25)]",
-      };
-    case 5: // Mint Teal
-      return {
-        cardBg: "bg-[#0D9488] text-white border-white/10",
-        iconBg: "bg-white/15 text-white border-white/20",
-        pillBg: "bg-white/20 text-white border-white/20 font-bold",
-        arrowBtn: "bg-white text-[#0D9488] group-hover:bg-white/90",
-        titleColor: "text-white",
-        shadow: "hover:shadow-[0_20px_45px_rgba(13,148,136,0.35)]",
-      };
-    case 6: // Sunset Electric Coral
-      return {
-        cardBg: "bg-[#FF5C38] text-white border-white/10",
-        iconBg: "bg-white/15 text-white border-white/20",
-        pillBg: "bg-white/20 text-white border-white/20 font-bold",
-        arrowBtn: "bg-white text-[#FF5C38] group-hover:bg-white/90",
-        titleColor: "text-white",
-        shadow: "hover:shadow-[0_20px_45px_rgba(255,92,56,0.35)]",
-      };
-    case 7: // Crisp Pure White (Real Estate)
+    case 3: // Executive Surface - Sapphire Accent
     default:
       return {
-        cardBg: "bg-white text-slate-900 border-slate-200/90 shadow-xl",
-        iconBg: "bg-amber-50 text-amber-600 border-amber-200/80",
-        pillBg: "bg-slate-100 text-slate-700 border-slate-200/80 font-bold",
-        arrowBtn: "bg-slate-900 text-white group-hover:bg-slate-800",
-        titleColor: "text-slate-950",
-        shadow: "hover:shadow-[0_20px_45px_rgba(0,0,0,0.12)]",
+        cardBg: "bg-card/95 dark:bg-[#1C1C1C] text-foreground border-border/80 dark:border-white/[0.08] hover:border-sky-500/40",
+        iconBg: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+        pillBg: "bg-secondary/80 text-muted-foreground border-border/60 font-semibold",
+        arrowBtn: "bg-foreground text-background group-hover:bg-primary group-hover:text-primary-foreground",
+        titleColor: "text-foreground",
+        shadow: "hover:shadow-[0_20px_45px_rgba(14,165,233,0.12)]",
       };
   }
 };

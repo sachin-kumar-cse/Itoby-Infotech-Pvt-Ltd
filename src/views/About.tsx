@@ -101,7 +101,7 @@ const About = () => {
               <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 rounded-3xl blur-2xl" />
               <div className="relative rounded-2xl overflow-hidden border border-border/50">
                 <img
-                  src={typeof aboutTeam === "string" ? aboutTeam : (aboutTeam as any)?.src}
+                  src={typeof aboutTeam === "string" ? aboutTeam : (aboutTeam as { src?: string })?.src}
                   alt="Itoby Infotech team"
                   className="w-full"
                 />

@@ -1,15 +1,22 @@
+"use client";
+
 import { useEffect, useRef } from "react";
+import { observeCanvasVisibility, observePrimaryHsl } from "@/lib/canvasTheme";
 
 export const Footer3DBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isActive = true;
+    let primaryHsl = "218 100% 46%";
     let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.clientHeight || 450);
 
@@ -66,10 +73,7 @@ export const Footer3DBackground = () => {
         ctx.beginPath();
         ctx.arc(projX, projY, drawRadius, 0, Math.PI * 2);
         ctx.fillStyle = `hsl(${primaryHsl} / ${currentAlpha})`;
-        ctx.shadowBlur = 12 * scale;
-        ctx.shadowColor = `hsl(${primaryHsl} / 0.6)`;
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
     }
 
@@ -88,13 +92,20 @@ export const Footer3DBackground = () => {
       height = canvas.height = canvas.parentElement.clientHeight;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const stopThemeObserver = observePrimaryHsl((hsl) => {
+      primaryHsl = hsl;
+    });
 
     const render = () => {
+      if (!isActive) {
+        animationFrameId = 0;
+        return;
+      }
       time += 0.02;
       ctx.clearRect(0, 0, width, height);
-      const primaryHsl = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "75 100% 50%";
 
       // Perspective Grid Drawing
       const horizonY = height * 0.2;
@@ -157,12 +168,21 @@ export const Footer3DBackground = () => {
       animationFrameId = requestAnimationFrame(render);
     };
 
+    const stopVisObserver = observeCanvasVisibility(canvas, (visible) => {
+      isActive = visible;
+      if (visible && !animationFrameId) {
+        render();
+      }
+    });
+
     render();
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stopThemeObserver();
+      stopVisObserver();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

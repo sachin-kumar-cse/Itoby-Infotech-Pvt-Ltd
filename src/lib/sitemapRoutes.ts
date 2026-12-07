@@ -32,6 +32,9 @@ const STATIC_ROUTES = [
   "/services/microsoft-365",
   "/portfolio",
   "/portfolio/easy2buy",
+  "/portfolio/iipl-billing",
+  "/portfolio/iipl-cashmemo",
+  "/portfolio/jetsetterss-travel",
   "/portfolio/juxtudio",
   "/portfolio/kaspereye-security",
   "/portfolio/rainfra-studio",
@@ -69,6 +72,9 @@ const HUB_DATA_FILES: Record<string, string> = {
 
 const PORTFOLIO_VIEWS: Record<string, string> = {
   easy2buy: "Easy2Buy",
+  "iipl-billing": "IIPLBilling",
+  "iipl-cashmemo": "IIPLCashmemo",
+  "jetsetterss-travel": "JetsetterssTravel",
   juxtudio: "Juxtudio",
   "kaspereye-security": "KaspereyeSecurity",
   "rainfra-studio": "RainfraStudio",

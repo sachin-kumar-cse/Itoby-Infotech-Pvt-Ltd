@@ -3,7 +3,6 @@
 import { ReactNode, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { AnimatePresence } from "framer-motion";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
@@ -12,7 +11,6 @@ import { CursorGlow } from "@/components/ui/cursor-glow";
 import { CyberCursorTrail } from "@/components/ui/cyber-cursor-trail";
 import { PageTransition } from "@/components/ui/page-transition";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { usePageTracking } from "@/hooks/usePageTracking";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { usePerformanceMonitoring } from "@/hooks/usePerformanceMonitoring";
 
@@ -30,7 +28,6 @@ export const Layout = ({ children }: LayoutProps) => {
   const pathname = usePathname();
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
-  usePageTracking();
   useKeyboardShortcuts();
   usePerformanceMonitoring();
 
@@ -60,9 +57,7 @@ export const Layout = ({ children }: LayoutProps) => {
       <CyberCursorTrail />
       <Header onOpenSearch={() => setIsCommandOpen(true)} />
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <PageTransition key={pathname}>{children}</PageTransition>
-        </AnimatePresence>
+        <PageTransition key={pathname}>{children}</PageTransition>
       </main>
       <Footer />
       <WhatsAppButton />

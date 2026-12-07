@@ -69,7 +69,7 @@ export const WhyChooseUsSection = () => {
             {/* Tags & Description */}
             <div className="relative z-10 max-w-md mt-auto pt-8">
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                {["UI/UX", "Web design", "Packaging", "Motion", "3D models"].map((tag) => (
+                {["LLM Agents", "RAG Pipelines", "Workflow AI", "Automation", "Predictive ML"].map((tag) => (
                   <span
                     key={tag}
                     className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-neutral-400/50 dark:border-white/20 text-neutral-800 dark:text-white/90 bg-neutral-200/40 dark:bg-white/5 backdrop-blur-sm group-hover:border-neutral-900/60 dark:group-hover:border-white/40 hover:!bg-neutral-900 hover:!text-white dark:hover:!bg-white dark:hover:!text-black transition-all duration-300 cursor-default select-none"
@@ -84,7 +84,7 @@ export const WhyChooseUsSection = () => {
             </div>
           </motion.div>
 
-          {/* Card 2: Fintech (Top Right - Electric Lime) */}
+          {/* Card 2: Fintech (Top Right - Executive Sapphire Tint) */}
           <motion.div
             custom={1}
             variants={fadeUp}
@@ -93,7 +93,7 @@ export const WhyChooseUsSection = () => {
             viewport={{ once: true }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.3 }}
-            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#DDF160] border border-[#DDF160]/40 flex flex-col justify-end overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#DDF160]/20 transition-all duration-500"
+            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#EEF3FF] dark:bg-[#182136] border border-primary/20 dark:border-primary/25 flex flex-col justify-end overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/15 transition-all duration-500"
           >
             {/* 3D Geodesic Sphere Illustration */}
             <div className="absolute -top-14 -right-12 sm:-top-16 sm:-right-10 w-[240px] sm:w-[280px] lg:w-[310px] pointer-events-none select-none z-0">
@@ -109,28 +109,28 @@ export const WhyChooseUsSection = () => {
 
             {/* Bottom Content */}
             <div className="relative z-10 mt-auto pt-24">
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#121212] leading-tight mb-5">
+              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight mb-5">
                 Fintech
               </h3>
 
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                {["Frontend", "Interactions", "Backend"].map((tag) => (
+                {["Billing ERP", "GST Ledgers", "Payment APIs"].map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-[#121212]/30 text-[#121212] bg-[#121212]/5 hover:!bg-[#121212] hover:!text-[#DDF160] hover:!border-[#121212] transition-all duration-300 cursor-default select-none"
+                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-primary/25 dark:border-primary/35 text-primary dark:text-white/90 bg-primary/10 dark:bg-primary/15 hover:!bg-primary hover:!text-primary-foreground hover:!border-primary transition-all duration-300 cursor-default select-none"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <p className="text-[#121212]/80 text-sm sm:text-[15px] leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-300 text-sm sm:text-[15px] leading-relaxed">
                 Innovative financial solutions, from digital banking to payment processing and investment platforms.
               </p>
             </div>
           </motion.div>
 
-          {/* Card 3: Blockchain (Bottom Left - Lavender / Soft Purple) */}
+          {/* Card 3: Blockchain (Bottom Left - Brand Primary Accent) */}
           <motion.div
             custom={2}
             variants={fadeUp}
@@ -139,26 +139,26 @@ export const WhyChooseUsSection = () => {
             viewport={{ once: true }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.3 }}
-            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#9F8BE7] border border-[#9F8BE7]/40 flex flex-col justify-start overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#9F8BE7]/20 transition-all duration-500"
+            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-primary border border-primary/40 flex flex-col justify-start overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/25 transition-all duration-500"
           >
             {/* Top Content */}
             <div className="relative z-10">
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-white leading-tight mb-5">
+              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-primary-foreground leading-tight mb-5">
                 Blockchain
               </h3>
 
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                {["Strategy", "Social media", "SEO"].map((tag) => (
+                {["Smart Contracts", "Web3 Auth", "Audit Trails"].map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-white/40 text-white bg-white/10 hover:!bg-white hover:!text-[#9F8BE7] hover:!border-white transition-all duration-300 cursor-default select-none"
+                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-primary-foreground/35 text-primary-foreground bg-primary-foreground/10 hover:!bg-primary-foreground hover:!text-primary hover:!border-primary-foreground transition-all duration-300 cursor-default select-none"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <p className="text-white/90 text-sm sm:text-[15px] leading-relaxed">
+              <p className="text-primary-foreground/90 text-sm sm:text-[15px] leading-relaxed">
                 Secure and transparent decentralized applications, including smart contracts and cryptocurrencies.
               </p>
             </div>
@@ -176,7 +176,7 @@ export const WhyChooseUsSection = () => {
             </div>
           </motion.div>
 
-          {/* Card 4: Cybersecurity (Bottom Center - Crisp White) */}
+          {/* Card 4: Cybersecurity (Bottom Center - Adaptive Theme Surface) */}
           <motion.div
             custom={3}
             variants={fadeUp}
@@ -185,26 +185,26 @@ export const WhyChooseUsSection = () => {
             viewport={{ once: true }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.3 }}
-            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#FFFFFF] border border-neutral-200/80 flex flex-col justify-start overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500"
+            className="group relative col-span-1 md:col-span-1 lg:col-span-1 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#F4F6F8] dark:bg-[#1C1C1C] border border-neutral-200/80 dark:border-white/[0.08] flex flex-col justify-start overflow-hidden shadow-sm hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500"
           >
             {/* Top Content */}
             <div className="relative z-10">
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#121212] leading-tight mb-5">
+              <h3 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight mb-5">
                 Cybersecurity
               </h3>
 
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                {["Brand strategy", "Logo design", "Guidelines"].map((tag) => (
+                {["Zero-Trust Auth", "OWASP Audits", "Encryption"].map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-[#121212]/30 text-[#121212] bg-[#121212]/5 hover:!bg-[#121212] hover:!text-white hover:!border-[#121212] transition-all duration-300 cursor-default select-none"
+                    className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-neutral-400/50 dark:border-white/20 text-neutral-800 dark:text-white/90 bg-neutral-200/40 dark:bg-white/5 backdrop-blur-sm group-hover:border-neutral-900/60 dark:group-hover:border-white/40 hover:!bg-neutral-900 hover:!text-white dark:hover:!bg-white dark:hover:!text-black transition-all duration-300 cursor-default select-none"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <p className="text-neutral-700 text-sm sm:text-[15px] leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-[15px] leading-relaxed">
                 Advanced threat detection, encryption solutions, and secure data protection.
               </p>
             </div>
@@ -250,7 +250,7 @@ export const WhyChooseUsSection = () => {
               </h3>
 
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                {["E-Commerce", "Maintenance", "Support"].map((tag) => (
+                {["3D WebGL", "Multiplayer", "Optimization"].map((tag) => (
                   <span
                     key={tag}
                     className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide border border-neutral-400/50 dark:border-white/20 text-neutral-800 dark:text-white/90 bg-neutral-200/40 dark:bg-white/5 backdrop-blur-sm group-hover:border-neutral-900/60 dark:group-hover:border-white/40 hover:!bg-neutral-900 hover:!text-white dark:hover:!bg-white dark:hover:!text-black transition-all duration-300 cursor-default select-none"

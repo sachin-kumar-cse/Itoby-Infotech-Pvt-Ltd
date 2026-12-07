@@ -10,9 +10,8 @@ import { TechStackSection } from "@/components/sections/TechStackSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { PageHeroBanner } from "@/components/ui/page-hero-banner";
 import { Floating3DBubbles } from "@/components/ui/floating-3d-bubbles";
+import { getImgSrc } from "@/lib/utils";
 import aboutTeam from "@/assets/about-team.webp";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
 
 const whyChooseUs = [
   { icon: Zap, title: "Transparent Process", description: "Clear communication and regular updates throughout the project lifecycle.", color: "from-yellow-500/20 to-amber-500/20" },

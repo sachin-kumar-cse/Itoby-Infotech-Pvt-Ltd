@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Play, Pause, Volume2, VolumeX, Star, Quote, Sparkles, TrendingUp, CheckCircle, ExternalLink } from "lucide-react";

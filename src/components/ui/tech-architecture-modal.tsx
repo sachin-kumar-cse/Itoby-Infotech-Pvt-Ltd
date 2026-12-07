@@ -1,4 +1,7 @@
+"use client";
+
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Cpu, Database, Server, Cloud, ShieldCheck, Zap, Layers, Sparkles, ArrowRight, Lock, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -117,16 +120,16 @@ const nodesByPreset: Record<string, ArchitectureNode[]> = {
 };
 
 export const TechArchitectureModal = ({ isOpen, onClose }: TechArchitectureModalProps) => {
+  const router = useRouter();
   const [selectedPreset, setSelectedPreset] = useState("saas");
   const [activeNodeId, setActiveNodeId] = useState("fe");
-
-  if (!isOpen) return null;
 
   const currentNodes = nodesByPreset[selectedPreset] || nodesByPreset.saas;
   const activeNode = currentNodes.find((n) => n.id === activeNodeId) || currentNodes[0];
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
@@ -299,7 +302,7 @@ export const TechArchitectureModal = ({ isOpen, onClose }: TechArchitectureModal
                 className="w-full rounded-xl gap-2 text-xs"
                 onClick={() => {
                   onClose();
-                  window.location.href = "/request-quote";
+                  router.push("/request-quote");
                 }}
               >
                 Build Architecture Like This <ArrowRight className="w-3.5 h-3.5" />
@@ -308,6 +311,7 @@ export const TechArchitectureModal = ({ isOpen, onClose }: TechArchitectureModal
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

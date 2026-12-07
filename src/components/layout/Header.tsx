@@ -180,7 +180,7 @@ export const Header = ({ onOpenSearch }: HeaderProps) => {
                       <Link
                         href={link.path}
                         className={`group flex items-center gap-1 text-sm font-semibold transition-colors relative py-1 ${
-                          pathname.startsWith("/services")
+                          pathname.startsWith("/services") || pathname.startsWith("/products")
                             ? "text-primary"
                             : "text-muted-foreground hover:text-foreground"
                         }`}
@@ -190,7 +190,7 @@ export const Header = ({ onOpenSearch }: HeaderProps) => {
                           size={14}
                           className={`transition-transform duration-200 ${isServicesOpen ? "rotate-180 text-primary" : ""}`}
                         />
-                        {pathname.startsWith("/services") && (
+                        {(pathname.startsWith("/services") || pathname.startsWith("/products")) && (
                           <motion.span
                             layoutId="activeNav"
                             className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full"
@@ -356,6 +356,16 @@ export const Header = ({ onOpenSearch }: HeaderProps) => {
 
             {/* Mobile Toggle */}
             <div className="flex items-center gap-2 lg:hidden">
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  className="p-2 rounded-xl bg-card border border-border text-muted-foreground hover:text-primary transition-colors"
+                  aria-label="Search site"
+                >
+                  <Search size={18} />
+                </button>
+              )}
               <ThemeToggle />
               <button
                 type="button"
@@ -432,7 +442,7 @@ export const Header = ({ onOpenSearch }: HeaderProps) => {
               <nav className="flex flex-col space-y-2.5">
                 {navLinks.map((link, i) => {
                   if (link.hasDropdown) {
-                    const isDropdownActive = pathname.startsWith("/services");
+                    const isDropdownActive = pathname.startsWith("/services") || pathname.startsWith("/products");
                     return (
                       <motion.div
                         key={link.path}

@@ -287,7 +287,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${spaceGrotesk.variable} ${inter.variable} font-sans`} suppressHydrationWarning>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} font-sans`} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="xGvhsBlP0jK8nOcsUSrBBDy19jI3xN1lQff_vQLkF58" />
         <meta name="p:domain_verify" content="1a7ed9f5d3e232f62e3dd027cc97c7e5" />
@@ -330,7 +330,7 @@ export default function RootLayout({
           data-key="s4fMLQyoVzP9NLSXPjog5Q"
           strategy="lazyOnload"
         />
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

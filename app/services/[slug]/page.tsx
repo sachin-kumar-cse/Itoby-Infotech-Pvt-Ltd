@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { detailedServicesList } from "@/data/servicesData";
 import ServicesSlugClient from "./ServicesSlugClient";
 
@@ -11,14 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = detailedServicesList.find((s) => s.slug === slug);
 
   if (!service) {
-    const formattedTitle = slug
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
-
     return {
-      title: `${formattedTitle} | Itoby Infotech`,
-      description: `Custom ${formattedTitle} services delivered by Itoby Infotech Pvt. Ltd.`,
+      title: "Service Not Found | Itoby Infotech",
     };
   }
 
@@ -52,5 +47,9 @@ export async function generateStaticParams() {
 
 export default async function ServiceSlugPage({ params }: Props) {
   const { slug } = await params;
+  const service = detailedServicesList.find((s) => s.slug === slug);
+  if (!service) {
+    notFound();
+  }
   return <ServicesSlugClient slug={slug} />;
 }

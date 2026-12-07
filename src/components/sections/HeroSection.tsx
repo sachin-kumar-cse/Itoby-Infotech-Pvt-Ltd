@@ -1,19 +1,17 @@
 "use client";
 
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Play, Code, Globe, Smartphone, TrendingUp, Sparkles } from "lucide-react";
+import { ArrowRight, Code, Globe, Smartphone, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { GlowingParticles3D } from "@/components/ui/glowing-particles-3d";
 import { useRef, useState, useEffect } from "react";
-import { useABTest, AB_TESTS } from "@/hooks/useABTest";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const rotatingWords = ["Websites", "Apps", "Brands", "Campaigns"];
 
-const stats: { value?: number; suffix?: string; text?: string; label: string }[] = [
-  { value: 2017, suffix: "", label: "Year Incorporated" },
+const stats: { text: string; label: string }[] = [
+  { text: "2017", label: "Year Incorporated" },
   { text: "Full-Stack", label: "Web & SaaS Engineering" },
   { text: "Remote & On-Site", label: "Global Delivery" },
 ];
@@ -39,19 +37,6 @@ const textRevealVariants = {
   }),
 };
 
-const letterVariants = {
-  hidden: { opacity: 0, y: 100 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.03,
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
-
 export const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -63,9 +48,19 @@ export const HeroSection = () => {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const [wordIndex, setWordIndex] = useState(0);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  const heroCtaVariant = useABTest(AB_TESTS.heroCtaText);
+  // Zero-re-render GPU parallax motion values
+  const rawMouseX = useMotionValue(0);
+  const rawMouseY = useMotionValue(0);
+  const smoothMouseX = useSpring(rawMouseX, { stiffness: 120, damping: 24 });
+  const smoothMouseY = useSpring(rawMouseY, { stiffness: 120, damping: 24 });
+
+  const widget1X = useTransform(smoothMouseX, (v) => v * 1.2);
+  const widget1Y = useTransform(smoothMouseY, (v) => v * 1.2);
+  const widget2X = useTransform(smoothMouseX, (v) => -v * 0.8);
+  const widget2Y = useTransform(smoothMouseY, (v) => -v * 0.8);
+  const widget3X = useTransform(smoothMouseX, (v) => v * 0.5);
+  const widget3Y = useTransform(smoothMouseY, (v) => -v * 0.5);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -74,22 +69,11 @@ export const HeroSection = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const rafId = useRef<number | null>(null);
-
   const handleMouseMove = (e: React.MouseEvent) => {
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-
-    if (rafId.current !== null) return;
-
-    rafId.current = requestAnimationFrame(() => {
-      const innerWidth = window.innerWidth || 1200;
-      const innerHeight = window.innerHeight || 800;
-      const x = (clientX / innerWidth - 0.5) * 20;
-      const y = (clientY / innerHeight - 0.5) * 20;
-      setMousePos({ x, y });
-      rafId.current = null;
-    });
+    const innerWidth = window.innerWidth || 1200;
+    const innerHeight = window.innerHeight || 800;
+    rawMouseX.set((e.clientX / innerWidth - 0.5) * 20);
+    rawMouseY.set((e.clientY / innerHeight - 0.5) * 20);
   };
 
   return (
@@ -106,31 +90,31 @@ export const HeroSection = () => {
         {/* Top-Center Primary Aurora Light */}
         <motion.div
           animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.35, 0.55, 0.35],
+            scale: [1, 1.12, 1],
+            opacity: [0.35, 0.5, 0.35],
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[350px] sm:h-[500px] lg:h-[650px] rounded-full bg-gradient-to-b from-primary/20 via-primary/10 to-transparent blur-[120px] sm:blur-[160px]"
+          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] sm:w-[800px] lg:w-[1000px] h-[350px] sm:h-[500px] lg:h-[650px] rounded-full bg-gradient-to-b from-primary/20 via-primary/10 to-transparent blur-[80px] sm:blur-[100px]"
         />
 
         {/* Right-Side Visual Aurora Accent */}
         <motion.div
           animate={{
-            scale: [1.1, 1, 1.1],
-            opacity: [0.25, 0.45, 0.25],
+            scale: [1.08, 1, 1.08],
+            opacity: [0.25, 0.4, 0.25],
           }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute top-1/3 -right-20 w-[350px] sm:w-[550px] lg:w-[750px] h-[350px] sm:h-[550px] lg:h-[750px] rounded-full bg-gradient-to-bl from-glow-secondary/20 via-primary/10 to-transparent blur-[120px] sm:blur-[180px]"
+          className="absolute top-1/3 -right-20 w-[350px] sm:w-[550px] lg:w-[750px] h-[350px] sm:h-[550px] lg:h-[750px] rounded-full bg-gradient-to-bl from-glow-secondary/20 via-primary/10 to-transparent blur-[80px] sm:blur-[110px]"
         />
 
         {/* Left-Side Soft Ambient Depth */}
         <motion.div
           animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.2, 0.35, 0.2],
+            scale: [1, 1.08, 1],
+            opacity: [0.2, 0.32, 0.2],
           }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-10 -left-20 w-[300px] sm:w-[450px] lg:w-[600px] h-[300px] sm:h-[450px] lg:h-[600px] rounded-full bg-gradient-to-tr from-primary/15 via-primary/5 to-transparent blur-[100px] sm:blur-[150px]"
+          className="absolute bottom-10 -left-20 w-[300px] sm:w-[450px] lg:w-[600px] h-[300px] sm:h-[450px] lg:h-[600px] rounded-full bg-gradient-to-tr from-primary/15 via-primary/5 to-transparent blur-[70px] sm:blur-[95px]"
         />
       </div>
 
@@ -159,12 +143,12 @@ export const HeroSection = () => {
               {/* <Sparkles size={14} className="text-primary" /> */}
             </motion.div>
 
-            {/* Headline with Letter Animation */}
-            <div className="overflow-hidden">
+            {/* Headline with Smooth Reveal */}
+            <div>
               <motion.h1
                 initial="hidden"
                 animate="visible"
-                className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1]"
+                className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.16]"
               >
                 <motion.span
                   custom={0}
@@ -176,20 +160,9 @@ export const HeroSection = () => {
                 <motion.span
                   custom={1}
                   variants={textRevealVariants}
-                  className="block"
+                  className="block gradient-text pb-0.5"
                 >
-                  {"High-Converting".split("").map((letter, i) => (
-                    <motion.span
-                      key={i}
-                      custom={i}
-                      variants={letterVariants}
-                      initial="hidden"
-                      animate="visible"
-                      className="inline-block gradient-text"
-                    >
-                      {letter === " " ? "\u00A0" : letter}
-                    </motion.span>
-                  ))}
+                  High-Converting
                 </motion.span>
                 <motion.span
                   custom={2}
@@ -197,7 +170,7 @@ export const HeroSection = () => {
                   className="block"
                 >
                   Digital{" "}
-                  <span className="inline-block relative h-[1.1em] overflow-hidden align-bottom">
+                  <span className="inline-block relative h-[1.22em] overflow-hidden align-bottom pb-[0.06em]">
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={wordIndex}
@@ -219,7 +192,7 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed text-justify"
+              className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed text-left"
             >
               <strong className="text-foreground font-semibold">Itoby Infotech Private Limited</strong> (incorporated in 2017) builds premier websites, custom software, SaaS platforms, and AI solutions for modern businesses across India and the United States.
             </motion.p>
@@ -266,15 +239,7 @@ export const HeroSection = () => {
                   transition={{ type: "spring", stiffness: 400 }}
                 >
                   <p className="text-2xl sm:text-3xl font-display font-bold text-primary">
-                    {stat.text ? (
-                      stat.text
-                    ) : (
-                      <AnimatedCounter
-                        value={stat.value!}
-                        suffix={stat.suffix}
-                        duration={2}
-                      />
-                    )}
+                    {stat.text}
                   </p>
                   <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
                 </motion.div>
@@ -293,8 +258,8 @@ export const HeroSection = () => {
               {/* Interactive Floating Widgets */}
               <motion.div
                 style={{
-                  x: mousePos.x * 1.2,
-                  y: mousePos.y * 1.2,
+                  x: widget1X,
+                  y: widget1Y,
                 }}
                 className="absolute -top-6 -left-16 z-20 hidden xl:flex items-center gap-3 p-4 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/80 shadow-2xl hover:border-primary/50 transition-colors cursor-pointer"
               >
@@ -309,8 +274,8 @@ export const HeroSection = () => {
 
               <motion.div
                 style={{
-                  x: -mousePos.x * 0.8,
-                  y: -mousePos.y * 0.8,
+                  x: widget2X,
+                  y: widget2Y,
                 }}
                 className="absolute top-1/2 -right-20 z-20 hidden xl:flex items-center gap-3 p-4 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/80 shadow-2xl hover:border-primary/50 transition-colors cursor-pointer"
               >
@@ -325,8 +290,8 @@ export const HeroSection = () => {
 
               <motion.div
                 style={{
-                  x: mousePos.x * 0.5,
-                  y: -mousePos.y * 0.5,
+                  x: widget3X,
+                  y: widget3Y,
                 }}
                 className="absolute -bottom-8 left-8 z-20 hidden xl:flex items-center gap-3 p-4 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/80 shadow-2xl hover:border-primary/50 transition-colors cursor-pointer"
               >

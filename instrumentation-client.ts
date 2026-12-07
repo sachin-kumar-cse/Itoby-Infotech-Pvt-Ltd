@@ -9,20 +9,9 @@ Sentry.init({
     process.env.NEXT_PUBLIC_SENTRY_DSN ||
     "https://d61a1ec79133f67dc8d470c679945e21@o4511886070382592.ingest.us.sentry.io/4511886078312448",
 
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 1.0,
+  // Sample 10% of performance traces in production to keep client bundle & overhead minimal.
+  tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 0,
   debug: false,
-  enableLogs: true,
-
-  replaysOnErrorSampleRate: 1.0,
-  replaysSessionSampleRate: 0.1,
-
-  integrations: [
-    Sentry.replayIntegration({
-      maskAllText: true,
-      blockAllMedia: true,
-    }),
-  ],
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

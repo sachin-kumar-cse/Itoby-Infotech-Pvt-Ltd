@@ -1,15 +1,22 @@
+"use client";
+
 import { useEffect, useRef } from "react";
+import { observeCanvasVisibility, observePrimaryHsl } from "@/lib/canvasTheme";
 
 export const TechStack3DOrbit = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isActive = true;
+    let primaryHsl = "218 100% 46%";
     let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.clientHeight || 500);
 
@@ -30,14 +37,21 @@ export const TechStack3DOrbit = () => {
       height = canvas.height = canvas.parentElement.clientHeight;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const stopThemeObserver = observePrimaryHsl((hsl) => {
+      primaryHsl = hsl;
+    });
 
     // Orbital ring parameters
     const render = () => {
+      if (!isActive) {
+        animationFrameId = 0;
+        return;
+      }
       time += 0.015;
       ctx.clearRect(0, 0, width, height);
-      const primaryHsl = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "75 100% 50%";
 
       const centerX = width / 2;
       const centerY = height / 2;
@@ -65,8 +79,6 @@ export const TechStack3DOrbit = () => {
         ctx.ellipse(0, 0, rx, ry, tiltX + (r * 0.2), 0, Math.PI * 2);
         ctx.strokeStyle = `hsl(${primaryHsl} / ${0.12 + r * 0.05})`;
         ctx.lineWidth = 1.5;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `hsl(${primaryHsl} / 0.4)`;
         ctx.stroke();
 
         // Draw Orbiting Electrons / Energy Nodes
@@ -116,12 +128,21 @@ export const TechStack3DOrbit = () => {
       animationFrameId = requestAnimationFrame(render);
     };
 
+    const stopVisObserver = observeCanvasVisibility(canvas, (visible) => {
+      isActive = visible;
+      if (visible && !animationFrameId) {
+        render();
+      }
+    });
+
     render();
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stopThemeObserver();
+      stopVisObserver();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

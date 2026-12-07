@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { CurrencyProvider } from "@/hooks/useCurrency";
+import { ThemeAccentProvider } from "@/hooks/useThemeAccent";
 import { PageTracker } from "@/hooks/usePageTracking";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -25,16 +26,18 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ErrorBoundary>
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-        <CurrencyProvider>
-          <QueryClientProvider client={queryClient}>
-            <TooltipProvider>
-              <Toaster />
-              <Sonner />
-              <PageTracker />
-              {children}
-            </TooltipProvider>
-          </QueryClientProvider>
-        </CurrencyProvider>
+        <ThemeAccentProvider>
+          <CurrencyProvider>
+            <QueryClientProvider client={queryClient}>
+              <TooltipProvider>
+                <Toaster />
+                <Sonner />
+                <PageTracker />
+                {children}
+              </TooltipProvider>
+            </QueryClientProvider>
+          </CurrencyProvider>
+        </ThemeAccentProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

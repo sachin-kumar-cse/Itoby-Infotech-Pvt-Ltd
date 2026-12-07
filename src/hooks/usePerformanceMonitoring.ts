@@ -93,15 +93,18 @@ export const usePerformanceMonitoring = () => {
           }
         });
         lcpObserver.observe({ type: "largest-contentful-paint", buffered: true });
-      } catch (e) {}
+      } catch {
+        // LCP observer not supported
+      }
 
       // Observe CLS
       try {
         let clsValue = 0;
         const clsObserver = new PerformanceObserver((list) => {
-          list.getEntries().forEach((entry: any) => {
-            if (!entry.hadRecentInput) {
-              clsValue += entry.value;
+          list.getEntries().forEach((entry) => {
+            const layoutShift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
+            if (!layoutShift.hadRecentInput && typeof layoutShift.value === "number") {
+              clsValue += layoutShift.value;
             }
           });
 
@@ -114,13 +117,16 @@ export const usePerformanceMonitoring = () => {
           reportToGA(metric);
         });
         clsObserver.observe({ type: "layout-shift", buffered: true });
-      } catch (e) {}
+      } catch {
+        // Layout-shift observer not supported
+      }
 
       // Observe INP / FID
       try {
         const fidObserver = new PerformanceObserver((list) => {
-          list.getEntries().forEach((entry: any) => {
-            const value = entry.processingStart - entry.startTime;
+          list.getEntries().forEach((entry) => {
+            const fidEntry = entry as PerformanceEventTiming;
+            const value = fidEntry.processingStart - fidEntry.startTime;
             const rating = getRating("FID", value);
             const metric = { name: "FID", value, rating };
 
@@ -131,7 +137,9 @@ export const usePerformanceMonitoring = () => {
           });
         });
         fidObserver.observe({ type: "first-input", buffered: true });
-      } catch (e) {}
+      } catch {
+        // First-input observer not supported
+      }
     }
 
     // Navigation Timing (TTFB)

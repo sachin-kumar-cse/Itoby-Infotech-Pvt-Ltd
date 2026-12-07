@@ -1,26 +1,45 @@
-"use client";
-
+import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ClientsMarqueeSection } from "@/components/sections/ClientsMarqueeSection";
-import { StatsCounterSection } from "@/components/sections/StatsCounterSection";
-import { AboutPreviewSection } from "@/components/sections/AboutPreviewSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { IndustriesSection } from "@/components/sections/IndustriesSection";
-import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
-import { AwardsSection } from "@/components/sections/AwardsSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { TechStackSection } from "@/components/sections/TechStackSection";
-import { FAQSection } from "@/components/sections/FAQSection";
-import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection";
-import { CTASection } from "@/components/sections/CTASection";
-import { useDbProjects } from "@/hooks/useDbProjects";
+
+const StatsCounterSection = dynamic(() =>
+  import("@/components/sections/StatsCounterSection").then((m) => m.StatsCounterSection)
+);
+const AboutPreviewSection = dynamic(() =>
+  import("@/components/sections/AboutPreviewSection").then((m) => m.AboutPreviewSection)
+);
+const ServicesSection = dynamic(() =>
+  import("@/components/sections/ServicesSection").then((m) => m.ServicesSection)
+);
+const IndustriesSection = dynamic(() =>
+  import("@/components/sections/IndustriesSection").then((m) => m.IndustriesSection)
+);
+const WhyChooseUsSection = dynamic(() =>
+  import("@/components/sections/WhyChooseUsSection").then((m) => m.WhyChooseUsSection)
+);
+const ProcessSection = dynamic(() =>
+  import("@/components/sections/ProcessSection").then((m) => m.ProcessSection)
+);
+const FeaturedProjectsSection = dynamic(() =>
+  import("@/components/sections/FeaturedProjectsSection").then((m) => m.FeaturedProjectsSection)
+);
+const AwardsSection = dynamic(() =>
+  import("@/components/sections/AwardsSection").then((m) => m.AwardsSection)
+);
+const TechStackSection = dynamic(() =>
+  import("@/components/sections/TechStackSection").then((m) => m.TechStackSection)
+);
+const FAQSection = dynamic(() =>
+  import("@/components/sections/FAQSection").then((m) => m.FAQSection)
+);
+const BlogPreviewSection = dynamic(() =>
+  import("@/components/sections/BlogPreviewSection").then((m) => m.BlogPreviewSection)
+);
+const CTASection = dynamic(() =>
+  import("@/components/sections/CTASection").then((m) => m.CTASection)
+);
 
 export default function HomePage() {
-  // Preload projects immediately when the page loads
-  useDbProjects();
-
   return (
     <>
       <HeroSection />
@@ -33,7 +52,6 @@ export default function HomePage() {
       <ProcessSection />
       <FeaturedProjectsSection />
       <AwardsSection />
-      <TestimonialsSection />
       <TechStackSection />
       <FAQSection />
       <BlogPreviewSection />

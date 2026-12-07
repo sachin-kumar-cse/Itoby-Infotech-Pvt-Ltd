@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ProposalModal } from "@/components/ui/proposal-modal";
 import { PageHeroBanner } from "@/components/ui/page-hero-banner";
 import { motion, AnimatePresence } from "framer-motion";
@@ -60,6 +62,7 @@ const timelines = [
 const stepLabels = ["Services", "Budget & Timeline", "Your Details"];
 
 export default function RequestQuoteClient() {
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [selectedBudget, setSelectedBudget] = useState("");
@@ -71,6 +74,53 @@ export default function RequestQuoteClient() {
   const [description, setDescription] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Pre-populate quote configurator from ?plan=, ?custom=, or ?url= URL parameters
+  useEffect(() => {
+    const plan = searchParams?.get("plan")?.toLowerCase();
+    const custom = searchParams?.get("custom");
+    const reviewUrl = searchParams?.get("url");
+
+    if (reviewUrl) {
+      setDescription((prev) =>
+        prev || `Requesting a technical website architecture & SEO review for: ${reviewUrl}`
+      );
+    }
+
+    if (plan === "starter") {
+      setSelectedServices(["web-design", "digital-marketing"]);
+      setSelectedBudget("under-50k");
+      setSelectedTimeline("standard");
+    } else if (plan === "professional") {
+      setSelectedServices(["web-design", "digital-marketing", "software-solutions"]);
+      setSelectedBudget("50k-1l");
+      setSelectedTimeline("standard");
+    } else if (plan === "enterprise") {
+      setSelectedServices(["web-design", "mobile-app", "software-solutions", "microsoft-365"]);
+      setSelectedBudget("1l-3l");
+      setSelectedTimeline("relaxed");
+    } else if (custom) {
+      const addonToService: Record<string, string> = {
+        web: "web-design",
+        ecom: "web-design",
+        seo: "digital-marketing",
+        app: "mobile-app",
+        crm: "software-solutions",
+        m365: "microsoft-365",
+      };
+      const mapped = Array.from(
+        new Set(
+          custom
+            .split(",")
+            .map((id) => addonToService[id.trim()])
+            .filter(Boolean)
+        )
+      );
+      if (mapped.length > 0) {
+        setSelectedServices(mapped);
+      }
+    }
+  }, [searchParams]);
 
   const toggleService = (id: string) => {
     setSelectedServices((prev) =>
@@ -183,7 +233,9 @@ export default function RequestQuoteClient() {
               <Button variant="outline" size="lg" onClick={() => setIsProposalOpen(true)} className="rounded-xl gap-2 border-primary/40 text-primary hover:bg-primary/10">
                 <FileText className="w-4 h-4" /> View & Print Proposal PDF
               </Button>
-              <Button variant="default" size="lg" onClick={() => window.location.href = "/"} className="rounded-xl">Back to Home</Button>
+              <Button variant="default" size="lg" className="rounded-xl" asChild>
+                <Link href="/">Back to Home</Link>
+              </Button>
             </div>
           </motion.div>
         </section>

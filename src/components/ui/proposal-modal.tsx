@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Printer, Download, Sparkles, CheckCircle2, ShieldCheck, Clock, FileText, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,7 +26,13 @@ interface ProposalModalProps {
 }
 
 export const ProposalModal = ({ isOpen, onClose, quoteData }: ProposalModalProps) => {
-  if (!isOpen) return null;
+  const [refNo, setRefNo] = useState("ITOBY-EXP-100000");
+
+  useEffect(() => {
+    if (isOpen) {
+      setRefNo(`ITOBY-EXP-${Math.floor(100000 + Math.random() * 900000)}`);
+    }
+  }, [isOpen]);
 
   const handlePrint = () => {
     window.print();
@@ -37,6 +46,7 @@ export const ProposalModal = ({ isOpen, onClose, quoteData }: ProposalModalProps
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto print:p-0 print:static print:z-auto">
         {/* Backdrop */}
         <motion.div
@@ -103,7 +113,7 @@ export const ProposalModal = ({ isOpen, onClose, quoteData }: ProposalModalProps
 
               <div className="text-left sm:text-right text-xs text-muted-foreground space-y-1">
                 <p><span className="font-semibold text-foreground">Date:</span> {currentDate}</p>
-                <p><span className="font-semibold text-foreground">Ref No:</span> ITOBY-EXP-{Math.floor(100000 + Math.random() * 900000)}</p>
+                <p><span className="font-semibold text-foreground">Ref No:</span> {refNo}</p>
                 <p><span className="font-semibold text-foreground">Validity:</span> 30 Days</p>
               </div>
             </div>
@@ -178,12 +188,13 @@ export const ProposalModal = ({ isOpen, onClose, quoteData }: ProposalModalProps
 
             {/* Footer Signoff */}
             <div className="pt-6 border-t border-border/60 flex flex-wrap justify-between items-center text-xs text-muted-foreground">
-              <p>© {new Date().getFullYear()} Itoby Infotech. All rights reserved.</p>
-              <p>Email: sales@itobyinfotech.com | Tel: +91-9142773500</p>
+              <p>© {new Date().getFullYear()} Itoby Infotech Pvt. Ltd. All rights reserved.</p>
+              <p>Email: info@itobyinfotech.com | Tel: +91-9142773500</p>
             </div>
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

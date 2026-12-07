@@ -24,7 +24,7 @@ import { PageHeroBanner } from "@/components/ui/page-hero-banner";
 const contactInfo = [
   { icon: Mail, title: "Email Us", value: "info@itobyinfotech.com", href: "mailto:info@itobyinfotech.com", color: "text-blue-500", bg: "bg-blue-500/10", hoverBg: "group-hover:bg-blue-500" },
   { icon: Phone, title: "Call Us", value: "+91 91427 73500", href: "tel:+919142773500", color: "text-emerald-500", bg: "bg-emerald-500/10", hoverBg: "group-hover:bg-emerald-500" },
-  { icon: MapPin, title: "Operational HQ", value: "Sector-4, Noida, UP, India", href: "#", color: "text-violet-500", bg: "bg-violet-500/10", hoverBg: "group-hover:bg-violet-500" },
+  { icon: MapPin, title: "Operational HQ", value: "Sector-4, Noida, UP, India", href: "#office-map", color: "text-violet-500", bg: "bg-violet-500/10", hoverBg: "group-hover:bg-violet-500" },
   { icon: MessageCircle, title: "WhatsApp", value: "Chat with us", href: "https://api.whatsapp.com/send?phone=919142773500", color: "text-primary", bg: "bg-primary/10", hoverBg: "group-hover:bg-primary" },
 ];
 
@@ -206,10 +206,11 @@ export default function ContactClient() {
 
               {/* Map */}
               <motion.div
+                id="office-map"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="rounded-2xl overflow-hidden border border-border/50 h-56 shadow-lg"
+                className="rounded-2xl overflow-hidden border border-border/50 h-56 shadow-lg scroll-mt-24"
               >
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7007.085787731622!2d77.31791908933936!3d28.58348592401647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce457175bd67f%3A0xe15e16d1018e02ac!2sSector%204%2C%20Noida%2C%20Uttar%20Pradesh%20201301!5e0!3m2!1sen!2sin!4v1775572636629!5m2!1sen!2sin"

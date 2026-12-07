@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Home, ChevronRight, Sparkles } from "lucide-react";
+import { observeCanvasVisibility, observePrimaryHsl } from "@/lib/canvasTheme";
 
 export interface BreadcrumbItem {
   label: string;
@@ -26,12 +27,16 @@ export const PageHeroBanner = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isActive = true;
+    let primaryHsl = "218 100% 46%";
     let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.clientHeight || 280);
 
@@ -52,8 +57,12 @@ export const PageHeroBanner = ({
       height = canvas.height = canvas.parentElement.clientHeight;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const stopThemeObserver = observePrimaryHsl((hsl) => {
+      primaryHsl = hsl;
+    });
 
     // 3D Particles for Hero Banner
     const particles = Array.from({ length: 30 }, () => ({
@@ -66,13 +75,15 @@ export const PageHeroBanner = ({
     }));
 
     const render = () => {
+      if (!isActive) {
+        animationFrameId = 0;
+        return;
+      }
       time += 0.02;
       ctx.clearRect(0, 0, width, height);
 
       const tiltX = (mouseX / width - 0.5) * 40;
       const tiltY = (mouseY / height - 0.5) * 20;
-
-      const primaryHsl = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "75 100% 50%";
 
       // 3D Perspective Wave Grid
       ctx.save();
@@ -107,11 +118,8 @@ export const PageHeroBanner = ({
 
         ctx.beginPath();
         ctx.arc(projX, projY, Math.max(0.1, p.radius * scale * 1.4), 0, Math.PI * 2);
-        ctx.fillStyle = `hsl(${primaryHsl} / ${0.4 * scale})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `hsl(${primaryHsl} / 0.5)`;
+        ctx.fillStyle = `hsl(${primaryHsl} / ${0.45 * scale})`;
         ctx.fill();
-        ctx.shadowBlur = 0;
       });
 
       // Ambient Mouse Glow
@@ -124,12 +132,21 @@ export const PageHeroBanner = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
+    const stopVisObserver = observeCanvasVisibility(canvas, (visible) => {
+      isActive = visible;
+      if (visible && !animationFrameId) {
+        render();
+      }
+    });
+
     render();
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stopThemeObserver();
+      stopVisObserver();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

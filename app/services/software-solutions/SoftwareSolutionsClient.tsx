@@ -28,8 +28,7 @@ import {
 } from "@/components/ui/accordion";
 import { CTASection } from "@/components/sections/CTASection";
 import { PricingSection } from "@/components/sections/PricingSection";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
+import { getImgSrc } from "@/lib/utils";
 
 const offerings = [
   { icon: Database, title: "CRM/ERP Systems", description: "Custom CRM and ERP solutions that streamline your business operations." },

@@ -21,6 +21,8 @@ import { Button } from "@/components/ui/button";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { Floating3DBubbles } from "@/components/ui/floating-3d-bubbles";
 
+import type { LucideIcon } from "lucide-react";
+
 export interface SaasProduct {
   id: string;
   shortName: string;
@@ -28,7 +30,7 @@ export interface SaasProduct {
   tagline: string;
   description: string;
   url?: string;
-  icon: any;
+  icon: LucideIcon;
   category: string;
   badge: string;
   gradient: string;

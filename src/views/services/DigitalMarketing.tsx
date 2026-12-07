@@ -432,7 +432,7 @@ const DigitalMarketing = () => {
                 >
                   <div className="aspect-video overflow-hidden">
                     <img
-                      src={typeof study.image === "string" ? study.image : (study.image as any)?.src}
+                      src={typeof study.image === "string" ? study.image : (study.image as { src?: string })?.src}
                       alt={study.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

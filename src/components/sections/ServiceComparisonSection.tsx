@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, X, Sparkles, Sliders, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -240,11 +241,11 @@ export const ServiceComparisonSection = () => {
                       variant={plan.popular ? "hero" : "outline"}
                       size="lg"
                       className="w-full rounded-xl gap-2 text-xs"
-                      onClick={() => {
-                        window.location.href = `/request-quote?plan=${encodeURIComponent(plan.name)}`;
-                      }}
+                      asChild
                     >
-                      Get Started <ArrowRight className="w-3.5 h-3.5" />
+                      <Link href={`/request-quote?plan=${encodeURIComponent(plan.name)}`}>
+                        Get Started <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </Button>
                   </div>
                 ))}
@@ -331,11 +332,11 @@ export const ServiceComparisonSection = () => {
                 variant="hero"
                 size="lg"
                 className="w-full rounded-2xl gap-2 text-xs"
-                onClick={() => {
-                  window.location.href = `/request-quote?custom=${encodeURIComponent(selectedAddons.join(","))}`;
-                }}
+                asChild
               >
-                Proceed With Custom Plan <ArrowRight className="w-3.5 h-3.5" />
+                <Link href={`/request-quote?custom=${encodeURIComponent(selectedAddons.join(","))}`}>
+                  Proceed With Custom Plan <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </Button>
             </div>
           </motion.div>

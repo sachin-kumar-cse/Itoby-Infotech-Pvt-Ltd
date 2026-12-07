@@ -31,7 +31,7 @@ const searchDatabase: SearchItem[] = [
   { id: "careers", title: "Careers & Hiring", category: "Page", path: "/careers", icon: Briefcase, description: "Join our global software engineering team" },
 
   // Services
-  { id: "s-web", title: "Web Design & Development", category: "Service", path: "/services/web-design", icon: Globe, description: "Custom React/Vite high-converting web applications" },
+  { id: "s-web", title: "Web Design & Development", category: "Service", path: "/services/web-design", icon: Globe, description: "Custom Next.js & React high-converting web applications" },
   { id: "s-mob", title: "Mobile App Development", category: "Service", path: "/services/mobile-app", icon: Smartphone, description: "iOS & Android native apps with real-time sync" },
   { id: "s-soft", title: "Custom Software Solutions", category: "Service", path: "/services/software-solutions", icon: Code, description: "Enterprise SaaS, ERP & CRM platforms" },
   { id: "s-m365", title: "Microsoft 365 Services", category: "Service", path: "/services/microsoft-365", icon: Shield, description: "Cloud migration, Security & Teams integration" },
@@ -45,8 +45,8 @@ const searchDatabase: SearchItem[] = [
 
   // Tools
   { id: "t-quote", title: "Instant Project Cost Estimator", category: "Tool", path: "/request-quote", icon: FileText, description: "Calculate project estimate and generate PDF proposal" },
-  { id: "t-roi", title: "ROI Growth Calculator", category: "Tool", path: "/#roi-calculator", icon: Calculator, description: "Calculate projected return on investment & revenue" },
-  { id: "t-audit", title: "AI Website Performance Audit", category: "Tool", path: "/#site-audit", icon: Gauge, description: "Run instant PageSpeed, Mobile UX & SEO scan" },
+  { id: "t-roi", title: "ROI Growth Calculator", category: "Tool", path: "/portfolio#roi-calculator", icon: Calculator, description: "Calculate projected return on investment & revenue" },
+  { id: "t-audit", title: "Engineering Readiness Checklist", category: "Tool", path: "/resources/technical-seo-checklist-2026", icon: Gauge, description: "Review Core Web Vitals, Mobile UX & Technical SEO standards" },
 ];
 
 export const CommandPaletteModal = ({ isOpen, onClose }: CommandPaletteModalProps) => {
@@ -71,8 +71,6 @@ export const CommandPaletteModal = ({ isOpen, onClose }: CommandPaletteModalProp
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const filteredItems = query.trim() === ""
     ? searchDatabase.slice(0, 8)
     : searchDatabase.filter((item) =>
@@ -84,14 +82,15 @@ export const CommandPaletteModal = ({ isOpen, onClose }: CommandPaletteModalProp
   const handleSelect = (path: string) => {
     onClose();
     if (path.startsWith("http://") || path.startsWith("https://")) {
-      window.open(path, "_blank");
-    } else if (path.startsWith("/#")) {
-      const elementId = path.replace("/#", "");
-      router.push("/");
+      window.open(path, "_blank", "noopener,noreferrer");
+    } else if (path.includes("#")) {
+      const [basePath, hash] = path.split("#");
+      const targetPath = basePath || "/";
+      router.push(targetPath);
       setTimeout(() => {
-        const el = document.getElementById(elementId);
+        const el = document.getElementById(hash);
         if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 300);
+      }, 350);
     } else {
       router.push(path);
     }
@@ -99,6 +98,7 @@ export const CommandPaletteModal = ({ isOpen, onClose }: CommandPaletteModalProp
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
@@ -196,6 +196,7 @@ export const CommandPaletteModal = ({ isOpen, onClose }: CommandPaletteModalProp
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

@@ -36,8 +36,10 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
+import type { LucideIcon } from "lucide-react";
+
 export interface ServiceItem {
-  icon: any;
+  icon: LucideIcon;
   title: string;
   description: string;
   path: string;
@@ -105,7 +107,7 @@ export const allServices: ServiceItem[] = [
     icon: Code2,
     title: "Custom Software Development",
     description: "Bespoke enterprise software, microservices architecture, and scalable workflow automation.",
-    path: "/services/custom-software-development",
+    path: "/services/software-solutions",
     category: "development",
   },
   {

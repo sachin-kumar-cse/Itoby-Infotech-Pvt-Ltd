@@ -118,14 +118,22 @@ export const StatsCounterSection = () => {
   const allCards = [...capabilitiesData, ...capabilitiesData, ...capabilitiesData];
   const totalCards = allCards.length;
 
-  // Track exact container width for pixel-perfect curve matching
+  // Track exact container width with ResizeObserver for pixel-perfect rope matching
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
     const updateWidth = () => {
-      if (containerRef.current) {
-        setContainerWidth(containerRef.current.offsetWidth);
-      }
+      setContainerWidth(el.offsetWidth);
     };
     updateWidth();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateWidth);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
@@ -135,6 +143,7 @@ export const StatsCounterSection = () => {
   // dip: downward sag at screen center
   const baseY = 24;
   const dip = 60;
+  const ropeAnchorOffset = 20; // exact distance (px) from card top border up to rope centerline
 
   // Update card positions, Y elevation, and rotation to be 100% mathematically attached to the wire
   // with natural physical pendulum sway ("hilte hue" motion)
@@ -155,63 +164,66 @@ export const StatsCounterSection = () => {
       let curX = (basePos + currentOffset) % (totalCards * cardStride);
       if (curX < -cardStride * 2) curX += totalCards * cardStride;
 
-      // Card center relative to screen center
+      // Card center relative to screen center; SVG wire spans [-80, width + 80]
       const cardCenter = curX + cardWidth / 2;
       const distFromCenter = cardCenter - centerX;
-      const halfW = Math.max(300, width / 2);
-      const u = distFromCenter / halfW;
+      const halfSpan = width / 2 + 80;
+      const u = distFromCenter / halfSpan;
 
       // EXACT PARABOLIC WIRE HEIGHT AT THIS X:
-      // wireY = baseY + dip * (1 - u^2)
-      // Card is positioned so its clip rivet hole (which sits 12px above card top) lands EXACTLY on the wire:
-      // cardY = wireY + 12px
-      const clampedU = Math.max(-1.5, Math.min(1.5, u));
+      // Y(x) = baseY + dip * (1 - u^2) for SVG Q(centerX, baseY + 2*dip) spanning [-80, width + 80]
+      // Card top sits ropeAnchorOffset (20px) below the wire so the hook ring wraps straight onto the wire at Y_wire:
+      const clampedU = Math.max(-1, Math.min(1, u));
       const wireY = baseY + dip * (1 - clampedU * clampedU);
-      const cardY = wireY + 12;
+      const cardY = wireY + ropeAnchorOffset;
 
-      // EXACT TANGENT ROTATION ANGLE ALONG ROPE:
-      // Slope of curve is dY/dx = - (4 * dip / width) * u
-      const slope = -(4 * dip / width) * clampedU;
-      const curveRotation = Math.atan(slope) * (180 / Math.PI);
+      // NATURAL GRAVITY-ANCHORED PENDULUM TILT:
+      // A card suspended on a ring hangs nearly vertical under gravity, with subtle ring slide along slope,
+      // organic gentle sway, and inertial tilt from horizontal velocity.
+      const slope = -(2 * dip / halfSpan) * clampedU;
+      const slopeFollow = Math.atan(slope) * (180 / Math.PI) * 0.25;
 
-      // NATURAL PHYSICAL PENDULUM SWAY ("hilate huye scroll"):
-      // Each card has an organic phase offset so cards sway like real hanging badges in motion
-      const swayFrequency = 2.8; // gentle natural rhythm
+      const swayFrequency = 2.4;
       const isHovered = isHoveredRef.current;
-      const swayAmplitude = isHovered ? 1.4 : 3.8; // degrees of sway
-      const phase = i * 0.78;
+      const swayAmplitude = isHovered ? 0.9 : 2.6;
+      const phase = i * 0.85;
       const pendulumSway = Math.sin(time * swayFrequency + phase) * swayAmplitude;
 
-      // Velocity-induced drag tilt (lean into the scroll motion)
-      const velocityTilt = Math.max(-5.5, Math.min(5.5, activeVelocity * 1.5));
+      // Inertia drag tilt when sliding along the wire
+      const velocityTilt = Math.max(-5, Math.min(5, activeVelocity * 1.4));
 
-      // Combined total rotation around clip hole pivot
-      const totalRotation = curveRotation + pendulumSway + velocityTilt;
+      // Combined total rotation around exact rope contact pivot (50%, -20px)
+      const totalRotation = slopeFollow + pendulumSway + velocityTilt;
 
-      // Subtle scale emphasis in center
-      const scale = Math.max(0.94, 1 - 0.06 * Math.min(1, Math.abs(u)));
+      // Gentle depth scale emphasis near center
+      const scale = Math.max(0.95, 1 - 0.05 * Math.min(1, Math.abs(u)));
 
-      // GPU-accelerated transform with clip hole as rotation pivot
+      // GPU-accelerated transform with rope saddle point as exact rotation & scale pivot
       el.style.transform = `translate3d(${curX.toFixed(2)}px, ${cardY.toFixed(2)}px, 0) rotate(${totalRotation.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       el.style.opacity = Math.abs(u) > 1.35 ? "0.2" : "1";
     }
-  }, [containerWidth, totalCards, cardStride, cardWidth, baseY, dip]);
+  }, [containerWidth, totalCards, cardStride, cardWidth, baseY, dip, ropeAnchorOffset]);
 
-  // Main high-precision RAF loop with momentum physics & smooth deceleration
+  // Main high-precision RAF loop — pauses completely when scrolled off-screen or tab hidden
   useEffect(() => {
-    let animationFrameId: number;
+    updateCardPositions(performance.now() * 0.001);
+    if (!isSectionInView) return;
+
+    let animationFrameId = 0;
     let lastTime = performance.now();
     const targetAutoSpeed = 0.95; // increased speed for a lively, engaging glide
 
     const tick = (now: number) => {
+      if (document.hidden) {
+        animationFrameId = 0;
+        return;
+      }
       const delta = Math.min(34, now - lastTime);
       lastTime = now;
       const frameScale = delta / 16.67;
       const timeInSec = now * 0.001;
 
-      if (isDraggingRef.current) {
-        // Dragging is directly updated via pointer events
-      } else {
+      if (!isDraggingRef.current) {
         // Smoothly decay any swipe/flick momentum
         if (Math.abs(velocityRef.current) > 0.08) {
           xOffsetRef.current += velocityRef.current * frameScale;
@@ -219,7 +231,7 @@ export const StatsCounterSection = () => {
         } else {
           velocityRef.current = 0;
           // Smoothly ease speed to 0 when hovered, or back to targetAutoSpeed
-          const desiredSpeed = isHoveredRef.current || !isSectionInView ? 0 : targetAutoSpeed;
+          const desiredSpeed = isHoveredRef.current ? 0 : targetAutoSpeed;
           currentSpeedRef.current += (desiredSpeed - currentSpeedRef.current) * 0.08;
 
           xOffsetRef.current -= currentSpeedRef.current * frameScale;
@@ -237,8 +249,20 @@ export const StatsCounterSection = () => {
       animationFrameId = requestAnimationFrame(tick);
     };
 
+    const handleVisibility = () => {
+      if (!document.hidden && !animationFrameId) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(tick);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
     animationFrameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animationFrameId);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
   }, [isSectionInView, loopPeriod, updateCardPositions]);
 
   // Pointer drag interactions with velocity tracking & pointer capture
@@ -248,7 +272,9 @@ export const StatsCounterSection = () => {
     lastPointerXRef.current = e.clientX;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      // Ignore pointer capture errors on unsupported devices
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -263,7 +289,9 @@ export const StatsCounterSection = () => {
     isDraggingRef.current = false;
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      // Ignore pointer release errors on unsupported devices
+    }
   };
 
   // Step controls (Left / Right buttons) with smooth momentum nudge
@@ -293,7 +321,7 @@ export const StatsCounterSection = () => {
 
       {/* Soft Ambient Radial Accents */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Header Container: Exact content preserved with 100% fidelity */}
       <div className="container-wide relative z-20 mb-12 sm:mb-14">
@@ -357,10 +385,10 @@ export const StatsCounterSection = () => {
           isHoveredRef.current = false;
           isDraggingRef.current = false;
         }}
-        className="relative w-full h-[420px] select-none cursor-grab active:cursor-grabbing overflow-hidden"
+        className="relative w-full h-[435px] select-none cursor-grab active:cursor-grabbing overflow-hidden"
       >
-        {/* Curved Hanging Line (SVG Arc): Exact mathematical match to card elevation */}
-        <div className="absolute top-0 left-0 right-0 w-full h-[140px] pointer-events-none z-10 overflow-visible">
+        {/* Curved Hanging Rope / Tension Cable (SVG Arc): Exact mathematical match to hook contact */}
+        <div className="absolute top-0 left-0 right-0 w-full h-[140px] pointer-events-none z-20 overflow-visible">
           <svg
             className="w-full h-full overflow-visible"
             viewBox={`0 0 ${containerWidth} 140`}
@@ -368,41 +396,61 @@ export const StatsCounterSection = () => {
           >
             <defs>
               <filter id="wire-glow-filter" x="-20%" y="-40%" width="140%" height="180%">
-                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feGaussianBlur stdDeviation="3" result="blur" />
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />
               </filter>
+              <linearGradient id="hanging-wire-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.45" />
+                <stop offset="25%" stopColor="hsl(var(--glow-secondary))" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+                <stop offset="75%" stopColor="hsl(var(--glow-secondary))" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.45" />
+              </linearGradient>
             </defs>
 
-            {/* Glowing guide aura */}
+            {/* Realistic drop shadow directly under the braided rope */}
+            <path
+              d={wirePath}
+              transform="translate(0, 4)"
+              fill="none"
+              stroke="rgba(0,0,0,0.35)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+
+            {/* Soft outer tension glow */}
             <path
               d={wirePath}
               fill="none"
-              stroke="#10b981"
-              strokeWidth="5"
+              stroke="hsl(var(--primary))"
+              strokeWidth="6"
               strokeOpacity="0.18"
               filter="url(#wire-glow-filter)"
             />
 
-            {/* Crisp Primary Hanging Wire */}
+            {/* Tactile matte core cord */}
             <path
               d={wirePath}
               fill="none"
               stroke="url(#hanging-wire-gradient)"
-              strokeWidth="2.5"
+              strokeWidth="3.2"
+              strokeLinecap="round"
             />
 
-            <linearGradient id="hanging-wire-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-              <stop offset="25%" stopColor="#06b6d4" stopOpacity="0.75" />
-              <stop offset="50%" stopColor="#10b981" stopOpacity="0.95" />
-              <stop offset="75%" stopColor="#06b6d4" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.35" />
-            </linearGradient>
+            {/* Subtle braided cable texture weave along the cord */}
+            <path
+              d={wirePath}
+              fill="none"
+              stroke="rgba(255,255,255,0.28)"
+              strokeWidth="1.2"
+              strokeDasharray="4 6"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
 
         {/* Carousel Cards Track */}
-        <div className="relative w-full h-full pointer-events-none">
+        <div className="relative w-full h-full pointer-events-none z-10">
           {allCards.map((card, idx) => {
             const Icon = card.icon;
             return (
@@ -414,27 +462,35 @@ export const StatsCounterSection = () => {
                 className="absolute top-0 left-0 will-change-transform pointer-events-auto transform-gpu select-none"
                 style={{
                   width: `${cardWidth}px`,
-                  transformOrigin: "50% -12px", // Pivot point at the exact clip hole
+                  transformOrigin: "50% -20px", // Pivot point sits EXACTLY on the rope saddle centerline
                   backfaceVisibility: "hidden",
                   WebkitBackfaceVisibility: "hidden",
                 }}
               >
-                {/* Physical Hanging Clip / Badge: 100% attached to the wire */}
-                <div className="absolute -top-[22px] left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center">
-                  <div className="w-7 h-[34px] rounded-[5px] bg-gradient-to-b from-emerald-400 via-teal-400 to-emerald-600 p-[1.5px] shadow-[0_4px_10px_rgba(0,0,0,0.25)] flex items-center justify-center">
-                    <div className="w-full h-full rounded-[3.5px] bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 flex flex-col items-center justify-start pt-1.5">
-                      {/* Rivet Hole: centered at exactly Y_wire */}
-                      <div className="w-3 h-3 rounded-full bg-white shadow-inner border border-teal-900/40 flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-teal-950" />
-                      </div>
-                      {/* Metallic bracket notch clamping the card */}
-                      <div className="w-3.5 h-0.5 bg-emerald-300/40 rounded-full mt-2" />
-                    </div>
+                {/* Realistic Metallic Rope Carabiner & Lanyard Clasp Assembly
+                    - Top hook saddle center sits at -20px above card top (= exact Y_wire)
+                    - Open upper loop + small clasp latch wraps cleanly over the rope without slicing/hiding it
+                    - Bottom anodized clamp grips directly into the card's slotted badge hole */}
+                <div className="absolute -top-[28px] left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center">
+                  {/* Top Ring / Saddle sitting at -20px (h-4 = 16px, center = -28 + 8 = -20px) */}
+                  <div className="relative w-5 h-4 rounded-full border-[2.5px] border-primary/90 dark:border-white/80 bg-transparent shadow-[0_2px_6px_rgba(0,0,0,0.45)] flex items-center justify-center">
+                    {/* Small front clasp gate pinching the rope */}
+                    <div className="w-2.5 h-1.5 rounded-full bg-gradient-to-b from-white to-slate-300 dark:from-slate-200 dark:to-slate-500 shadow-sm" />
+                  </div>
+
+                  {/* Narrow brushed metallic swivel neck */}
+                  <div className="w-2 h-2.5 -mt-[2px] bg-gradient-to-r from-slate-500 via-slate-200 to-slate-500 dark:from-neutral-600 dark:via-neutral-300 dark:to-neutral-600 rounded-sm shadow-sm" />
+
+                  {/* Badge Clamp Jaw gripping straight into the card top slot */}
+                  <div className="w-9 h-[13px] -mt-[1px] rounded-b-md rounded-t-[2px] bg-gradient-to-b from-primary via-primary to-primary/85 border border-primary/50 shadow-[0_3px_8px_rgba(0,0,0,0.35)] flex items-center justify-center">
+                    <div className="w-4 h-0.5 rounded-full bg-primary-foreground/55" />
                   </div>
                 </div>
 
-                {/* Card Body: Clamped directly under the clip with zero gap */}
-                <div className="relative w-full min-h-[300px] rounded-[24px] bg-card/95 dark:bg-[#1a1a1a] border border-border/80 dark:border-white/10 p-6 flex flex-col items-center justify-between text-center shadow-[0_15px_35px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_50px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-2xl hover:border-primary/50 dark:hover:border-primary/50 group">
+                {/* Card Body: Punched lanyard slot cutout at top + clamped cleanly under jaw */}
+                <div className="relative w-full min-h-[300px] rounded-[24px] bg-card/95 dark:bg-[#1a1a1a] border border-border/80 dark:border-white/10 pt-8 pb-6 px-6 flex flex-col items-center justify-between text-center shadow-[0_15px_35px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_50px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-2xl hover:border-primary/50 dark:hover:border-primary/50 group">
+                  {/* Punched Badge Slot Cutout on top edge of card */}
+                  <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-background/90 dark:bg-black/70 border border-border/60 dark:border-white/15 shadow-inner pointer-events-none" />
                   {/* Subtle Card Glare Highlight */}
                   <div className="absolute inset-0 rounded-[24px] bg-gradient-to-b from-white/10 dark:from-white/[0.04] to-transparent pointer-events-none" />
 

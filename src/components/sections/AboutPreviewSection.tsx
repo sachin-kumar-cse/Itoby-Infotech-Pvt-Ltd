@@ -1,10 +1,10 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 const features = [
   "Custom Software & Web Solutions",
@@ -20,18 +20,24 @@ export const AboutPreviewSection = () => {
   const isImageInView = useInView(imageRef, { once: true, amount: 0.15 });
   const isTextInView = useInView(contentRef, { once: true, amount: 0.15 });
 
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  // GPU motion values eliminate React state re-renders on hover
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 150, damping: 20 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 150, damping: 20 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!imageRef.current) return;
     const rect = imageRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setMousePos({ x: x * 30, y: y * 30 });
+    rawRotateX.set(-y * 30);
+    rawRotateY.set(x * 30);
   };
 
   const handleMouseLeave = () => {
-    setMousePos({ x: 0, y: 0 });
+    rawRotateX.set(0);
+    rawRotateY.set(0);
   };
 
   return (
@@ -81,8 +87,8 @@ export const AboutPreviewSection = () => {
               {/* 3D Perspective Card Container with Real Software Dev Workspace */}
               <motion.div
                 style={{
-                  rotateX: -mousePos.y,
-                  rotateY: mousePos.x,
+                  rotateX,
+                  rotateY,
                   transformStyle: "preserve-3d",
                 }}
                 className="relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl border border-border/60 bg-card/40 backdrop-blur-xl overflow-hidden shadow-2xl flex items-center justify-center min-h-[260px] sm:min-h-[380px] group"

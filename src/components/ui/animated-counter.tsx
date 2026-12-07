@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useSpring, useTransform, UseInViewOptions } from "framer-motion";
 
@@ -7,6 +9,7 @@ interface AnimatedCounterProps {
   duration?: number;
   className?: string;
   margin?: UseInViewOptions["margin"];
+  formatNumber?: boolean;
 }
 
 export const AnimatedCounter = ({
@@ -15,6 +18,7 @@ export const AnimatedCounter = ({
   duration = 2,
   className = "",
   margin = "0px",
+  formatNumber = true,
 }: AnimatedCounterProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin });
@@ -25,9 +29,10 @@ export const AnimatedCounter = ({
     bounce: 0,
   });
 
-  const display = useTransform(spring, (current) =>
-    Math.round(current).toLocaleString()
-  );
+  const display = useTransform(spring, (current) => {
+    const rounded = Math.round(current);
+    return formatNumber ? rounded.toLocaleString() : String(rounded);
+  });
 
   useEffect(() => {
     if (isInView && !hasAnimated) {

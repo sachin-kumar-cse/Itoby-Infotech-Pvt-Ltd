@@ -12,6 +12,9 @@ import { WorkProcessSection } from "@/components/sections/WorkProcessSection";
 import ROICalculatorSection from "@/components/sections/ROICalculatorSection";
 
 import easy2buyImage from "@/assets/portfolio/easy2buy-ecommerce.webp";
+import iiplBillingImage from "@/assets/portfolio/iipl-billing.webp";
+import iiplCashmemoImage from "@/assets/portfolio/iipl-cashmemo.webp";
+import jetsetterssImage from "@/assets/portfolio/jetsetterss-travel.webp";
 import rainfraImage from "@/assets/portfolio/rainfra-architecture.webp";
 import kaspereyeImage from "@/assets/portfolio/kaspereye-security.webp";
 import solidedgeImage from "@/assets/portfolio/solidedge-construction.png";
@@ -20,12 +23,44 @@ import rentItobyImage from "@/assets/portfolio/rent-itoby.png";
 import leadItobyImage from "@/assets/portfolio/lead-itoby.png";
 
 import { PageHeroBanner } from "@/components/ui/page-hero-banner";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
+import { getImgSrc } from "@/lib/utils";
 
 const categories = ["All", "Website", "E-commerce", "Software"];
 
 const fallbackProjects = [
+  {
+    slug: "iipl-billing",
+    title: "IIPL Billing SaaS – GST Invoicing ERP",
+    category: "Software",
+    description: "Proprietary IIPL commerce billing ERP with automated GST split, real-time inventory synchronization, and natural AI metrics.",
+    image: getImgSrc(iiplBillingImage),
+    results: "Company Product / SaaS",
+    tech: ["Next.js", "PostgreSQL", "Supabase", "TypeScript"],
+    client: "Company Product / Internal Project",
+    source: "hardcoded" as const,
+  },
+  {
+    slug: "iipl-cashmemo",
+    title: "IIPL Cashmemo – POS & Receipt SaaS",
+    category: "Software",
+    description: "Instant digital cash memo and tenant billing portal with thermal printer output and one-click WhatsApp PDF sharing.",
+    image: getImgSrc(iiplCashmemoImage),
+    results: "Company Product / SaaS",
+    tech: ["Next.js", "React", "Supabase", "SVG Print"],
+    client: "Company Product / Internal Project",
+    source: "hardcoded" as const,
+  },
+  {
+    slug: "jetsetterss-travel",
+    title: "Jetsetterss Travel – Flight & Cruise Portal",
+    category: "Website",
+    description: "Luxury travel booking portal featuring global flight discovery, cruise packages, and multi-currency pricing.",
+    image: getImgSrc(jetsetterssImage),
+    results: "Travel Booking Platform",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    client: "Jetsetterss Jet Set Go",
+    source: "hardcoded" as const,
+  },
   {
     slug: "easy2buy",
     title: "Easy2Buy E-commerce",

@@ -75,8 +75,10 @@ const ROICalculatorSection = () => {
     });
   };
 
+  const currencySymbol = currency === "INR" ? "₹" : currency === "AUD" ? "A$" : currency === "CAD" ? "C$" : "$";
+
   return (
-    <section className="section-padding bg-muted/30">
+    <section id="roi-calculator" className="section-padding bg-muted/30">
       <div className="container-wide max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -138,7 +140,7 @@ const ROICalculatorSection = () => {
 
             <div>
               <label className="text-sm font-medium text-foreground mb-2 block">
-                Current Monthly Revenue ({currency === "INR" ? "₹" : "$"})
+                Current Monthly Revenue ({currencySymbol})
               </label>
               <Input
                 type="number"
@@ -162,8 +164,8 @@ const ROICalculatorSection = () => {
                 className="my-4"
               />
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>{currency === "INR" ? "₹50K" : "$1K"}</span>
-                <span>{currency === "INR" ? "₹50L" : "$150K"}</span>
+                <span>{currency === "INR" ? "₹50K" : `${currencySymbol}1K`}</span>
+                <span>{currency === "INR" ? "₹50L" : `${currencySymbol}150K`}</span>
               </div>
             </div>
 
@@ -237,8 +239,8 @@ const ROICalculatorSection = () => {
               <Gauge className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h4 className="font-display font-bold text-foreground text-base">Want to analyze your existing website?</h4>
-              <p className="text-xs text-muted-foreground">Run an instant AI performance, speed & mobile UX audit on your domain.</p>
+              <h4 className="font-display font-bold text-foreground text-base">Want an engineering review of your website?</h4>
+              <p className="text-xs text-muted-foreground">Request a manual Core Web Vitals, mobile UX &amp; technical SEO review for your domain.</p>
             </div>
           </div>
 
@@ -248,7 +250,7 @@ const ROICalculatorSection = () => {
             onClick={() => setIsAuditOpen(true)}
             className="rounded-xl gap-2 text-xs border-primary/40 text-primary hover:bg-primary/10 shrink-0"
           >
-            <Zap className="w-3.5 h-3.5" /> Run Instant Site Audit
+            <Zap className="w-3.5 h-3.5" /> Request Technical Review
           </Button>
         </div>
       </div>

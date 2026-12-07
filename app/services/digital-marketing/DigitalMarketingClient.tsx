@@ -29,8 +29,7 @@ import {
 } from "@/components/ui/accordion";
 import { CTASection } from "@/components/sections/CTASection";
 import { PricingSection } from "@/components/sections/PricingSection";
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
+import { getImgSrc } from "@/lib/utils";
 
 const offerings = [
   { icon: Search, title: "SEO Services", description: "Improve your search rankings and drive organic traffic with proven SEO strategies." },

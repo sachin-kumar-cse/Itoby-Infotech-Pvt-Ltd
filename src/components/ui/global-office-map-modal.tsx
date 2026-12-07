@@ -1,4 +1,7 @@
+"use client";
+
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, MapPin, Clock, Globe, PhoneCall, Mail, ShieldCheck, ArrowRight, Building, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -64,6 +67,7 @@ const officeHubs: OfficeHub[] = [
 ];
 
 export const GlobalOfficeMapModal = ({ isOpen, onClose }: GlobalOfficeMapModalProps) => {
+  const router = useRouter();
   const [selectedHubId, setSelectedHubId] = useState("noida");
   const [timeStrings, setTimeStrings] = useState<Record<string, string>>({});
 
@@ -92,12 +96,11 @@ export const GlobalOfficeMapModal = ({ isOpen, onClose }: GlobalOfficeMapModalPr
     return () => clearInterval(interval);
   }, []);
 
-  if (!isOpen) return null;
-
   const selectedHub = officeHubs.find((h) => h.id === selectedHubId) || officeHubs[0];
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
@@ -262,7 +265,7 @@ export const GlobalOfficeMapModal = ({ isOpen, onClose }: GlobalOfficeMapModalPr
                 className="w-full rounded-xl gap-2 text-xs"
                 onClick={() => {
                   onClose();
-                  window.location.href = "/book-appointment";
+                  router.push("/book-appointment");
                 }}
               >
                 Book Strategy Call With This Regional Hub <ArrowRight className="w-3.5 h-3.5" />
@@ -271,6 +274,7 @@ export const GlobalOfficeMapModal = ({ isOpen, onClose }: GlobalOfficeMapModalPr
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

@@ -25,6 +25,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { getImgSrc, type ImageAsset } from "@/lib/utils";
 
 export interface CaseStudy {
   title: string;
@@ -32,7 +33,7 @@ export interface CaseStudy {
   client: string;
   duration: string;
   year: string;
-  heroImage: any;
+  heroImage: ImageAsset;
   alt?: string;
   overview: string;
   challenge: string[];
@@ -54,7 +55,7 @@ export interface CaseStudy {
   relatedProjects: {
     title: string;
     category: string;
-    image: any;
+    image: ImageAsset;
     path: string;
     alt?: string;
   }[];
@@ -63,8 +64,6 @@ export interface CaseStudy {
 interface CaseStudyTemplateProps {
   caseStudy: CaseStudy;
 }
-
-const getImgSrc = (img: any) => typeof img === "string" ? img : img?.src || img;
 
 export const CaseStudyTemplate = ({ caseStudy }: CaseStudyTemplateProps) => {
   const pathname = usePathname();

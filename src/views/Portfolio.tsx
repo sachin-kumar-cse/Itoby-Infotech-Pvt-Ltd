@@ -221,7 +221,7 @@ const Portfolio = () => {
                       <div className="relative aspect-[16/10] overflow-hidden">
                         {project.image ? (
                           <img
-                            src={typeof project.image === "string" ? project.image : (project.image as any)?.src}
+                            src={typeof project.image === "string" ? project.image : (project.image as { src?: string })?.src}
                             alt={project.title}
                             loading="lazy"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

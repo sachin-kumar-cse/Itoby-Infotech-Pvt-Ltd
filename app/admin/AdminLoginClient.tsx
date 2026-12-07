@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -70,7 +71,7 @@ export default function AdminLoginClient() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <Card className="bg-card/80 backdrop-blur-2xl border-primary/25 shadow-[0_0_60px_rgba(132,204,22,0.15)] rounded-3xl overflow-hidden p-2 sm:p-4">
+        <Card className="bg-card/80 backdrop-blur-2xl border-primary/25 shadow-[0_0_60px_hsl(var(--primary)/0.2)] rounded-3xl overflow-hidden p-2 sm:p-4">
           <CardHeader className="text-center pb-4 pt-6 space-y-3">
             {/* Top Shield Logo */}
             <motion.div
@@ -172,14 +173,14 @@ export default function AdminLoginClient() {
             {/* Footer & Security Note */}
             <div className="mt-6 pt-4 border-t border-border/40 text-center space-y-3">
               <p className="text-[11px] text-muted-foreground/80 flex items-center justify-center gap-1.5">
-                🔒 256-Bit SSL Encrypted Management Access
+                Protected Administrator Portal
               </p>
-              <a
+              <Link
                 href="/"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
               >
                 ← Back to Main Website
-              </a>
+              </Link>
             </div>
           </CardContent>
         </Card>

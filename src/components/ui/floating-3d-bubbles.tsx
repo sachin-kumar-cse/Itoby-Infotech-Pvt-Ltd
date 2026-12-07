@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useRef } from "react";
+import { observeCanvasVisibility, observePrimaryHsl } from "@/lib/canvasTheme";
 
 interface Floating3DBubblesProps {
   className?: string;
@@ -14,12 +17,15 @@ export const Floating3DBubbles = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let primaryHsl = "218 100% 46%";
     let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
 
@@ -87,7 +93,7 @@ export const Floating3DBubbles = ({
         }
       }
 
-      draw(ctx: CanvasRenderingContext2D) {
+      draw(ctx: CanvasRenderingContext2D, themeHsl: string) {
         // Perspective scaling
         const fov = 400;
         if (fov + this.z <= 0) return;
@@ -98,36 +104,21 @@ export const Floating3DBubbles = ({
         ctx.save();
         ctx.translate(this.x, this.y);
 
-        // Glass sphere radial gradient
-        const gradient = ctx.createRadialGradient(
-          -drawRadius * 0.3,
-          -drawRadius * 0.3,
-          drawRadius * 0.1,
-          0,
-          0,
-          drawRadius
-        );
-
-        gradient.addColorStop(0, `hsla(${this.hue}, 100%, 75%, ${this.alpha * 0.9})`);
-        gradient.addColorStop(0.3, `hsla(${this.hue}, 90%, 55%, ${this.alpha * 0.4})`);
-        gradient.addColorStop(0.75, `hsla(${this.hue}, 80%, 40%, ${this.alpha * 0.15})`);
-        gradient.addColorStop(1, `hsla(${this.hue}, 100%, 50%, ${this.alpha * 0.6})`);
-
-        // Render bubble body
+        // Lightweight translucent body without per-frame gradient allocations
         ctx.beginPath();
         ctx.arc(0, 0, drawRadius, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
+        ctx.fillStyle = `hsl(${themeHsl} / ${this.alpha * 0.16})`;
         ctx.fill();
 
         // Glass Rim Highlight
-        ctx.lineWidth = 1.2 * scale;
-        ctx.strokeStyle = `hsla(${this.hue}, 100%, 85%, ${this.alpha * 0.8})`;
+        ctx.lineWidth = 1.1 * scale;
+        ctx.strokeStyle = `hsl(${themeHsl} / ${this.alpha * 0.55})`;
         ctx.stroke();
 
         // 3D Specular Reflection Spot (Glass Highlight)
         ctx.beginPath();
-        ctx.arc(-drawRadius * 0.35, -drawRadius * 0.35, drawRadius * 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.85})`;
+        ctx.arc(-drawRadius * 0.35, -drawRadius * 0.35, drawRadius * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.65})`;
         ctx.fill();
 
         ctx.restore();
@@ -139,18 +130,16 @@ export const Floating3DBubbles = ({
 
     let isVisible = true;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible && !animationFrameId) {
-            render();
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(canvas);
+    const stopThemeObserver = observePrimaryHsl((hsl) => {
+      primaryHsl = hsl;
+    });
+
+    const stopVisObserver = observeCanvasVisibility(canvas, (visible) => {
+      isVisible = visible;
+      if (isVisible && !animationFrameId) {
+        render();
+      }
+    });
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!canvas || !isVisible) return;
@@ -187,7 +176,7 @@ export const Floating3DBubbles = ({
       // Render all 3D glass bubbles
       for (let i = 0; i < bubbles.length; i++) {
         bubbles[i].update();
-        bubbles[i].draw(ctx);
+        bubbles[i].draw(ctx, primaryHsl);
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -201,7 +190,8 @@ export const Floating3DBubbles = ({
         window.removeEventListener("mouseleave", handleMouseLeave);
       }
       window.removeEventListener("resize", handleResize);
-      observer.disconnect();
+      stopThemeObserver();
+      stopVisObserver();
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, [count, interactive]);

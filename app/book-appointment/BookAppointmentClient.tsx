@@ -151,7 +151,7 @@ export default function BookAppointmentClient() {
                     </div>
                     <div>
                       <label className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
-                      <Input type="email" placeholder="Email_Address" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-background" />
+                      <Input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-background" />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-foreground mb-1.5 block">Phone</label>

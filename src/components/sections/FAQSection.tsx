@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: "What technologies does Itoby Infotech use?",
-    answer: "Our core engineering stack includes Next.js 15 App Router, React 19, TypeScript, Node.js, Python, Supabase PostgreSQL, Docker, AWS, and Vercel Edge infrastructure."
+    answer: "Our core engineering stack includes Next.js 15 App Router, React 18, TypeScript, Node.js, Python, Supabase PostgreSQL, Docker, AWS, and Vercel Edge infrastructure."
   },
   {
     question: "How long does custom software development take?",

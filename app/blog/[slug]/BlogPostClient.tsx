@@ -35,6 +35,11 @@ export default function BlogPostClient({ slug }: { slug: string }) {
   const [post, setPost] = useState<BlogPostData | null>(initialFallback as BlogPostData | null);
   const [relatedPosts, setRelatedPosts] = useState<BlogPostData[]>(initialRelated as BlogPostData[]);
   const [isLoading, setIsLoading] = useState(!initialFallback);
+  const [shareUrl, setShareUrl] = useState(`https://www.itobyinfotech.com/blog/${slug}`);
+
+  useEffect(() => {
+    setShareUrl(window.location.href);
+  }, [slug]);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -86,7 +91,6 @@ export default function BlogPostClient({ slug }: { slug: string }) {
     );
   }
 
-  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const breadcrumbJsonLd = generateBreadcrumbJsonLd(post);
 
   return (

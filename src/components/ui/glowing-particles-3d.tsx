@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useRef } from "react";
+import { observeCanvasVisibility, observePrimaryHsl } from "@/lib/canvasTheme";
 
 interface GlowingParticles3DProps {
   count?: number;
@@ -15,7 +18,11 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let animationFrameId = 0;
+    let isActive = true;
+    let primaryHsl = "218 100% 46%";
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -112,14 +119,21 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
     };
 
     if (interactive) {
-      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
     }
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const stopThemeObserver = observePrimaryHsl((hsl) => {
+      primaryHsl = hsl;
+    });
 
     // Animation runner loop
     const animate = () => {
+      if (!isActive) {
+        animationFrameId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
-      const primaryHsl = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "75 100% 50%";
       const fov = 350;
 
       // Slow, fluid 3D rotation based on cursor offset
@@ -135,11 +149,11 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
         const p = particles[i];
         
         // Rotate Y axis
-        let nx = p.x * cosY - p.z * sinY;
-        let nz = p.z * cosY + p.x * sinY;
+        const nx = p.x * cosY - p.z * sinY;
+        const nz = p.z * cosY + p.x * sinY;
         
         // Rotate X axis
-        let ny = p.y * cosX - nz * sinX;
+        const ny = p.y * cosX - nz * sinX;
         p.z = nz * cosX + p.y * sinX;
         p.x = nx;
         p.y = ny;
@@ -185,6 +199,13 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
       animationFrameId = requestAnimationFrame(animate);
     };
 
+    const stopVisObserver = observeCanvasVisibility(canvas, (visible) => {
+      isActive = visible;
+      if (visible && !animationFrameId) {
+        animate();
+      }
+    });
+
     animate();
 
     return () => {
@@ -192,7 +213,9 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
         window.removeEventListener("mousemove", handleMouseMove);
       }
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stopThemeObserver();
+      stopVisObserver();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, [count, interactive]);
 

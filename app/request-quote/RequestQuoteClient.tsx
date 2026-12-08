@@ -464,20 +464,20 @@ export default function RequestQuoteClient() {
               </AnimatePresence>
 
               {/* Navigation */}
-              <div className="flex justify-between mt-8">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 mt-8">
                 {step > 1 ? (
-                  <Button variant="outline" size="lg" onClick={() => setStep(step - 1)} className="rounded-xl gap-2">
+                  <Button variant="outline" size="lg" onClick={() => setStep(step - 1)} className="w-full sm:w-auto rounded-xl gap-2">
                     <ArrowLeft className="w-4 h-4" /> Back
                   </Button>
                 ) : (
                   <div />
                 )}
                 {step < 3 ? (
-                  <Button size="lg" onClick={() => setStep(step + 1)} disabled={!canProceed()} className="rounded-xl gap-2">
+                  <Button size="lg" onClick={() => setStep(step + 1)} disabled={!canProceed()} className="w-full sm:w-auto rounded-xl gap-2">
                     Next Step <ArrowRight className="w-4 h-4" />
                   </Button>
                 ) : (
-                  <Button size="lg" onClick={handleSubmit} disabled={!canProceed() || isSubmitting} className="rounded-xl gap-2 min-w-[200px]">
+                  <Button size="lg" onClick={handleSubmit} disabled={!canProceed() || isSubmitting} className="w-full sm:w-auto sm:min-w-[200px] rounded-xl gap-2">
                     {isSubmitting ? (
                       <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} className="w-5 h-5 border-2 border-primary-foreground border-t-transparent rounded-full" />
                     ) : (

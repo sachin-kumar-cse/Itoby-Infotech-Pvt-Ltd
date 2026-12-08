@@ -239,7 +239,7 @@ export const TechStackSection = () => {
         </motion.div>
 
         {/* Interactive 4-Layer Architecture Pipeline Bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 sm:mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8 sm:mb-10">
           {architecturePipeline.map((layer) => {
             const LayerIcon = layer.icon;
             const isLayerSelected = activeCategory === layer.category;

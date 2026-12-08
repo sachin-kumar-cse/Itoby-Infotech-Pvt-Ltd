@@ -121,7 +121,7 @@ export const HeroSection = () => {
       {/* Subtle Tone-Adaptive Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.035)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.035)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_50%,transparent_100%)] pointer-events-none z-0" />
 
-      <motion.div style={{ y: textY, opacity }} className="container-wide relative z-10 pt-24 sm:pt-32 pb-16 sm:pb-20">
+      <motion.div style={{ y: textY, opacity }} className="container-wide relative z-10 pt-24 sm:pt-32 pb-16 sm:pb-28">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Content */}
           <div className="space-y-6 sm:space-y-8">
@@ -390,12 +390,12 @@ export const HeroSection = () => {
         </div>
       </motion.div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator (Desktop / Tablet only so mobile stats remain unobstructed) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2"
+        className="hidden md:block absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}

@@ -229,17 +229,17 @@ export default function ContactClient() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="grid grid-cols-3 gap-3"
+                className="grid grid-cols-3 gap-2 sm:gap-3"
               >
                 {[
                   { value: "24h", label: "Response Time", icon: Clock },
                   { value: "2017", label: "Incorporated", icon: Globe },
                   { value: "Dedicated", label: "Direct Support", icon: Headphones },
                 ].map((stat) => (
-                  <div key={stat.label} className="p-3 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 text-center">
+                  <div key={stat.label} className="p-2.5 sm:p-3 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 text-center">
                     <stat.icon className="w-4 h-4 text-primary mx-auto mb-1.5" />
-                    <p className="text-lg font-display font-bold">{stat.value}</p>
-                    <p className="text-[10px] text-muted-foreground">{stat.label}</p>
+                    <p className="text-sm sm:text-lg font-display font-bold truncate">{stat.value}</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">{stat.label}</p>
                   </div>
                 ))}
               </motion.div>

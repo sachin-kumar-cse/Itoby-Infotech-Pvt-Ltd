@@ -440,7 +440,7 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Bar with Currency Selector */}
-      <div className="border-t border-border py-6 relative bg-background/50 backdrop-blur-md">
+      <div className="border-t border-border pt-6 pb-40 sm:pb-6 relative bg-background/50 backdrop-blur-md">
         <div className="container-wide flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-muted-foreground">
           <p className="text-center md:text-left">
             © {currentYear} Itoby Infotech Private Limited. CIN: U74999DL2017PTC310615. All rights reserved.

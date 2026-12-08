@@ -115,9 +115,11 @@ export const OfficeLocations = () => {
             variant="outline"
             size="lg"
             onClick={() => setIsMapOpen(true)}
-            className="rounded-2xl gap-2 border-primary/40 text-primary hover:bg-primary/10 shadow-lg shadow-primary/10"
+            className="w-full sm:w-auto max-w-full h-auto py-3 px-4 sm:px-6 whitespace-normal text-center leading-snug rounded-2xl gap-2 border-primary/40 text-primary hover:bg-primary/10 shadow-lg shadow-primary/10"
           >
-            <Globe className="w-4 h-4" /> Open Interactive Global Map & Live Timezones <ArrowRight className="w-4 h-4" />
+            <Globe className="w-4 h-4 shrink-0" />
+            <span>Open Interactive Global Map &amp; Live Timezones</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Button>
         </div>
       </div>

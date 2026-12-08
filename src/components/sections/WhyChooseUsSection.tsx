@@ -50,7 +50,7 @@ export const WhyChooseUsSection = () => {
             className="group relative md:col-span-2 lg:col-span-2 min-h-[460px] sm:min-h-[480px] lg:h-[500px] rounded-[32px] sm:rounded-[38px] p-8 sm:p-10 lg:p-12 bg-[#F4F6F8] dark:bg-[#1C1C1C] border border-neutral-200/80 dark:border-white/[0.08] flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500"
           >
             {/* 3D Robot Head Illustration */}
-            <div className="absolute -right-12 sm:-right-4 lg:right-0 top-1/2 -translate-y-1/2 w-[300px] sm:w-[380px] lg:w-[460px] pointer-events-none select-none z-0">
+            <div className="absolute -right-20 top-1/3 -translate-y-1/2 w-[230px] opacity-65 sm:opacity-100 sm:-right-4 sm:top-1/2 sm:w-[380px] lg:right-0 lg:w-[460px] pointer-events-none select-none z-0">
               <motion.img
                 src="/images/services/service-ai.webp"
                 alt="AI-powered solutions"
@@ -58,6 +58,9 @@ export const WhyChooseUsSection = () => {
                 loading="lazy"
               />
             </div>
+
+            {/* Protective Mobile Readability Scrim */}
+            <div className="sm:hidden absolute inset-0 bg-gradient-to-r from-[#F4F6F8] via-[#F4F6F8]/80 to-transparent dark:from-[#1C1C1C] dark:via-[#1C1C1C]/80 dark:to-transparent z-[1] pointer-events-none" />
 
             {/* Title */}
             <div className="relative z-10">

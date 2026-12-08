@@ -90,6 +90,7 @@ const featureNames = Object.keys(basePlans[0].features);
 export const ServiceComparisonSection = () => {
   const { currency, symbol } = useCurrency();
   const [activeTab, setActiveTab] = useState<"matrix" | "builder">("matrix");
+  const [mobilePlanIndex, setMobilePlanIndex] = useState(1);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["web", "seo"]);
 
   const getPlanPrice = (plan: typeof basePlans[0]) => {
@@ -175,9 +176,90 @@ export const ServiceComparisonSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="overflow-x-auto"
           >
-            <div className="min-w-[700px]">
+            {/* Mobile Interactive Plan Switcher (< md) */}
+            <div className="md:hidden space-y-5">
+              <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-secondary/70 border border-border/60">
+                {basePlans.map((plan, idx) => (
+                  <button
+                    key={plan.name}
+                    type="button"
+                    onClick={() => setMobilePlanIndex(idx)}
+                    className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+                      mobilePlanIndex === idx
+                        ? "bg-primary text-primary-foreground shadow-sm font-bold"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {plan.name}
+                  </button>
+                ))}
+              </div>
+
+              {(() => {
+                const activePlan = basePlans[mobilePlanIndex] || basePlans[0];
+                return (
+                  <div
+                    className={`relative p-6 rounded-3xl backdrop-blur-xl ${
+                      activePlan.popular
+                        ? "bg-primary/10 border-2 border-primary/50 shadow-xl shadow-primary/10"
+                        : "bg-card/60 border border-border/60"
+                    }`}
+                  >
+                    {activePlan.popular && (
+                      <div className="inline-flex items-center gap-1 px-3 py-1 bg-primary rounded-full text-primary-foreground text-xs font-bold mb-3">
+                        <Sparkles size={12} /> Most Popular
+                      </div>
+                    )}
+                    <div className="flex items-baseline justify-between gap-3 mb-2">
+                      <h3 className="font-display text-2xl font-bold">{activePlan.name}</h3>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-2xl font-bold text-primary">{getPlanPrice(activePlan)}</span>
+                        <span className="text-muted-foreground text-xs">{activePlan.period}</span>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground text-xs mb-5">{activePlan.description}</p>
+
+                    <div className="space-y-2.5 border-t border-border/50 pt-4 mb-6">
+                      {featureNames.map((feature) => {
+                        const included = activePlan.features[feature as keyof typeof activePlan.features];
+                        return (
+                          <div key={feature} className="flex items-center justify-between gap-3 text-sm">
+                            <span className={included ? "text-foreground font-medium" : "text-muted-foreground/70"}>
+                              {feature}
+                            </span>
+                            {included ? (
+                              <div className="w-6 h-6 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
+                                <Check size={13} className="text-primary" />
+                              </div>
+                            ) : (
+                              <div className="w-6 h-6 rounded-full bg-muted/30 flex items-center justify-center shrink-0">
+                                <X size={13} className="text-muted-foreground/50" />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <Button
+                      variant={activePlan.popular ? "hero" : "outline"}
+                      size="lg"
+                      className="w-full rounded-xl gap-2 text-xs"
+                      asChild
+                    >
+                      <Link href={`/request-quote?plan=${encodeURIComponent(activePlan.name)}`}>
+                        Get Started With {activePlan.name} <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </Button>
+                  </div>
+                );
+              })()}
+            </div>
+
+            {/* Desktop Full Comparison Table (>= md) */}
+            <div className="hidden md:block overflow-x-auto">
+              <div className="min-w-[700px]">
               {/* Plan Headers */}
               <div className="grid grid-cols-4 gap-4 mb-6">
                 <div />
@@ -251,6 +333,7 @@ export const ServiceComparisonSection = () => {
                 ))}
               </div>
             </div>
+            </div>
           </motion.div>
         )}
 
@@ -275,14 +358,14 @@ export const ServiceComparisonSection = () => {
                   <div
                     key={feat.id}
                     onClick={() => toggleAddon(feat.id)}
-                    className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
+                    className={`p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
                       isSelected
                         ? "border-primary bg-primary/10 shadow-md ring-1 ring-primary/30"
                         : "border-border/60 bg-card/60 hover:bg-card"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                         isSelected ? "bg-primary text-primary-foreground" : "border border-border/80 bg-background"
                       }`}>
                         {isSelected && <Check className="w-4 h-4 stroke-[3]" />}
@@ -290,7 +373,7 @@ export const ServiceComparisonSection = () => {
                       <span className="font-display font-semibold text-sm text-foreground">{feat.name}</span>
                     </div>
 
-                    <span className="font-mono text-xs font-bold text-primary">+ {featPrice}</span>
+                    <span className="font-mono text-xs font-bold text-primary shrink-0 whitespace-nowrap">+ {featPrice}</span>
                   </div>
                 );
               })}

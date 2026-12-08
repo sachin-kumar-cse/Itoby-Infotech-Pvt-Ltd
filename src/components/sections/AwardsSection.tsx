@@ -212,7 +212,7 @@ export const AwardsSection = () => {
                     <span className={`font-serif text-3xl font-bold shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`}>
                       {item.num}
                     </span>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-foreground truncate">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug">
                       {item.title}
                     </h3>
                   </div>

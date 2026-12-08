@@ -202,26 +202,28 @@ export const PageHeroBanner = ({
             <span>Home</span>
           </Link>
 
-          {breadcrumbs.map((item, idx) => {
-            const isLast = idx === breadcrumbs.length - 1;
-            return (
-              <div key={idx} className="flex items-center gap-2 text-xs">
-                <ChevronRight size={12} className="text-muted-foreground/60" />
-                {item.path && !isLast ? (
-                  <Link
-                    href={item.path}
-                    className="text-muted-foreground hover:text-primary transition-colors font-medium"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span className="text-primary font-semibold tracking-wide">
-                    {item.label}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+          {breadcrumbs
+            .filter((item) => item.label.trim().toLowerCase() !== "home")
+            .map((item, idx, filtered) => {
+              const isLast = idx === filtered.length - 1;
+              return (
+                <div key={idx} className="flex items-center gap-2 text-xs">
+                  <ChevronRight size={12} className="text-muted-foreground/60" />
+                  {item.path && !isLast ? (
+                    <Link
+                      href={item.path}
+                      className="text-muted-foreground hover:text-primary transition-colors font-medium"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span className="text-primary font-semibold tracking-wide">
+                      {item.label}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
         </motion.nav>
 
         {/* Title & Badge */}

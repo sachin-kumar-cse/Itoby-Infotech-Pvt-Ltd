@@ -71,7 +71,7 @@ export default function BlogClient() {
 
   const featuredPosts = posts.filter(post => post.featured);
 
-  const rssUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL || ""}/functions/v1/rss-feed`;
+  const rssUrl = "/rss.xml";
 
   const hasActiveFilters = selectedCategory !== "All" || searchQuery.length > 0;
   const clearFilters = () => { setSelectedCategory("All"); setSearchQuery(""); };

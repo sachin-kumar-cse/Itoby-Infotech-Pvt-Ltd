@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { comparisonList } from "@/data/comparisonData";
+import { buildPageMetadata } from "@/lib/seo";
 import CompareClient from "./CompareClient";
 
 interface Props {
@@ -23,19 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${comparison.title} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: comparison.title,
     description: comparison.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/comparison/${slug}`,
-    },
-    openGraph: {
-      title: `${comparison.title} | Itoby Infotech`,
-      description: comparison.heroDescription,
-      url: `https://www.itobyinfotech.com/comparison/${slug}`,
-      type: "website",
-    },
-  };
+    path: `/comparison/${slug}`,
+  });
 }
 
 export default async function ComparisonPage({ params }: Props) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { productsList } from "@/data/productsData";
+import { buildPageMetadata } from "@/lib/seo";
 import ProductSlugClient from "./ProductSlugClient";
 
 interface Props {
@@ -17,25 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${product.name} - ${product.tagline} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: `${product.name} - ${product.tagline}`,
     description: product.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/products/${slug}`,
-    },
-    openGraph: {
-      title: `${product.name} - ${product.tagline} | Itoby Infotech`,
-      description: product.heroDescription,
-      url: `https://www.itobyinfotech.com/products/${slug}`,
-      siteName: "Itoby Infotech",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${product.name} - ${product.tagline} | Itoby Infotech`,
-      description: product.heroDescription,
-    },
-  };
+    path: `/products/${slug}`,
+  });
 }
 
 export async function generateStaticParams() {

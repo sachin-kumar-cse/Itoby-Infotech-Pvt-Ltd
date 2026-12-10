@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pricingGuidesList } from "@/data/pricingData";
+import { buildPageMetadata } from "@/lib/seo";
 import PricingClient from "./PricingClient";
 
 interface Props {
@@ -23,19 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${guide.title} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: guide.title,
     description: guide.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/pricing/${slug}`,
-    },
-    openGraph: {
-      title: `${guide.title} | Itoby Infotech`,
-      description: guide.heroDescription,
-      url: `https://www.itobyinfotech.com/pricing/${slug}`,
-      type: "website",
-    },
-  };
+    path: `/pricing/${slug}`,
+  });
 }
 
 export default async function PricingGuidePage({ params }: Props) {

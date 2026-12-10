@@ -437,7 +437,7 @@ export const CaseStudyTemplate = ({ caseStudy }: CaseStudyTemplateProps) => {
             <div className="p-4 rounded-2xl bg-card border border-border/60 space-y-2">
               <span className="text-xs font-bold text-primary block uppercase tracking-wider">Related Services</span>
               <div className="flex flex-col gap-1.5 text-xs font-medium text-muted-foreground">
-                <Link href="/services/custom-software-development" className="hover:text-primary transition-colors">→ Custom Software Development</Link>
+                <Link href="/services/software-solutions" className="hover:text-primary transition-colors">→ Custom Software Development</Link>
                 <Link href="/services/mobile-app" className="hover:text-primary transition-colors">→ Mobile App Development</Link>
                 <Link href="/services/saas-development-company" className="hover:text-primary transition-colors">→ SaaS Development Company</Link>
                 <Link href="/services/web-design" className="hover:text-primary transition-colors">→ Web Development Company</Link>

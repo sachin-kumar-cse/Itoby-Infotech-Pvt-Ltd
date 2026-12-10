@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resourcesList } from "@/data/resourcesData";
+import { buildPageMetadata } from "@/lib/seo";
 import ResourceClient from "./ResourceClient";
 
 interface Props {
@@ -23,19 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${resource.title} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: resource.title,
     description: resource.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/resources/${slug}`,
-    },
-    openGraph: {
-      title: `${resource.title} | Itoby Infotech`,
-      description: resource.heroDescription,
-      url: `https://www.itobyinfotech.com/resources/${slug}`,
-      type: "website",
-    },
-  };
+    path: `/resources/${slug}`,
+  });
 }
 
 export default async function ResourcePage({ params }: Props) {

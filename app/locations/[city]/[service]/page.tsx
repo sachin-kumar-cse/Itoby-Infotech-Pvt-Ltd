@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locationsList } from "@/data/locationsData";
+import { buildPageMetadata } from "@/lib/seo";
 import LocationClient from "./LocationClient";
 
 interface Props {
@@ -26,19 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${loc.title} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: loc.title,
     description: loc.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/locations/${city}/${service}`,
-    },
-    openGraph: {
-      title: `${loc.title} | Itoby Infotech`,
-      description: loc.heroDescription,
-      url: `https://www.itobyinfotech.com/locations/${city}/${service}`,
-      type: "website",
-    },
-  };
+    path: `/locations/${city}/${service}`,
+  });
 }
 
 export default async function LocationPage({ params }: Props) {

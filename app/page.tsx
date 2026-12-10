@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ClientsMarqueeSection } from "@/components/sections/ClientsMarqueeSection";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Website Development Company | AI, SaaS & Software | Itoby Infotech",
+  description:
+    "Itoby Infotech Pvt. Ltd. is a premier website development company & SaaS lab engineering custom software, mobile apps, digital marketing & AI solutions.",
+  path: "/",
+  noBrandSuffix: true,
+});
 
 const StatsCounterSection = dynamic(() =>
   import("@/components/sections/StatsCounterSection").then((m) => m.StatsCounterSection)

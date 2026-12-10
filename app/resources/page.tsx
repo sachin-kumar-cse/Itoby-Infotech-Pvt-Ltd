@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import ResourcesHubClient from "./ResourcesHubClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Engineering Resources & Developer Checklists",
   description: "Free technical SEO audit checklists, web development glossaries, and software architecture whitepapers from Itoby Infotech.",
-  alternates: {
-    canonical: "https://www.itobyinfotech.com/resources",
-  },
-};
+  path: "/resources",
+});
 
 export default function ResourcesHubPage() {
   return <ResourcesHubClient />;

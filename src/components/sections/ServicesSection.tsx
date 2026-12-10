@@ -348,7 +348,7 @@ const studioCards: StudioCard[] = [
     icon3D: "⚙️",
     title: "CUSTOM SOFTWARE LAB",
     description: "Bespoke enterprise software architectures, microservices pipelines & sub-second databases.",
-    actionUrl: "/services/custom-software-development",
+    actionUrl: "/services/software-solutions",
     isExternal: false,
     renderCapsule: () => (
       <div className="w-full h-full bg-gradient-to-b from-[#3d1bb8] to-[#1e0a75] p-3 flex flex-col justify-between text-white font-mono">

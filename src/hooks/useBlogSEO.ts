@@ -4,6 +4,7 @@ export interface BlogSEOData {
   slug: string;
   category: string;
   author: string;
+  author_role?: string;
   image: string;
   created_at: string;
   updated_at?: string;
@@ -12,7 +13,10 @@ export interface BlogSEOData {
 
 export function generateBlogJsonLd(post: BlogSEOData, siteUrl = "https://www.itobyinfotech.com") {
   const url = `${siteUrl}/blog/${post.slug}`;
-  const wordCount = post.content.replace(/<[^>]*>/g, "").split(/\s+/).length;
+  const imageUrl = post.image?.startsWith("http")
+    ? post.image
+    : `${siteUrl}${post.image?.startsWith("/") ? post.image : "/images/og-default.png"}`;
+  const wordCount = post.content.replace(/<[^>]*>/g, "").split(/\s+/).filter(Boolean).length;
   const readTime = Math.max(1, Math.ceil(wordCount / 200));
 
   return {
@@ -20,21 +24,22 @@ export function generateBlogJsonLd(post: BlogSEOData, siteUrl = "https://www.ito
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: post.image,
+    image: imageUrl,
     url,
     datePublished: post.created_at,
     dateModified: post.updated_at || post.created_at,
     author: {
       "@type": "Person",
       name: post.author,
+      ...(post.author_role ? { jobTitle: post.author_role } : {}),
     },
     publisher: {
       "@type": "Organization",
-      name: "Itoby Infotech",
+      name: "Itoby Infotech Private Limited",
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: "https://www.itobyinfotech.com/images/logo.png",
+        url: `${siteUrl}/images/itoby-brand-logo.png`,
       },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },

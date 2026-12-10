@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { industriesList } from "@/data/industriesData";
+import { buildPageMetadata } from "@/lib/seo";
 import IndustryClient from "./IndustryClient";
 
 interface Props {
@@ -23,28 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = industry.seoTitle || `${industry.title} | Itoby Infotech`;
-  const description = industry.metaDescription || industry.heroDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/industries/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://www.itobyinfotech.com/industries/${slug}`,
-      siteName: "Itoby Infotech",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: industry.seoTitle || industry.title,
+    description: industry.metaDescription || industry.heroDescription,
+    path: `/industries/${slug}`,
+  });
 }
 
 export default async function IndustryPage({ params }: Props) {

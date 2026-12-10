@@ -61,7 +61,7 @@ const aboutSchema = {
     "@type": "Organization",
     name: "Itoby Infotech Private Limited",
     url: "https://www.itobyinfotech.com",
-    logo: "https://www.itobyinfotech.com/images/logo.png"
+    logo: "https://www.itobyinfotech.com/images/itoby-brand-logo.png"
   }
 };
 

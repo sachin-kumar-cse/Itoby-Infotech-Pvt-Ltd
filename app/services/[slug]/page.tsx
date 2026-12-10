@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { detailedServicesList } from "@/data/servicesData";
+import { buildPageMetadata } from "@/lib/seo";
 import ServicesSlugClient from "./ServicesSlugClient";
 
 interface Props {
@@ -17,28 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = service.seoTitle || `${service.title} | Itoby Infotech`;
-  const description = service.metaDescription || service.heroDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/services/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://www.itobyinfotech.com/services/${slug}`,
-      siteName: "Itoby Infotech",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: service.seoTitle || service.title,
+    description: service.metaDescription || service.heroDescription,
+    path: `/services/${slug}`,
+  });
 }
 
 export async function generateStaticParams() {

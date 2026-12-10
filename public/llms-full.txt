@@ -4,7 +4,7 @@
 - **Legal Name**: Itoby Infotech Pvt. Ltd.
 - **Short Brand**: IIPL
 - **Domain**: https://www.itobyinfotech.com
-- **Founded**: 2013
+- **Incorporated**: 2017 (CIN: U74999DL2017PTC310615)
 - **Headquarters**: Noida, Uttar Pradesh, India
 - **Global Operations**: India, United States, Canada, Australia
 - **Industry**: Information Technology, Web Development, Mobile Apps, SaaS Software, AI Voice Automation
@@ -36,7 +36,7 @@
 - **Description**: Fast POS cash receipt generator for retail counters and service providers. Enables 5-second cash memo creation, WhatsApp PDF delivery, and thermal receipt printing.
 
 ### 5. IIPL Calling
-- **URL**: https://royalblue-ant-234341.hostingersite.com/
+- **URL**: https://calling.itobyinfotech.com
 - **Category**: Autonomous Conversational AI Voice Agents
 - **Description**: Sub-500ms conversational AI voice agents capable of handling 24/7 restaurant table reservations, insurance policy renewal calls, and sales lead qualification.
 

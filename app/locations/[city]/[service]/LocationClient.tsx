@@ -19,26 +19,36 @@ interface Props {
 }
 
 export default function LocationClient({ data }: Props) {
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: `Itoby Infotech Pvt. Ltd. - ${data.cityName}`,
-    image: "https://www.itobyinfotech.com/images/logo.png",
-    "@id": `https://www.itobyinfotech.com/locations/${data.citySlug}/${data.serviceSlug}`,
-    url: `https://www.itobyinfotech.com/locations/${data.citySlug}/${data.serviceSlug}`,
-    telephone: "+91-91427-73500",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: data.cityName,
-      addressRegion: data.region,
-      addressCountry: data.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 28.58,
-      longitude: 77.33,
-    },
-  };
+  const hasPhysicalOffice = data.citySlug === "noida" || data.citySlug === "delhi";
+  const officeCoords =
+    data.citySlug === "noida"
+      ? { latitude: 28.58, longitude: 77.33, streetAddress: "Sector-4", postalCode: "201301" }
+      : { latitude: 28.63, longitude: 77.28, streetAddress: "J-34/B, J-Block, Laxmi Nagar", postalCode: "110092" };
+
+  const localBusinessSchema = hasPhysicalOffice
+    ? {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        name: `Itoby Infotech Pvt. Ltd. - ${data.cityName}`,
+        image: "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
+        "@id": `https://www.itobyinfotech.com/locations/${data.citySlug}/${data.serviceSlug}`,
+        url: `https://www.itobyinfotech.com/locations/${data.citySlug}/${data.serviceSlug}`,
+        telephone: "+91-91427-73500",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: officeCoords.streetAddress,
+          addressLocality: data.cityName,
+          addressRegion: data.region,
+          postalCode: officeCoords.postalCode,
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: officeCoords.latitude,
+          longitude: officeCoords.longitude,
+        },
+      }
+    : null;
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -50,7 +60,14 @@ export default function LocationClient({ data }: Props) {
       name: "Itoby Infotech Pvt. Ltd.",
       url: "https://www.itobyinfotech.com",
     },
-    areaServed: data.cityName,
+    areaServed: {
+      "@type": "City",
+      name: data.cityName,
+      containedInPlace: {
+        "@type": "Country",
+        name: data.country,
+      },
+    },
     description: data.heroDescription,
   };
 
@@ -69,10 +86,12 @@ export default function LocationClient({ data }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
+      {localBusinessSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}

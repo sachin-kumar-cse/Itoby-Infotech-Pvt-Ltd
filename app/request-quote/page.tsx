@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import RequestQuoteClient from "./RequestQuoteClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Request a Quote - Project Estimate",
   description:
     "Get a custom price estimate for your web design, mobile app, digital marketing, or enterprise software project from Itoby Infotech.",
-  alternates: {
-    canonical: "https://www.itobyinfotech.com/request-quote",
-  },
-};
+  path: "/request-quote",
+});
 
 export default function RequestQuotePage() {
   return (

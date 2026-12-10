@@ -10,6 +10,7 @@ import {
   MotionValue,
 } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Sparkles, ExternalLink, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getImgSrc } from "@/lib/utils";
@@ -199,11 +200,12 @@ const VyntraTunnelCard = ({
           className="relative w-full rounded-[14px] overflow-hidden bg-muted/40 dark:bg-[#161616] mb-3 border border-border/60 dark:border-white/10 shadow-[inset_0_0_20px_rgba(0,0,0,0.15)] dark:shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]"
           style={{ aspectRatio: "1024 / 480" }}
         >
-          <img
+          <Image
             src={project.image}
             alt={project.title}
-            loading="lazy"
-            className="block w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            fill
+            sizes="(max-width: 1024px) 100vw, 520px"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </div>
 
@@ -408,11 +410,12 @@ export const FeaturedProjectsSection = () => {
                     className="relative w-full rounded-[14px] overflow-hidden bg-muted/40 dark:bg-[#161616] mb-3 border border-border/60 dark:border-white/10 shadow-[inset_0_0_20px_rgba(0,0,0,0.15)] dark:shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]"
                     style={{ aspectRatio: "1024 / 480" }}
                   >
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      loading="lazy"
-                      className="block w-full h-full object-cover object-center"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-center"
                     />
                   </div>
 

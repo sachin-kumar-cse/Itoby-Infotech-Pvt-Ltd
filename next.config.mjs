@@ -44,6 +44,85 @@ const nextConfig = {
         destination: '/blog/b2b-lead-generation-local-directory-ai-audits',
         permanent: true,
       },
+      // Asset safety redirects for legacy logo references
+      {
+        source: '/images/logo.png',
+        destination: '/images/itoby-brand-logo.png',
+        permanent: true,
+      },
+      {
+        source: '/logo.png',
+        destination: '/images/itoby-brand-logo.png',
+        permanent: true,
+      },
+      // Consolidate cannibalizing service URLs into canonical owners
+      {
+        source: '/services/saas-development',
+        destination: '/services/saas-development-company',
+        permanent: true,
+      },
+      {
+        source: '/services/web-development-company',
+        destination: '/services/web-design',
+        permanent: true,
+      },
+      {
+        source: '/services/mobile-app-development',
+        destination: '/services/mobile-app',
+        permanent: true,
+      },
+      {
+        source: '/services/custom-software-development',
+        destination: '/services/software-solutions',
+        permanent: true,
+      },
+      // Consolidate duplicate industry URLs into canonical parent verticals
+      {
+        source: '/industries/insurance-software-development',
+        destination: '/industries/insurance',
+        permanent: true,
+      },
+      {
+        source: '/industries/education-software-development',
+        destination: '/industries/education',
+        permanent: true,
+      },
+      {
+        source: '/industries/manufacturing-software-development',
+        destination: '/industries/manufacturing',
+        permanent: true,
+      },
+      {
+        source: '/industries/logistics-software-development',
+        destination: '/industries/logistics',
+        permanent: true,
+      },
+      {
+        source: '/industries/retail-software-development',
+        destination: '/industries/retail',
+        permanent: true,
+      },
+      // Consolidate duplicate technology URLs into canonical tech hubs
+      {
+        source: '/technology/nextjs-development',
+        destination: '/technology/nextjs',
+        permanent: true,
+      },
+      {
+        source: '/technology/react-development',
+        destination: '/technology/react',
+        permanent: true,
+      },
+      {
+        source: '/technology/nodejs-development',
+        destination: '/technology/nodejs',
+        permanent: true,
+      },
+      {
+        source: '/technology/python-development',
+        destination: '/technology/python',
+        permanent: true,
+      },
       {
         source: '/:path*',
         has: [

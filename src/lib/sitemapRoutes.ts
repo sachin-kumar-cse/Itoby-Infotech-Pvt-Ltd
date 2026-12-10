@@ -8,6 +8,7 @@ import { pricingGuidesList } from "@/data/pricingData";
 import { comparisonList } from "@/data/comparisonData";
 import { resourcesList } from "@/data/resourcesData";
 import { locationsList } from "@/data/locationsData";
+import { jobOpenings } from "@/data/jobs";
 import sitemapLastmod from "@/data/sitemapLastmod.json";
 
 export const SITE_URL = "https://www.itobyinfotech.com";
@@ -136,12 +137,11 @@ export function getSitemapRoutes(): SitemapRoute[] {
     lastModified: locationsLastModified,
   }));
 
-  const careerRoutes: SitemapRoute[] = [
-    {
-      path: "/careers/ui-ux-designer",
-      lastModified: latestOfSources("app/careers/[id]", "src/data/jobHelpers.ts"),
-    },
-  ];
+  const careerLastModified = latestOfSources("app/careers/[id]", "src/data/jobHelpers.ts", "src/data/jobs.ts");
+  const careerRoutes: SitemapRoute[] = jobOpenings.map((job) => ({
+    path: `/careers/${job.id}`,
+    lastModified: careerLastModified,
+  }));
 
   return [
     ...staticRoutes,

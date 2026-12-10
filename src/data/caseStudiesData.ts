@@ -79,7 +79,7 @@ export const caseStudiesList: CaseStudyData[] = [
       "Personalizing cold emails with instant performance metrics dramatically boosts B2B conversion trust."
     ],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" }
     ],
     relatedTechnologies: [
@@ -213,7 +213,7 @@ export const caseStudiesList: CaseStudyData[] = [
       "Ultra-high-resolution luxury imagery requires AVIF/WebP Next.js image optimization to maintain sub-second load times without compromising visual fidelity."
     ],
     relatedServices: [
-      { name: "Web Development Company", path: "/services/web-development-company" },
+      { name: "Web Development Company", path: "/services/web-design" },
       { name: "Digital Marketing", path: "/services/digital-marketing" }
     ],
     relatedTechnologies: [

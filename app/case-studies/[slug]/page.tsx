@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseStudiesList } from "@/data/caseStudiesData";
+import { buildPageMetadata } from "@/lib/seo";
 import CaseStudySlugClient from "./CaseStudySlugClient";
 
 interface Props {
@@ -17,25 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: `${caseStudy.title} | Itoby Infotech`,
+  return buildPageMetadata({
+    title: caseStudy.title,
     description: caseStudy.heroDescription,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/case-studies/${slug}`,
-    },
-    openGraph: {
-      title: `${caseStudy.title} | Itoby Infotech`,
-      description: caseStudy.heroDescription,
-      url: `https://www.itobyinfotech.com/case-studies/${slug}`,
-      siteName: "Itoby Infotech",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${caseStudy.title} | Itoby Infotech`,
-      description: caseStudy.heroDescription,
-    },
-  };
+    path: `/case-studies/${slug}`,
+    type: "article",
+  });
 }
 
 export async function generateStaticParams() {

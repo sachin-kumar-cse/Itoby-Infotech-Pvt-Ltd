@@ -18,7 +18,10 @@ export const GlowingParticles3D = ({ count, interactive = true, className }: Glo
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(max-width: 767px)").matches
+    ) return;
 
     let animationFrameId = 0;
     let isActive = true;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import PortfolioSlugClient from "./PortfolioSlugClient";
 
 interface Props {
@@ -57,32 +58,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
-  const title = item?.title || `${formattedTitle} Case Study | Itoby Infotech`;
+  const title = item?.title || `${formattedTitle} Case Study`;
   const description =
     item?.description ||
     `Explore the ${formattedTitle} case study and see how Itoby Infotech delivered digital transformation and measurable business results.`;
 
-  const canonicalUrl = `https://www.itobyinfotech.com/portfolio/${slug}`;
-
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: "Itoby Infotech",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+    path: `/portfolio/${slug}`,
+  });
 }
 
 export async function generateStaticParams() {

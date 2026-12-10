@@ -26,99 +26,6 @@ export interface DetailedServiceData {
 
 export const detailedServicesList: DetailedServiceData[] = [
   {
-    slug: "custom-software-development",
-    title: "Custom Software Development Company",
-    seoTitle: "Custom Software Development Company | Itoby Infotech",
-    metaDescription: "Itoby Infotech Pvt. Ltd. is a custom software development company engineering bespoke enterprise software, scalable microservices, custom ERP/CRM tools, and API integrations.",
-    heroBadge: "Bespoke Software Engineering",
-    heroDescription: "Itoby Infotech Pvt. Ltd. engineers custom software solutions, enterprise microservices, and automated business applications tailored to your exact operational workflows.",
-    overview: "Custom software development is the process of designing, building, deploying, and maintaining software tailored specifically to a business's unique operational requirements rather than adapting to generic off-the-shelf SaaS tools. Itoby Infotech Pvt. Ltd. delivers custom business applications, multi-tenant portals, legacy software modernization, and API integrations engineered for long-term scalability and 100% IP ownership.",
-    aiOverview: {
-      whatIs: "Custom software development is the engineering of bespoke applications built specifically around an organization's proprietary workflows, database schemas, and compliance requirements.",
-      whoNeeds: "Growing enterprises, mid-market companies, and SaaS founders who have outgrown generic off-the-shelf software and require full source code ownership, zero per-seat monthly license fees, and custom API integrations.",
-      capabilities: "Itoby Infotech Pvt. Ltd. delivers end-to-end custom software solutions including enterprise microservices, admin portals, custom ERP and CRM platforms, automated business pipelines, and cloud database modernizations.",
-      technologies: "Next.js 15, React 19, TypeScript, Node.js, Python, PostgreSQL, Supabase, Docker, AWS, GraphQL, and RESTful API Gateways.",
-      processSummary: "5-stage agile lifecycle: Technical Discovery & Architecture -> UI/UX Prototyping -> 2-Week Agile Sprints -> Security & Penetration Audits -> Production Cloud Deployment with SLA Maintenance.",
-      securityAndScalability: "Built with Role-Based Access Control (RBAC), OAuth 2.0, AES-256 database encryption, OWASP input validation, sub-second PostgreSQL indexing, and AWS/Vercel auto-scaling infrastructure."
-    },
-    benefits: [
-      "100% intellectual property ownership with zero recurring per-user seat licenses",
-      "Bespoke database schemas and API integrations built for your unique operations",
-      "Enterprise-grade security with Role-Based Access Control (RBAC) and OAuth 2.0",
-      "High-throughput microservices architecture with sub-second PostgreSQL query speeds",
-      "Seamless integration with legacy databases, CRMs, ERPs, and cloud APIs",
-      "24/7 SLA maintenance, automated CI/CD pipelines, and dedicated engineering support"
-    ],
-    features: [
-      "Custom Enterprise ERP & CRM Software Engineering",
-      "Legacy Codebase Modernization & Cloud Migration",
-      "High-Throughput Microservices & Event-Driven Architecture",
-      "Real-Time Business Intelligence & Financial Analytics",
-      "RESTful & GraphQL API Gateway Integrations",
-      "Automated Workflow & Data Synchronization Pipelines"
-    ],
-    process: [
-      { step: "01", title: "Discovery & Solution Architecture", description: "Analyzing operational bottlenecks, mapping relational database schemas, and defining API contracts." },
-      { step: "02", title: "UI/UX & Interactive Prototyping", description: "Designing intuitive responsive user interfaces tailored for employee productivity and client portals." },
-      { step: "03", title: "Agile Development Sprints", description: "Executing 2-week development sprints with automated unit testing, continuous integration, and code reviews." },
-      { step: "04", title: "Security & Penetration Testing", description: "Conducting OWASP security audits, input validation, role-based access checks, and load benchmarking." },
-      { step: "05", title: "Production Deployment & SLA Support", description: "Zero-downtime deployment on Vercel/AWS infrastructure backed by 12 months of SLA technical maintenance." }
-    ],
-    techStack: ["Next.js 15", "TypeScript", "React 19", "Node.js", "Python", "PostgreSQL", "Supabase", "Docker", "AWS"],
-    useCases: [
-      "Enterprise Resource Planning (ERP) & Inventory Portals",
-      "B2B SaaS Multi-Tenant Platforms & Subscription Engines",
-      "Automated Supply Chain & Logistics Management Systems",
-      "Custom Financial Dashboards & Real-Time Analytics"
-    ],
-    relatedServices: [
-      { name: "ERP Development Services", path: "/services/erp-development" },
-      { name: "CRM Development Services", path: "/services/crm-development" },
-      { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "AI Development Company", path: "/services/ai-development-company" },
-      { name: "Web Development Company", path: "/services/web-design" },
-      { name: "Mobile App Development", path: "/services/mobile-app" }
-    ],
-    relatedCaseStudies: [
-      { name: "Rent Itoby Asset Management CRM", path: "/portfolio/rent-itoby", description: "Fleet and asset leasing CRM with booking workflows." },
-      { name: "Lead Itoby B2B Lead Gen CRM", path: "/portfolio/lead-itoby", description: "Automated cold email & lead scoring CRM platform." }
-    ],
-    faqs: [
-      {
-        question: "What is custom software development?",
-        answer: "Custom software development is the creation of bespoke software applications engineered to address the specific workflows, security requirements, and growth objectives of an organization, giving the business full ownership of its source code."
-      },
-      {
-        question: "Why choose custom software development over off-the-shelf software?",
-        answer: "Custom software provides 100% source code IP ownership, eliminates expensive monthly per-user licensing fees, allows complete customization of business logic, and integrates directly with existing legacy tools without operational compromises."
-      },
-      {
-        question: "How much does custom software development cost?",
-        answer: "Custom software development costs depend on project scope, feature complexity, number of user roles, third-party API integrations, and security requirements. We provide detailed fixed-scope or milestone-based estimates after an initial technical discovery session."
-      },
-      {
-        question: "How long does custom software development take?",
-        answer: "A Minimum Viable Product (MVP) custom software application typically takes 8 to 12 weeks. Large-scale enterprise ERP or multi-tenant SaaS platforms take 14 to 24 weeks depending on architectural complexity."
-      },
-      {
-        question: "Can custom software integrate with existing business systems?",
-        answer: "Yes. We build custom RESTful and GraphQL API gateways that connect your new custom software seamlessly with legacy databases, Salesforce, HubSpot, Stripe, QuickBooks, and internal server infrastructure."
-      },
-      {
-        question: "Who owns the developed custom software source code?",
-        answer: "You own 100% of the custom software source code, intellectual property rights, database schemas, and documentation upon project completion."
-      },
-      {
-        question: "Where is Itoby Infotech located and what markets do you serve?",
-        answer: "Itoby Infotech Private Limited is headquartered in Sector-4, Noida, UP, India with its registered office in Delhi. We serve clients across India and international markets, including the United States, through remote software development and IT services."
-      },
-      {
-        question: "How do you manage software development for clients in the US, Canada, Australia, UK, and UAE?",
-        answer: "We manage international B2B software engineering projects using structured Agile 2-week sprints, transparent Jira/GitHub task tracking, daily async updates, and overlapping communication windows tailored for US (EST/PST), UK (GMT), Australia (AEST), UAE (GST), and India time zones."
-      }
-    ]
-  },
-  {
     slug: "ai-development-company",
     title: "AI Development Company",
     seoTitle: "AI Development Company | Enterprise AI & RAG Solutions | Itoby Infotech",
@@ -168,7 +75,7 @@ export const detailedServicesList: DetailedServiceData[] = [
       { name: "AI Agent Development Company", path: "/services/ai-agent-development" },
       { name: "AI Chatbot Development Company", path: "/services/ai-chatbot-development" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" }
+      { name: "Custom Software Development", path: "/services/software-solutions" }
     ],
     relatedCaseStudies: [
       { name: "Autonomous AI Voice Agent Calling", path: "/blog/autonomous-ai-voice-agents-restaurant-sales-calling", description: "Conversational AI voice agent calling architecture for automated bookings." },
@@ -426,7 +333,7 @@ export const detailedServicesList: DetailedServiceData[] = [
       "AI-Powered Content & Autonomous Voice Agent SaaS"
     ],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "CRM Development Services", path: "/services/crm-development" },
       { name: "ERP Development Services", path: "/services/erp-development" },
       { name: "AI Development Company", path: "/services/ai-development-company" }
@@ -459,138 +366,6 @@ export const detailedServicesList: DetailedServiceData[] = [
       {
         question: "How long does SaaS product development take?",
         answer: "A production-ready SaaS MVP typically takes 8 to 12 weeks. Feature-rich multi-tenant enterprise platforms take 14 to 22 weeks."
-      }
-    ]
-  },
-  {
-    slug: "web-development-company",
-    title: "Web Development Company",
-    seoTitle: "Web Development Company | Custom Next.js & Web Apps | Itoby Infotech",
-    metaDescription: "Leading website development company engineering custom Next.js web applications, headless e-commerce storefronts, and 100/100 Core Web Vitals portals.",
-    heroBadge: "Full-Stack Web Engineering",
-    heroDescription: "Custom Next.js web applications, headless e-commerce storefronts, and enterprise corporate websites engineered for maximum conversions.",
-    overview: "We engineer custom high-converting web applications and enterprise portals using Next.js 15, React, and modern TypeScript. Every website we build features sub-second page loads, 100/100 Core Web Vitals, and robust search engine rankings.",
-    aiOverview: {
-      whatIs: "Web development is the full-stack engineering of web applications, corporate portals, and e-commerce platforms using modern frameworks like Next.js, React, and Node.js.",
-      whoNeeds: "Businesses needing fast, secure, search-optimized web applications with sub-second page rendering and high conversion rates.",
-      capabilities: "Itoby Infotech Pvt. Ltd. builds Next.js 15 web applications, headless CMS storefronts, PWA progressive web apps, and enterprise client portals.",
-      technologies: "Next.js 15, React 19, TypeScript, Tailwind CSS, Node.js, Supabase, Vercel, and REST/GraphQL APIs.",
-      processSummary: "4-step web engineering process: UX Wireframing -> Full-Stack Coding -> SEO & Core Web Vitals Optimization -> Vercel Edge Deployment.",
-      securityAndScalability: "Zero vulnerable third-party plugins, OWASP headers, automated sub-second CDN caching, and 100/100 Core Web Vitals scores."
-    },
-    benefits: [
-      "Sub-second page navigation with Server Components",
-      "Built-in OpenGraph, Meta, and JSON-LD Schema SEO",
-      "100% responsive glassmorphic UI design across all devices",
-      "Headless CMS integration (Sanity, Strapi, Decap)",
-      "Zero vulnerability plugins unlike legacy CMS tools",
-      "Full ownership of clean, maintainable source code"
-    ],
-    features: [
-      "Custom Next.js Web App Development",
-      "Headless E-Commerce Storefronts",
-      "Enterprise Corporate Portals",
-      "PWA Progressive Web Apps",
-      "API Integrations & Payment Gateways",
-      "Continuous Core Web Vitals Optimization"
-    ],
-    process: [
-      { step: "01", title: "UX Wireframing", description: "Designing conversion-focused user journeys and glassmorphic UI components." },
-      { step: "02", title: "Full-Stack Web Coding", description: "Developing Next.js pages, responsive Tailwind CSS layouts, and API routes." },
-      { step: "03", title: "SEO & Speed Tuning", description: "Optimizing images, fonts, meta tags, and structured data schemas." },
-      { step: "04", title: "Vercel Global Launch", description: "Deploying on global Edge CDN with SSL and continuous deployment." }
-    ],
-    techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
-    useCases: [
-      "Corporate Tech Agency Portals",
-      "Headless Shopify & WooCommerce Sites",
-      "SaaS Product Landing Hubs",
-      "High-Conversion Lead Gen Pages"
-    ],
-    relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
-      { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "Mobile App Development", path: "/services/mobile-app" },
-      { name: "AI Development Company", path: "/services/ai-development-company" }
-    ],
-    relatedCaseStudies: [
-      { name: "Easy2Buy E-Commerce", path: "/portfolio/easy2buy", description: "Modern e-commerce platform with catalog management and secure checkout." },
-      { name: "Juxtudio Architecture Showcase", path: "/portfolio/juxtudio", description: "Visual architecture and interior design portfolio." }
-    ],
-    faqs: [
-      {
-        question: "Why should we choose Next.js over WordPress for our business website?",
-        answer: "Next.js websites deliver 5x faster page loads, 100/100 Core Web Vitals, top Google SEO rankings, and zero security risks from unmaintained third-party WordPress plugins."
-      },
-      {
-        question: "How long does custom web application development take?",
-        answer: "A standard corporate web application or lead gen hub takes 4 to 6 weeks. Complex headless e-commerce portals or web applications take 8 to 12 weeks."
-      }
-    ]
-  },
-  {
-    slug: "mobile-app-development",
-    title: "Mobile App Development Company",
-    seoTitle: "Mobile App Development Company (iOS & Android) | Itoby Infotech",
-    metaDescription: "Custom mobile app development company building native iOS & Android applications with Flutter & React Native. 60fps graphics, biometric security, and offline sync.",
-    heroBadge: "Cross-Platform Mobile Apps",
-    heroDescription: "Native-performing iOS and Android mobile applications engineered with Flutter, React Native, and robust cloud backends.",
-    overview: "Itoby Infotech Pvt. Ltd. builds high-performance mobile applications for iOS and Android. Using Flutter and React Native, we deliver fluid 60fps native user experiences, offline data caching, and real-time cloud synchronizations.",
-    aiOverview: {
-      whatIs: "Mobile app development is the engineering of mobile applications for iOS and Android smartphones and tablets using native or cross-platform frameworks like Flutter and React Native.",
-      whoNeeds: "Businesses, FinTech startups, healthcare providers, and e-commerce brands needing dedicated iOS & Android mobile apps with push notifications, offline support, and biometric security.",
-      capabilities: "Itoby Infotech Pvt. Ltd. delivers cross-platform Flutter & React Native mobile development, SQLite offline sync, biometric security (FaceID/TouchID), and Apple App Store / Google Play Store deployment.",
-      technologies: "Flutter, React Native, Dart, TypeScript, Supabase, Firebase, SQLite, PostgreSQL, and REST/GraphQL APIs.",
-      processSummary: "4-step mobile engineering process: UI/UX Wireframing -> Mobile Code Engineering -> Physical Device Testing -> App Store Publishing & Approval.",
-      securityAndScalability: "Encrypted local storage, biometric authentication, sub-second cloud synchronization, and 60fps native UI rendering."
-    },
-    benefits: [
-      "Single codebase cuts iOS & Android development cost by 40%",
-      "Native 60fps hardware-accelerated graphics performance",
-      "Seamless integration with device camera, GPS, and push notifications",
-      "Biometric security (FaceID / TouchID) & encrypted storage",
-      "Full app store publishing & approval management",
-      "Real-time sync with Supabase and Firebase cloud databases"
-    ],
-    features: [
-      "Cross-Platform iOS & Android Development",
-      "Flutter & React Native Architecture",
-      "Real-Time Push Notifications",
-      "Offline-First SQLite / Hive Data Sync",
-      "In-App Purchases & Payment Gateways",
-      "Biometric Security & Authentication"
-    ],
-    process: [
-      { step: "01", title: "UI/UX Mobile Design", description: "Creating pixel-perfect iOS Human Interface and Android Material Design wireframes." },
-      { step: "02", title: "Mobile Code Engineering", description: "Developing reactive Flutter/React Native components connected to REST APIs." },
-      { step: "03", title: "Device Testing", description: "Testing across multiple physical iPhone and Android screen resolutions." },
-      { step: "04", title: "App Store Publishing", description: "Handling Apple App Store and Google Play Store submission & approvals." }
-    ],
-    techStack: ["Flutter", "React Native", "Dart", "TypeScript", "Supabase", "Firebase", "PostgreSQL"],
-    useCases: [
-      "On-Demand Booking & Service Apps",
-      "FinTech Digital Wallet Mobile Apps",
-      "Healthcare Telemedicine Mobile Apps",
-      "E-Commerce Mobile Shopping Apps"
-    ],
-    relatedServices: [
-      { name: "Web Development Company", path: "/services/web-design" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
-      { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "AI Development Company", path: "/services/ai-development-company" }
-    ],
-    relatedCaseStudies: [
-      { name: "Easy2Buy Mobile Platform", path: "/portfolio/easy2buy", description: "Responsive mobile commerce with catalog search and checkout." },
-      { name: "Rent Itoby Mobile Operations", path: "/portfolio/rent-itoby", description: "Mobile asset tracking and booking management interface." }
-    ],
-    faqs: [
-      {
-        question: "Will a Flutter app perform as well as native Swift or Kotlin?",
-        answer: "Yes. Flutter compiles directly to ARM machine code for iOS and Android, leveraging the Skia/Impeller graphics renderer for liquid 60fps native UI performance."
-      },
-      {
-        question: "How long does mobile app development take?",
-        answer: "A cross-platform mobile app MVP for iOS and Android takes 6 to 10 weeks. Enterprise apps with complex backends and offline sync take 12 to 18 weeks."
       }
     ]
   },
@@ -642,7 +417,7 @@ export const detailedServicesList: DetailedServiceData[] = [
     ],
     relatedServices: [
       { name: "CRM Development Services", path: "/services/crm-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "AI Development Company", path: "/services/ai-development-company" }
     ],
@@ -729,7 +504,7 @@ export const detailedServicesList: DetailedServiceData[] = [
     ],
     relatedServices: [
       { name: "ERP Development Services", path: "/services/erp-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "AI Agent Development Company", path: "/services/ai-agent-development" }
     ],

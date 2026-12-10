@@ -1,0 +1,108 @@
+{
+  "skills": {
+    "ai-prompt-research": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "a3e9a656603ec7e9d7f3e52bf1863ecd9c69be2fd513a149ea1aa02d1ba3c402",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/ai-prompt-research/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "ai-visibility-audit": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "7d27a4e9058ca83da06464a17256742124b3a6c5cdc6d22ddb9d8778a75c3001",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/ai-visibility-audit/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "competitive-landscape": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "18825403f2f7d427cac15302c543e66ee5d6cf2603c8afe903830b0bf1ebb3d7",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/competitive-landscape/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "competitor-analysis": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "e9415380fd4fb6bae6f0ddab19e896e5ac2cccc68d896b6e9d9bb70ba34bc6fe",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/competitor-analysis/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "keyword-clustering": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "ac7622fd69124f43c2705522f982c8b29a0ae722cbb293c3f1c477d8be5d99bd",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/keyword-clustering/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "keyword-research": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "47fdba9a9a324f035f2af3df15d4005e1aa73b72800748a4d845ee08aebaf460",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/keyword-research/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "link-prospecting": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "c3feb4e019abb22b8736952c2c02845fd7b867ad9c61a9e46be08d099c3ce7d8",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/link-prospecting/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "local-seo": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "87a662b98e8eb88ede3019057426914c66c7219f9d5f1707e33f3f1fe78a3973",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/local-seo/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "motionsites-web-builder": {
+      "commit": "a57e6d245ec4982fd804db5ac38711569bdfd094",
+      "computedHash": "92c8ab1f451c9a0815216b10b6209fab280cb3a5dd5bf132425983fa82c417f9",
+      "skillPath": "plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md",
+      "source": "Motionsites-AI/claude-skill",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "8fd04bd65e24d057019ac06ed5e422054cefe1a1b39a7969c199adb94a5381a3",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/seo-audit/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "seo-coach": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "ae3ae9ae6d69690bfe482cbfc566b7264382ee8d13a26ed99ceb307cbde276c3",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/seo-coach/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "seo-project-setup": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "513fdf241e123f01f508c8e853b402350bc8f36a23a9767e6a2bab84f6df2e32",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/seo-project-setup/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    },
+    "seo-report": {
+      "commit": "e00d5d6a1d06842a056f7cb75c858d6cc7c7c6e9",
+      "computedHash": "293985b7cd41e3af382965ee89ec38948e24ebb81d6fcba71950a903a692f2b4",
+      "ref": "main",
+      "skillPath": "plugins/openseo/skills/seo-report/SKILL.md",
+      "source": "every-app/open-seo",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

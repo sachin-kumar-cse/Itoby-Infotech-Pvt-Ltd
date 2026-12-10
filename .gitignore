@@ -25,7 +25,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Sentry Config File
+# Sentry & Env Config Files
+.env
+.env.production
 .env.sentry-build-plugin
 
 # Local backups

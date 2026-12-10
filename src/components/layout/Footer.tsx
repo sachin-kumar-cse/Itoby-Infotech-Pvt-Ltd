@@ -41,7 +41,6 @@ const saasProductsList = [
 const services = [
   { name: "Web Design & Development", path: "/services/web-design" },
   { name: "Mobile App Development", path: "/services/mobile-app" },
-  { name: "Mobile App Development Services", path: "/services/mobile-app-development" },
   { name: "Digital Marketing", path: "/services/digital-marketing" },
   { name: "Software Solutions", path: "/services/software-solutions" },
   { name: "Microsoft Office 365", path: "/services/microsoft-365" },
@@ -56,6 +55,7 @@ const quickLinks = [
   { name: "Pricing Guides", path: "/pricing" },
   { name: "Tech Comparisons", path: "/comparison" },
   { name: "Resources & Checklists", path: "/resources" },
+  { name: "Service Locations", path: "/locations" },
   { name: "Our Portfolio", path: "/portfolio" },
   { name: "Careers & Hiring", path: "/careers" },
   { name: "Blog & Insights", path: "/blog" },
@@ -66,7 +66,7 @@ const quickLinks = [
 
 const socialLinks = [
   { icon: Linkedin, href: "https://www.linkedin.com/in/itoby-infotech-629529428", label: "LinkedIn" },
-  { icon: Twitter, href: "https://twitter.com/itobyinfotech", label: "Twitter" },
+  { icon: Twitter, href: "https://x.com/itobyinfotech", label: "Twitter" },
   { icon: Instagram, href: "https://www.instagram.com/itobyinfotechpvtltd/", label: "Instagram" },
   { icon: Facebook, href: "https://www.facebook.com/itobyinfotech2017", label: "Facebook" },
   { icon: Youtube, href: "https://youtube.com/@itobyinfotech", label: "YouTube" },
@@ -144,9 +144,9 @@ export const Footer = () => {
             transition={{ duration: 0.7 }}
           >
             <div className="text-center">
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold mb-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold mb-2">
                 Stay Updated with <span className="gradient-text">Our Insights</span>
-              </h3>
+              </h2>
               <p className="text-muted-foreground text-sm max-w-xl mx-auto">Get the latest tech trends, IIPL product updates & news delivered to your inbox.</p>
             </div>
             <motion.form
@@ -229,9 +229,9 @@ export const Footer = () => {
               </div>
               <div>
                 <p className="text-[10px] font-black uppercase text-primary tracking-widest">Registered Office</p>
-                <h5 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
                   J-34/B, J-Block, Laxmi Nagar
-                </h5>
+                </h3>
                 <p className="text-xs text-muted-foreground">Delhi - 110092, India (CIN: U74999DL2017PTC310615)</p>
               </div>
             </div>
@@ -243,9 +243,9 @@ export const Footer = () => {
               </div>
               <div>
                 <p className="text-[10px] font-black uppercase text-primary tracking-widest">Operational Headquarters</p>
-                <h5 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
                   Sector-4, Noida, UP, India
-                </h5>
+                </h3>
                 <p className="text-xs text-muted-foreground">Software Engineering & Operations Hub</p>
               </div>
             </div>
@@ -257,9 +257,9 @@ export const Footer = () => {
               </div>
               <div>
                 <p className="text-[10px] font-black uppercase text-primary tracking-widest">Direct Contact</p>
-                <h5 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-display font-bold text-sm text-foreground group-hover:text-primary transition-colors">
                   <a href="tel:+919142773500" className="hover:text-primary transition-colors">+91 91427 73500</a>
-                </h5>
+                </h3>
                 <p className="text-xs text-muted-foreground">
                   <a href="mailto:info@itobyinfotech.com" className="hover:text-primary transition-colors">info@itobyinfotech.com</a>
                 </p>
@@ -339,10 +339,10 @@ export const Footer = () => {
 
           {/* IIPL SaaS Products */}
           <motion.div variants={itemVariants}>
-            <h4 className="font-display font-extrabold text-base sm:text-lg mb-4 flex items-center gap-2 text-primary">
+            <h3 className="font-display font-extrabold text-base sm:text-lg mb-4 flex items-center gap-2 text-primary">
               <Bot size={18} />
               IIPL SaaS Suite
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               {saasProductsList.map((prod) => (
                 <li key={prod.name}>
@@ -372,7 +372,7 @@ export const Footer = () => {
 
           {/* Services */}
           <motion.div variants={itemVariants}>
-            <h4 className="font-display font-extrabold text-base sm:text-lg mb-4">Our Digital Services</h4>
+            <h3 className="font-display font-extrabold text-base sm:text-lg mb-4">Our Digital Services</h3>
             <ul className="space-y-2.5">
               {services.map((service) => (
                 <li key={service.name}>
@@ -392,7 +392,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <motion.div variants={itemVariants}>
-            <h4 className="font-display font-extrabold text-base sm:text-lg mb-4">Quick Links</h4>
+            <h3 className="font-display font-extrabold text-base sm:text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.name}>

@@ -62,13 +62,13 @@ export const industriesList: IndustryData[] = [
     ],
     techStack: ["React 19", "Next.js 15", "Node.js", "Python", "PostgreSQL", "Supabase", "Tailwind CSS", "AWS"],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "AI Development Company", path: "/services/ai-development-company" },
       { name: "Mobile App Development", path: "/services/mobile-app" },
       { name: "Enterprise ERP Development", path: "/services/erp-development" }
     ],
     relatedCaseStudies: [
-      { name: "Custom Healthcare Portal Architecture", path: "/services/custom-software-development", description: "Patient management and administrative workflow system." }
+      { name: "Custom Healthcare Portal Architecture", path: "/services/software-solutions", description: "Patient management and administrative workflow system." }
     ],
     faqs: [
       {
@@ -103,7 +103,7 @@ export const industriesList: IndustryData[] = [
     caseStudy: {
       title: "Custom Patient Portal & Administrative System",
       metrics: "Engineered custom web and mobile workflows for streamlined appointment scheduling, patient intake, and administrative data management.",
-      path: "/services/custom-software-development"
+      path: "/services/software-solutions"
     }
   },
   {
@@ -142,7 +142,7 @@ export const industriesList: IndustryData[] = [
     relatedServices: [
       { name: "CRM Development Services", path: "/services/crm-development" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "ERP Development Services", path: "/services/erp-development" }
     ],
     relatedCaseStudies: [
@@ -206,7 +206,7 @@ export const industriesList: IndustryData[] = [
     ],
     techStack: ["Node.js", "Python", "React Native", "PostgreSQL", "Redis", "AWS KMS", "Docker", "Stripe API"],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "ERP Development Services", path: "/services/erp-development" }
     ],
@@ -314,7 +314,7 @@ export const industriesList: IndustryData[] = [
     relatedServices: [
       { name: "CRM Development Services", path: "/services/crm-development" },
       { name: "AI Agent Development Company", path: "/services/ai-agent-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "AI Chatbot Development Company", path: "/services/ai-chatbot-development" }
     ],
     relatedCaseStudies: [
@@ -338,20 +338,6 @@ export const industriesList: IndustryData[] = [
       title: "InsureShield Claims Portal",
       metrics: "Automated claims verification workflows and policyholder management (Concept Project)"
     }
-  },
-  {
-    slug: "insurance-software-development",
-    title: "Insurance Software Development Company",
-    seoTitle: "Insurance Software Development Company | InsurTech | Itoby Infotech",
-    metaDescription: "InsurTech software development company engineering custom insurance CRMs, automated policy renewal engines, claims verification tools, and AI voice calling agents.",
-    heroBadge: "InsurTech IT Engineering",
-    heroDescription: "Secure InsurTech platforms, automated claims processing portals, AI policy recommendation engines, and customer portals for insurance providers.",
-    overview: "We engineer enterprise InsurTech software, automated claims verification portals, and policy management dashboards enabling insurance companies and brokers to digitize underwriting workflows and streamline operational turnaround.",
-    benefits: ["Automated document verification & AI fraud detection", "Sub-second policy quote generation and digital signing", "Seamless integration with payment gateways & billing systems"],
-    features: ["Digital Claims Submission", "AI Underwriting", "Policyholder Portal", "Renewal Engine"],
-    techStack: ["Next.js 15", "Node.js", "Python", "PostgreSQL", "Supabase"],
-    faqs: [{ question: "How does InsurTech software automate claims?", answer: "Our software leverages AI document OCR and automated business rules." }],
-    caseStudy: { title: "InsureShield Claims Portal", metrics: "Automated claims verification workflows and policyholder management (Concept Project)" }
   },
   {
     slug: "education",
@@ -387,13 +373,13 @@ export const industriesList: IndustryData[] = [
     ],
     techStack: ["Next.js 15", "React 19", "Node.js", "WebRTC", "PostgreSQL", "Supabase", "Tailwind CSS"],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "Mobile App Development", path: "/services/mobile-app" },
       { name: "AI Chatbot Development Company", path: "/services/ai-chatbot-development" }
     ],
     relatedCaseStudies: [
-      { name: "Custom EdTech Portal Architecture", path: "/services/custom-software-development", description: "Scalable learning management system portal." }
+      { name: "Custom EdTech Portal Architecture", path: "/services/software-solutions", description: "Scalable learning management system portal." }
     ],
     faqs: [
       {
@@ -413,20 +399,6 @@ export const industriesList: IndustryData[] = [
       title: "EduCampus LMS Portal",
       metrics: "Scalable learning management system architecture with WebRTC video integration (Concept Project)"
     }
-  },
-  {
-    slug: "education-software-development",
-    title: "Education Software Development Company",
-    seoTitle: "Education Software Development Company | EdTech LMS | Itoby Infotech",
-    metaDescription: "Custom education software development company engineering learning management systems (LMS), student portals, live video classrooms, and subscription billing engines.",
-    heroBadge: "EdTech Software Engineering",
-    heroDescription: "Custom EdTech platforms, virtual classroom portals, interactive learning management systems (LMS), and student analytics for institutions.",
-    overview: "Itoby Infotech Pvt. Ltd. builds custom LMS platforms, online assessment portals, and interactive virtual learning environments for universities, K-12 schools, and corporate training academies.",
-    benefits: ["Scalable video streaming", "Automated grading & quizzes", "Student-teacher portals"],
-    features: ["Custom LMS", "Live Video Classroom", "Student Analytics", "Subscription Billing"],
-    techStack: ["Next.js 15", "React", "Node.js", "WebRTC", "PostgreSQL"],
-    faqs: [{ question: "Can EdTech platforms handle live video lectures?", answer: "Yes, we implement WebRTC and AWS streaming." }],
-    caseStudy: { title: "EduCampus LMS Portal", metrics: "Scalable learning management system architecture with WebRTC video integration (Concept Project)" }
   },
   {
     slug: "manufacturing",
@@ -463,7 +435,7 @@ export const industriesList: IndustryData[] = [
     techStack: ["Next.js 15", "Node.js", "Python", "PostgreSQL", "Supabase", "MQTT", "Docker"],
     relatedServices: [
       { name: "ERP Development Services", path: "/services/erp-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "CRM Development Services", path: "/services/crm-development" }
     ],
     relatedCaseStudies: [
@@ -488,20 +460,6 @@ export const industriesList: IndustryData[] = [
       metrics: "Corporate infrastructure contracting portal and project portfolio engineered by Itoby Infotech.",
       path: "/portfolio/solidedgeconstructions"
     }
-  },
-  {
-    slug: "manufacturing-software-development",
-    title: "Manufacturing Software Development Company",
-    seoTitle: "Manufacturing Software Development Company | Factory ERP | Itoby Infotech",
-    metaDescription: "Specialized manufacturing software development company building custom industrial ERPs, shop floor execution (MES), IoT sensor telemetry, and inventory control.",
-    heroBadge: "Manufacturing IT Solutions",
-    heroDescription: "IoT-enabled manufacturing ERP systems, automated shop floor management, inventory control, and supply chain tracking software.",
-    overview: "We engineer industrial manufacturing software, real-time inventory management ERPs, and factory automation dashboards that optimize production efficiency and eliminate inventory stockouts.",
-    benefits: ["Real-time factory floor visibility", "Automated raw material inventory", "IoT sensor integration"],
-    features: ["Shop Floor Execution (MES)", "Inventory ERP", "IoT Telemetry", "Bill of Materials"],
-    techStack: ["Next.js 15", "Node.js", "Python", "PostgreSQL", "MQTT"],
-    faqs: [{ question: "Can manufacturing software connect with IoT sensors?", answer: "Yes, we integrate MQTT and HTTP telemetry protocols." }],
-    caseStudy: { title: "Solid Edge Contracting Portal", metrics: "Corporate infrastructure contracting portal and project portfolio", path: "/portfolio/solidedgeconstructions" }
   },
   {
     slug: "logistics",
@@ -537,7 +495,7 @@ export const industriesList: IndustryData[] = [
     ],
     techStack: ["Next.js 15", "React Native", "Node.js", "Google Maps API", "PostgreSQL", "Supabase"],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "AI Development Company", path: "/services/ai-development-company" },
       { name: "Mobile App Development", path: "/services/mobile-app" }
@@ -564,20 +522,6 @@ export const industriesList: IndustryData[] = [
       metrics: "Fleet leasing and equipment reservation management platform engineered by Itoby Infotech.",
       path: "/portfolio/rent-itoby"
     }
-  },
-  {
-    slug: "logistics-software-development",
-    title: "Logistics Software Development Company",
-    seoTitle: "Logistics Software Development Company | Fleet & Supply Chain | Itoby Infotech",
-    metaDescription: "Top logistics software development company engineering real-time GPS fleet tracking portals, route optimization tools, driver mobile apps, and warehouse ERPs.",
-    heroBadge: "Logistics & Transport IT",
-    heroDescription: "Real-time fleet tracking portals, dispatch optimization engines, warehouse management software, and supply chain tracking.",
-    overview: "We build high-capacity logistics software, route optimization tools, driver mobile apps, and warehouse management ERPs that empower transportation providers to track shipments in real time.",
-    benefits: ["Real-time GPS fleet tracking", "Route optimization algorithms", "Digital Proof of Delivery"],
-    features: ["GPS Fleet Tracking", "Automated Dispatch", "Driver Mobile App", "Warehouse Management"],
-    techStack: ["Next.js 15", "React Native", "Node.js", "Google Maps API", "PostgreSQL"],
-    faqs: [{ question: "Does logistics software support real-time GPS tracking?", answer: "Yes, we build driver mobile apps with background GPS streaming." }],
-    caseStudy: { title: "Rent Itoby Fleet Operations", metrics: "Fleet leasing and dispatch management architecture", path: "/portfolio/rent-itoby" }
   },
   {
     slug: "retail",
@@ -640,19 +584,5 @@ export const industriesList: IndustryData[] = [
       metrics: "Omnichannel retail POS and multi-store inventory synchronization architecture (Concept Project)",
       path: "/portfolio/easy2buy"
     }
-  },
-  {
-    slug: "retail-software-development",
-    title: "Retail Software Development Company",
-    seoTitle: "Retail Software Development Company | Cloud POS & Inventory | Itoby Infotech",
-    metaDescription: "Retail software development company building cloud POS systems, instant WhatsApp cash memo builders (IIPL Cashmemo), multi-store inventory sync, and retail CRMs.",
-    heroBadge: "Retail IT Solutions",
-    heroDescription: "Cloud POS systems, multi-branch retail inventory software, instant digital cash memo builders, and omnichannel retail platforms.",
-    overview: "Itoby Infotech Pvt. Ltd. builds omnichannel retail software, cloud Point of Sale (POS) tools, and instant digital cash memo generators (IIPL Cashmemo) that sync inventory across physical stores and e-commerce websites.",
-    benefits: ["Instant WhatsApp digital receipts", "Real-time stock synchronization", "Omnichannel POS integration"],
-    features: ["Cloud POS Interface", "Instant Cash Memos", "Multi-Location Inventory", "E-Commerce Sync"],
-    techStack: ["Next.js 15", "React", "Node.js", "PostgreSQL", "Stripe API"],
-    faqs: [{ question: "How does IIPL Cashmemo help retail owners?", answer: "Generates digital PDF receipts sent directly to WhatsApp." }],
-    caseStudy: { title: "OmniRetail Store Chain", metrics: "Omnichannel retail POS and multi-store inventory synchronization architecture (Concept Project)", path: "/portfolio/easy2buy" }
   }
 ];

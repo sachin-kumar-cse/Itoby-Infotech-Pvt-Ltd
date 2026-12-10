@@ -3,42 +3,60 @@ import { redirect } from "next/navigation";
 import JobDetailsClient from "./JobDetailsClient";
 import { supabase } from "@/integrations/supabase/client";
 import { getJobSlug, getJobInternalId, isValidUuid, JOB_SLUG_MAP } from "@/data/jobHelpers";
+import { getJobById } from "@/data/jobs";
+import { buildPageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  if (JOB_SLUG_MAP[id]) {
-    const slug = JOB_SLUG_MAP[id];
-    return redirect(`/careers/${slug}`);
-  }
-
+async function resolveJobDetails(id: string) {
   const internalId = getJobInternalId(id);
-  const targetId = isValidUuid(internalId) ? internalId : (isValidUuid(id) ? id : null);
+  const targetId = isValidUuid(internalId) ? internalId : isValidUuid(id) ? id : null;
 
   let job = null;
   if (targetId) {
-    const { data } = await supabase
-      .from("jobs")
-      .select("title, department, location, description")
-      .eq("id", targetId)
-      .maybeSingle();
-    job = data;
+    try {
+      const { data } = await supabase
+        .from("jobs")
+        .select("*")
+        .eq("id", targetId)
+        .maybeSingle();
+      job = data;
+    } catch {
+      // Fall back to static jobs catalog
+    }
   }
 
   const slug = getJobSlug({ id: job ? internalId : id, title: job?.title });
-  const title = job?.title || (id === "ui-ux-designer" ? "UI/UX Designer" : "Career Opportunity");
-  const description = job?.description || "Apply for this open position at Itoby Infotech Pvt. Ltd.";
+  const localJob = getJobById(slug) || getJobById(id);
 
   return {
-    title: `${title} Careers | Itoby Infotech`,
-    description,
-    alternates: {
-      canonical: `https://www.itobyinfotech.com/careers/${slug}`,
-    },
+    internalId,
+    slug,
+    title: job?.title || localJob?.title || "Career Opportunity",
+    description:
+      job?.description ||
+      localJob?.description ||
+      "Apply for this open position at Itoby Infotech Pvt. Ltd.",
+    location: job?.location || localJob?.location || "Remote",
+    type: job?.type || localJob?.type || "Full-time",
   };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  if (JOB_SLUG_MAP[id]) {
+    return redirect(`/careers/${JOB_SLUG_MAP[id]}`);
+  }
+
+  const resolved = await resolveJobDetails(id);
+
+  return buildPageMetadata({
+    title: `${resolved.title} Careers`,
+    description: resolved.description,
+    path: `/careers/${resolved.slug}`,
+  });
 }
 
 export default async function JobDetailsPage({ params }: Props) {
@@ -48,51 +66,39 @@ export default async function JobDetailsPage({ params }: Props) {
     redirect(`/careers/${JOB_SLUG_MAP[id]}`);
   }
 
-  const internalId = getJobInternalId(id);
-  const targetId = isValidUuid(internalId) ? internalId : (isValidUuid(id) ? id : null);
-
-  let job = null;
-  if (targetId) {
-    const { data } = await supabase
-      .from("jobs")
-      .select("*")
-      .eq("id", targetId)
-      .maybeSingle();
-    job = data;
-  }
-
-  const title = job?.title || (id === "ui-ux-designer" ? "UI/UX Designer" : "Career Opportunity");
-  const description = job?.description || "Apply for UI/UX Designer position at Itoby Infotech Pvt. Ltd.";
-  const slug = getJobSlug({ id: internalId, title });
+  const resolved = await resolveJobDetails(id);
+  const validThroughDate = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
-    "title": title,
-    "description": description,
-    "identifier": {
+    title: resolved.title,
+    description: resolved.description,
+    identifier: {
       "@type": "PropertyValue",
-      "name": "Itoby Infotech Pvt. Ltd.",
-      "value": internalId
+      name: "Itoby Infotech Pvt. Ltd.",
+      value: resolved.internalId,
     },
-    "hiringOrganization": {
+    hiringOrganization: {
       "@type": "Organization",
-      "name": "Itoby Infotech Pvt. Ltd.",
-      "sameAs": "https://www.itobyinfotech.com",
-      "logo": "https://www.itobyinfotech.com/logo.png"
+      name: "Itoby Infotech Pvt. Ltd.",
+      sameAs: "https://www.itobyinfotech.com",
+      logo: "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
     },
-    "jobLocation": {
+    jobLocation: {
       "@type": "Place",
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        "addressLocality": job?.location || "Remote",
-        "addressCountry": "IN"
-      }
+        addressLocality: resolved.location,
+        addressCountry: "IN",
+      },
     },
-    "employmentType": job?.type?.toUpperCase().replace("-", "_") || "FULL_TIME",
-    "validThrough": "2026-12-31",
-    "directApply": true,
-    "url": `https://www.itobyinfotech.com/careers/${slug}`
+    employmentType: resolved.type.toUpperCase().replace(/-/g, "_"),
+    validThrough: validThroughDate,
+    directApply: true,
+    url: `https://www.itobyinfotech.com/careers/${resolved.slug}`,
   };
 
   return (

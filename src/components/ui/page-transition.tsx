@@ -35,7 +35,7 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
     <motion.div
       key={pathname}
       variants={pageVariants}
-      initial="initial"
+      initial={false}
       animate="animate"
       exit="exit"
     >

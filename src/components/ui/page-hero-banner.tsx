@@ -27,7 +27,10 @@ export const PageHeroBanner = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(max-width: 767px)").matches
+    ) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -188,7 +191,7 @@ export const PageHeroBanner = ({
       <div className="container-wide relative z-10">
         {/* Glassmorphic 3D Breadcrumb Navigation */}
         <motion.nav
-          initial={{ opacity: 0, y: -15 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           aria-label="Breadcrumb"
@@ -228,7 +231,7 @@ export const PageHeroBanner = ({
 
         {/* Title & Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="max-w-3xl"

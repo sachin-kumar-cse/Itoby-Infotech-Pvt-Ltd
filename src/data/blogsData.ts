@@ -81,7 +81,7 @@ Next.js 15 introduces granular cache revalidation helpers. Utilize \`revalidateT
 - **Bundle Analysis**: Utilize \`@next/bundle-analyzer\` to eliminate unnecessary NPM packages.
 - **Dynamic Imports**: Wrap heavy non-critical client overlays in Next.js \`dynamic(() => import(...), { ssr: false })\`.
 - **Image Formats**: Serve Next.js images in WebP and AVIF formats with automated CDN compression.
-- **Architecture Overview**: Explore our [Enterprise SaaS Development Services](https://www.itobyinfotech.com/services/saas-development) detailing scalable Next.js architecture patterns and performance benchmarks.
+- **Architecture Overview**: Explore our [Enterprise SaaS Development Services](https://www.itobyinfotech.com/services/saas-development-company) detailing scalable Next.js architecture patterns and performance benchmarks.
 
 ---
 
@@ -272,7 +272,7 @@ Learn more at [IIPL Billing](https://billing.itobyinfotech.com) and [IIPL Cashme
     content: `
 # Top 10 Web Architecture Patterns for High-Traffic Enterprise SaaS Applications
 
-Scaling enterprise SaaS platforms to millions of daily requests requires bulletproof software architecture. Here are the top architectural patterns engineered at **Itoby Infotech Pvt Ltd (IIPL)** as part of our [Custom Enterprise Software Solutions](https://www.itobyinfotech.com/services/custom-software-development):
+Scaling enterprise SaaS platforms to millions of daily requests requires bulletproof software architecture. Here are the top architectural patterns engineered at **Itoby Infotech Pvt Ltd (IIPL)** as part of our [Custom Enterprise Software Solutions](https://www.itobyinfotech.com/services/software-solutions):
 
 ---
 
@@ -365,7 +365,7 @@ Dynamic tenant resolution at the edge using middleware allows routing wildcard d
 ### 3. Asynchronous Job Processing
 Decoupling intensive background tasks (billing, analytics, reports) through queue systems ensures sub-second user dashboard responsiveness.
 
-Explore our [SaaS Application Development Services](/services/saas-development) to learn how we engineer resilient software architectures.
+Explore our [SaaS Application Development Services](/services/saas-development-company) to learn how we engineer resilient software architectures.
 `
   },
   {

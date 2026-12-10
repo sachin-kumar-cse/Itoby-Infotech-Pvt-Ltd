@@ -17,7 +17,7 @@ Itoby Infotech Pvt Ltd (IIPL) specializes in bespoke enterprise software enginee
 - [IIPL Renting](https://rent.itobyinfotech.com): Commercial office leasing & tenant CRM software, digital agreement generator, rent collection, and fleet occupancy analytics.
 - [IIPL Billing](https://billing.itobyinfotech.com): Enterprise GST billing, automated client ledgers, recurring retainer subscriptions, and E-Way bill API sync.
 - [IIPL Cashmemo](https://cashmemo.itobyinfotech.com): Instant retail cash receipt and cash memo builder with WhatsApp PDF sharing and thermal printer support.
-- [IIPL Calling](https://royalblue-ant-234341.hostingersite.com/): Autonomous conversational AI voice agents for restaurant table reservations, insurance policy renewal reminders, and sales cold calling.
+- [IIPL Calling](https://calling.itobyinfotech.com): Autonomous conversational AI voice agents for restaurant table reservations, insurance policy renewal reminders, and sales cold calling.
 
 ## Key Links
 - Main Website: https://www.itobyinfotech.com

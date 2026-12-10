@@ -71,7 +71,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "Web Development Company", path: "/services/web-design" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" }
     ],
     relatedIndustries: [
@@ -107,23 +107,6 @@ export const technologyList: TechnologyData[] = [
       metrics: "Modern web architecture with responsive catalog rendering",
       path: "/portfolio/easy2buy"
     }
-  },
-  {
-    slug: "nextjs-development",
-    name: "Next.js Development",
-    title: "Next.js Development Company",
-    seoTitle: "Next.js Development Company | Custom Web Apps | Itoby Infotech",
-    metaDescription: "Leading Next.js development company building custom Next.js 15 web applications, App Router portals, headless e-commerce, and 100/100 Core Web Vitals storefronts.",
-    category: "Full-Stack Web Framework",
-    heroDescription: "Enterprise Next.js 15 App Router web application development with sub-second page rendering and 100/100 Core Web Vitals.",
-    overview: "We build custom Next.js web applications, headless e-commerce storefronts, and SaaS portals engineered for peak performance and top search engine rankings.",
-    benefits: ["Sub-second page load times with Server Components", "100/100 Core Web Vitals performance scores", "Built-in OpenGraph and structured data SEO", "Seamless Vercel Edge deployment"],
-    features: ["App Router", "React 19 Server Components", "Partial Prerendering", "Edge API Routes"],
-    useCases: ["SaaS Web Portals", "Headless E-Commerce", "Corporate Tech Websites"],
-    relatedServices: [{ name: "Web Development Company", path: "/services/web-design" }],
-    relatedIndustries: [{ name: "Software for Real Estate", path: "/industries/real-estate" }],
-    faqs: [{ question: "Why build with Next.js?", answer: "Next.js provides sub-second rendering, security, and top SEO rankings out of the box." }],
-    caseStudy: { title: "Easy2Buy E-Commerce Platform", metrics: "Modern scalable architecture with structured product workflows", path: "/portfolio/easy2buy" }
   },
   {
     slug: "react",
@@ -166,7 +149,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "Web Development Company", path: "/services/web-design" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" }
     ],
     relatedIndustries: [
@@ -196,23 +179,6 @@ export const technologyList: TechnologyData[] = [
       metrics: "+95% increase in consultation bookings",
       path: "/portfolio/juxtudio"
     }
-  },
-  {
-    slug: "react-development",
-    name: "React Development",
-    title: "React Development Company",
-    seoTitle: "React Development Company | Custom UI & Web Apps | Itoby Infotech",
-    metaDescription: "Top React development company engineering modular React 19 user interfaces, single-page web applications, SaaS dashboards, and TypeScript components.",
-    category: "Frontend UI Library",
-    heroDescription: "High-converting React web applications, single-page dashboards, and custom UI components.",
-    overview: "Our React engineers build intuitive, modular user interfaces for complex web applications and SaaS control panels.",
-    benefits: ["Modular UI architecture", "60fps smooth animations", "TypeScript type safety"],
-    features: ["Component Engineering", "Hooks Architecture", "Framer Motion", "Tailwind CSS"],
-    useCases: ["SaaS Dashboards", "Admin Control Panels", "Interactive Web Portals"],
-    relatedServices: [{ name: "Web Development Company", path: "/services/web-design" }],
-    relatedIndustries: [{ name: "Software for Healthcare", path: "/industries/healthcare" }],
-    faqs: [{ question: "What is React.js ideal for?", answer: "React.js is ideal for building dynamic, interactive web applications and SaaS user interfaces." }],
-    caseStudy: { title: "Juxtudio React Portal", metrics: "+95% booking increase", path: "/portfolio/juxtudio" }
   },
   {
     slug: "nodejs",
@@ -254,7 +220,7 @@ export const technologyList: TechnologyData[] = [
       "E-Commerce Payment Engines"
     ],
     relatedServices: [
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
       { name: "Enterprise ERP Development", path: "/services/erp-development" }
     ],
@@ -285,23 +251,6 @@ export const technologyList: TechnologyData[] = [
       metrics: "Engineered Node.js leasing and reservation management backend",
       path: "/portfolio/rent-itoby"
     }
-  },
-  {
-    slug: "nodejs-development",
-    name: "Node.js Development",
-    title: "Node.js Development Company",
-    seoTitle: "Node.js Development Company | Backend Microservices | Itoby Infotech",
-    metaDescription: "Enterprise Node.js development company building asynchronous backend microservices, REST & GraphQL API gateways, real-time WebSockets, and cloud backends.",
-    category: "Backend Architecture",
-    heroDescription: "High-capacity Node.js microservices, asynchronous APIs, and real-time backend systems.",
-    overview: "We architect scalable backend microservices and RESTful API gateways using Node.js for maximum concurrency and low latency.",
-    benefits: ["Asynchronous non-blocking I/O", "Handles high API traffic concurrency", "Docker & cloud native"],
-    features: ["REST & GraphQL APIs", "Microservices Architecture", "Realtime WebSockets", "Redis Caching"],
-    useCases: ["API Gateways", "SaaS Backend Systems", "Realtime Messaging"],
-    relatedServices: [{ name: "Custom Software Development", path: "/services/custom-software-development" }],
-    relatedIndustries: [{ name: "Software for Real Estate", path: "/industries/real-estate" }],
-    faqs: [{ question: "Why choose Node.js for backend development?", answer: "Node.js handles thousands of concurrent API requests efficiently with minimal server overhead." }],
-    caseStudy: { title: "Rent Itoby Node.js Platform", metrics: "Modular leasing backend", path: "/portfolio/rent-itoby" }
   },
   {
     slug: "flutter",
@@ -411,7 +360,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "SaaS Development Company", path: "/services/saas-development-company" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "AI Development Company", path: "/services/ai-development-company" }
     ],
     relatedIndustries: [
@@ -474,7 +423,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "Enterprise ERP Development", path: "/services/erp-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "CRM Development Services", path: "/services/crm-development" }
     ],
     relatedIndustries: [
@@ -600,7 +549,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "AI Agent Development Company", path: "/services/ai-agent-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" },
+      { name: "Custom Software Development", path: "/services/software-solutions" },
       { name: "CRM Development Services", path: "/services/crm-development" }
     ],
     relatedIndustries: [
@@ -690,22 +639,5 @@ export const technologyList: TechnologyData[] = [
       metrics: "Python-powered real-time security telemetry and anomaly detection",
       path: "/portfolio/kaspereye-security"
     }
-  },
-  {
-    slug: "python-development",
-    name: "Python Development",
-    title: "Python AI & Backend Development Company",
-    seoTitle: "Python AI & Backend Development Company | Itoby Infotech",
-    metaDescription: "Enterprise Python development company engineering autonomous AI agent systems, LangChain RAG pipelines, FastAPI microservices, and machine learning backends.",
-    category: "AI & Backend Engineering",
-    heroDescription: "Enterprise Python development for AI Agent systems, LangChain RAG pipelines, FastAPI microservices, and Machine Learning algorithms.",
-    overview: "Itoby Infotech Pvt. Ltd. builds high-performance AI applications, autonomous agents, and microservices powered by Python 3.12, FastAPI, PyTorch, LangChain, and OpenAI APIs.",
-    benefits: ["Preferred language for AI & ML", "Sub-second API execution with FastAPI", "Seamless LangChain integration"],
-    features: ["FastAPI & Django", "LangChain & AI Agents", "PyTorch & ML Models", "Pgvector & Redis"],
-    useCases: ["Autonomous AI Agents", "Document RAG Engines", "Voice AI Telephony", "Predictive Analytics"],
-    relatedServices: [{ name: "AI Development Company", path: "/services/ai-development-company" }],
-    relatedIndustries: [{ name: "Software for Healthcare", path: "/industries/healthcare" }],
-    faqs: [{ question: "Why build AI backends with Python?", answer: "Python provides native ecosystem support for PyTorch, LangChain, and OpenAI APIs with async FastAPI endpoints." }],
-    caseStudy: { title: "Kaspereye AI Platform", metrics: "Real-time security telemetry", path: "/portfolio/kaspereye-security" }
   }
 ];

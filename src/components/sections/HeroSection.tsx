@@ -127,7 +127,7 @@ export const HeroSection = () => {
           <div className="space-y-6 sm:space-y-8">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20"
@@ -146,7 +146,7 @@ export const HeroSection = () => {
             {/* Headline with Smooth Reveal */}
             <div>
               <motion.h1
-                initial="hidden"
+                initial={false}
                 animate="visible"
                 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.16]"
               >
@@ -189,7 +189,7 @@ export const HeroSection = () => {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed text-left"
@@ -199,7 +199,7 @@ export const HeroSection = () => {
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col sm:flex-row gap-3 sm:gap-4"
@@ -226,7 +226,7 @@ export const HeroSection = () => {
 
             {/* Stats */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8 border-t border-border"

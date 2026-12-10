@@ -55,9 +55,6 @@ export const metadata: Metadata = {
     "max-snippet": -1,
     "max-video-preview": -1,
   },
-  alternates: {
-    canonical: "https://www.itobyinfotech.com",
-  },
   openGraph: {
     type: "website",
     url: "https://www.itobyinfotech.com",
@@ -67,10 +64,10 @@ export const metadata: Metadata = {
     siteName: "Itoby Infotech",
     images: [
       {
-        url: "https://www.itobyinfotech.com/images/logo.png",
+        url: "https://www.itobyinfotech.com/images/og-default.png",
         width: 1200,
         height: 630,
-        alt: "Itoby Infotech Logo",
+        alt: "Itoby Infotech Private Limited",
       },
     ],
     locale: "en_US",
@@ -82,7 +79,7 @@ export const metadata: Metadata = {
     description:
       "Itoby Infotech Pvt. Ltd. is a premier website development company & SaaS lab engineering custom software, mobile apps, digital marketing & AI solutions.",
     images: [
-      "https://www.itobyinfotech.com/images/logo.png",
+      "https://www.itobyinfotech.com/images/og-default.png",
     ],
   },
   icons: {
@@ -112,7 +109,7 @@ const jsonLdOrganization = {
   legalName: "Itoby Infotech Private Limited",
   alternateName: ["IIPL", "Itoby Infotech"],
   url: "https://www.itobyinfotech.com",
-  logo: "https://www.itobyinfotech.com/images/logo.png",
+  logo: "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
   foundingDate: "2017",
   identifier: {
     "@type": "PropertyValue",
@@ -162,7 +159,7 @@ const jsonLdLocalBusiness = {
     {
       "@type": "LocalBusiness",
       "name": "Itoby Infotech Private Limited - Operational Headquarters",
-      "image": "https://www.itobyinfotech.com/images/logo.png",
+      "image": "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
       "@id": "https://www.itobyinfotech.com/#noida-hq",
       "url": "https://www.itobyinfotech.com",
       "telephone": "+91-91427-73500",
@@ -190,7 +187,7 @@ const jsonLdLocalBusiness = {
     {
       "@type": "LocalBusiness",
       "name": "Itoby Infotech Private Limited - Registered Office",
-      "image": "https://www.itobyinfotech.com/images/logo.png",
+      "image": "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
       "@id": "https://www.itobyinfotech.com/#delhi-registered-office",
       "url": "https://www.itobyinfotech.com",
       "telephone": "+91-91427-73500",
@@ -235,8 +232,7 @@ const jsonLdSaasProducts = {
       "operatingSystem": "Web Browser",
       "url": "https://lead.itobyinfotech.com",
       "description": "AI B2B Lead Generation & Cold Email Automation CRM with B2B Lead Discovery and 15-Second AI Site Auditor.",
-      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." },
-      "offers": { "@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lead.itobyinfotech.com" }
+      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." }
     },
     {
       "@type": "SoftwareApplication",
@@ -245,8 +241,7 @@ const jsonLdSaasProducts = {
       "operatingSystem": "Web Browser",
       "url": "https://rent.itobyinfotech.com",
       "description": "Commercial Office Leasing & Tenant Management CRM for real estate property managers.",
-      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." },
-      "offers": { "@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://rent.itobyinfotech.com" }
+      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." }
     },
     {
       "@type": "SoftwareApplication",
@@ -255,8 +250,7 @@ const jsonLdSaasProducts = {
       "operatingSystem": "Web Browser",
       "url": "https://billing.itobyinfotech.com",
       "description": "Enterprise GST Invoicing & Client Revenue Software with E-Way Bill API sync and retainer billing.",
-      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." },
-      "offers": { "@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://billing.itobyinfotech.com" }
+      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." }
     },
     {
       "@type": "SoftwareApplication",
@@ -265,8 +259,7 @@ const jsonLdSaasProducts = {
       "operatingSystem": "Web Browser",
       "url": "https://cashmemo.itobyinfotech.com",
       "description": "Instant Digital Cash Memo & Retail Receipt Builder with direct WhatsApp PDF sharing.",
-      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." },
-      "offers": { "@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cashmemo.itobyinfotech.com" }
+      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." }
     },
     {
       "@type": "SoftwareApplication",
@@ -275,8 +268,7 @@ const jsonLdSaasProducts = {
       "operatingSystem": "Web Browser",
       "url": "https://calling.itobyinfotech.com",
       "description": "Conversational AI Voice Calling Agents for Restaurant Table Bookings & Insurance Renewal Reminders.",
-      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." },
-      "offers": { "@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://calling.itobyinfotech.com" }
+      "author": { "@type": "Organization", "name": "Itoby Infotech Pvt. Ltd." }
     }
   ]
 };
@@ -289,10 +281,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} font-sans`} suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="xGvhsBlP0jK8nOcsUSrBBDy19jI3xN1lQff_vQLkF58" />
-        <meta name="p:domain_verify" content="1a7ed9f5d3e232f62e3dd027cc97c7e5" />
         <link rel="preconnect" href="https://uvpxfbucgcpsjwahmvjy.supabase.co" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Itoby Infotech Blog RSS"
+          href="https://www.itobyinfotech.com/rss.xml"
+        />
         
         {/* Organization, LocalBusiness & Website JSON-LD */}
         <script

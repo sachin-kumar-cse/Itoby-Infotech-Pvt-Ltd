@@ -3,13 +3,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import ReactMarkdown from "react-markdown";
 import { Calendar, Clock, ArrowLeft, Share2, Linkedin, Twitter, Facebook, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { generateBlogJsonLd, generateBreadcrumbJsonLd } from "@/hooks/useBlogSEO";
 
 interface BlogPostData {
   id: string;
@@ -91,14 +92,26 @@ export default function BlogPostClient({ slug }: { slug: string }) {
     );
   }
 
-  const breadcrumbJsonLd = generateBreadcrumbJsonLd(post);
+  const normalizeInternalHref = (href?: string) => {
+    if (!href) return "#";
+    let clean = href
+      .replace("https://www.itobyinfotech.com", "")
+      .replace("https://itobyinfotech.com", "");
+    const linkRewrites: Record<string, string> = {
+      "/services/saas-development": "/services/saas-development-company",
+      "/services/custom-software-development": "/services/software-solutions",
+      "/services/web-development-company": "/services/web-design",
+      "/services/mobile-app-development": "/services/mobile-app",
+    };
+    return linkRewrites[clean] || href;
+  };
+
+  const isHtmlContent = /^\s*<(?:p|h[1-6]|div|section|article|ul|ol|blockquote)\b/i.test(
+    post.content
+  );
 
   return (
     <>
-      {breadcrumbJsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      )}
-
       {/* Hero */}
       <section className="pt-32 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.1),transparent_50%)]" />
@@ -149,11 +162,14 @@ export default function BlogPostClient({ slug }: { slug: string }) {
         className="container-wide mb-12"
       >
         <div className="max-w-4xl mx-auto">
-          <div className="aspect-[2/1] rounded-2xl overflow-hidden">
-            <img 
-              src={post.image} 
+          <div className="relative aspect-[2/1] rounded-2xl overflow-hidden">
+            <Image
+              src={post.image}
               alt={post.title}
-              className="w-full h-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="object-cover"
             />
           </div>
         </div>
@@ -166,16 +182,47 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             <div className="grid lg:grid-cols-[1fr_280px] gap-8 lg:gap-12">
               {/* Main Content */}
               <motion.article
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
                 className="prose prose-lg dark:prose-invert max-w-none
                   prose-headings:font-display prose-headings:font-bold
                   prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
                   prose-p:text-muted-foreground prose-p:leading-relaxed
                   prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
+              >
+                {isHtmlContent ? (
+                  <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                ) : (
+                  <ReactMarkdown
+                    components={{
+                      h1: ({ children }) => {
+                        const text = String(children).trim();
+                        if (text.toLowerCase() === post.title.trim().toLowerCase()) {
+                          return null;
+                        }
+                        return <h2>{children}</h2>;
+                      },
+                      a: ({ href, children }) => {
+                        const resolved = normalizeInternalHref(href);
+                        const isInternal =
+                          resolved.startsWith("/") ||
+                          resolved.startsWith("https://www.itobyinfotech.com");
+                        if (isInternal) {
+                          const path = resolved.replace("https://www.itobyinfotech.com", "") || "/";
+                          return <Link href={path}>{children}</Link>;
+                        }
+                        return (
+                          <a href={resolved} target="_blank" rel="noopener noreferrer">
+                            {children}
+                          </a>
+                        );
+                      },
+                    }}
+                  >
+                    {post.content}
+                  </ReactMarkdown>
+                )}
+              </motion.article>
 
               {/* Sidebar */}
               <aside className="space-y-6 order-first lg:order-last">
@@ -239,11 +286,13 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                   href={`/blog/${relPost.slug}`}
                   className="group block rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/50 transition-all"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
                       src={relPost.image}
                       alt={relPost.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
                   <div className="p-6">

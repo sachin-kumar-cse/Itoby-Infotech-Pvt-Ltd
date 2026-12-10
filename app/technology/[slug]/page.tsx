@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { technologyList } from "@/data/technologyData";
+import { buildPageMetadata } from "@/lib/seo";
 import TechClient from "./TechClient";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-const baseUrl = "https://www.itobyinfotech.com";
 
 export async function generateStaticParams() {
   return technologyList.map((t) => ({ slug: t.slug }));
@@ -23,29 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const canonicalUrl = `${baseUrl}/technology/${slug}`;
-  const title = tech.seoTitle || tech.title || `${tech.name} Development Services | Itoby Infotech`;
+  const title = tech.seoTitle || tech.title || `${tech.name} Development Services`;
   const description = tech.metaDescription || tech.heroDescription;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: "Itoby Infotech",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+    path: `/technology/${slug}`,
+  });
 }
 
 export default async function TechnologyPage({ params }: Props) {

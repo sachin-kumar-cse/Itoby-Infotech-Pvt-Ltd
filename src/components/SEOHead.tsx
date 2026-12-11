@@ -11,7 +11,7 @@ interface SEOHeadProps {
 }
 
 const SITE_URL = "https://www.itobyinfotech.com";
-const DEFAULT_IMAGE = "https://www.itobyinfotech.com/images/logo.png";
+const DEFAULT_IMAGE = "https://www.itobyinfotech.com/images/itoby-brand-logo.png";
 const BRAND_TAGLINE = "Itoby Infotech Pvt Ltd (IIPL) - Global Digital Agency & SaaS Lab";
 
 export const SEOHead = ({

@@ -34,7 +34,7 @@ const Index = () => {
           name: "Itoby Infotech Pvt Ltd (IIPL)",
           alternateName: ["IIPL", "Itoby Infotech", "Itoby Infotech Private Limited"],
           url: "https://www.itobyinfotech.com",
-          logo: "https://www.itobyinfotech.com/images/logo.png",
+          logo: "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
           description: "Global digital agency & SaaS software builder behind IIPL Lead, IIPL Renting, IIPL Billing, IIPL Cashmemo and IIPL Calling AI voice agents.",
           foundingDate: "2017",
           areaServed: ["IN", "US", "CA", "AU", "AE", "GB"],

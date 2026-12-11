@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import JobDetailsClient from "./JobDetailsClient";
 import { supabase } from "@/integrations/supabase/client";
 import { getJobSlug, getJobInternalId, isValidUuid, JOB_SLUG_MAP } from "@/data/jobHelpers";
@@ -11,8 +11,10 @@ interface Props {
 }
 
 async function resolveJobDetails(id: string) {
-  const internalId = getJobInternalId(id);
-  const targetId = isValidUuid(internalId) ? internalId : isValidUuid(id) ? id : null;
+  const mappedSlug = JOB_SLUG_MAP[id];
+  const lookupId = mappedSlug ?? id;
+  const internalId = getJobInternalId(lookupId);
+  const targetId = isValidUuid(internalId) ? internalId : isValidUuid(lookupId) ? lookupId : null;
 
   let job = null;
   if (targetId) {
@@ -28,13 +30,15 @@ async function resolveJobDetails(id: string) {
     }
   }
 
-  const slug = getJobSlug({ id: job ? internalId : id, title: job?.title });
-  const localJob = getJobById(slug) || getJobById(id);
+  const slug = getJobSlug({ id: job ? internalId : lookupId, title: job?.title });
+  const localJob = getJobById(slug) || getJobById(lookupId);
+  const found = Boolean(job || localJob || lookupId === "ui-ux-designer");
 
   return {
+    found,
     internalId,
     slug,
-    title: job?.title || localJob?.title || "Career Opportunity",
+    title: job?.title || localJob?.title || (lookupId === "ui-ux-designer" ? "UI/UX Designer" : "Career Opportunity"),
     description:
       job?.description ||
       localJob?.description ||
@@ -46,11 +50,13 @@ async function resolveJobDetails(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  if (JOB_SLUG_MAP[id]) {
-    return redirect(`/careers/${JOB_SLUG_MAP[id]}`);
-  }
-
   const resolved = await resolveJobDetails(id);
+
+  if (!resolved.found) {
+    return {
+      title: "Career Position Not Found | Itoby Infotech",
+    };
+  }
 
   return buildPageMetadata({
     title: `${resolved.title} Careers`,
@@ -67,6 +73,10 @@ export default async function JobDetailsPage({ params }: Props) {
   }
 
   const resolved = await resolveJobDetails(id);
+  if (!resolved.found) {
+    notFound();
+  }
+
   const validThroughDate = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000)
     .toISOString()
     .split("T")[0];

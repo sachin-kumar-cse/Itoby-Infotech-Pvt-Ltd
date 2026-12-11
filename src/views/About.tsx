@@ -62,7 +62,7 @@ const About = () => {
           "@type": "Organization",
           name: "Itoby Infotech Private Limited",
           url: "https://www.itobyinfotech.com/about",
-          logo: "https://www.itobyinfotech.com/images/logo.png",
+          logo: "https://www.itobyinfotech.com/images/itoby-brand-logo.png",
           description: "Itoby Infotech Private Limited is an India-based technology and software development company incorporated in 2017.",
           foundingDate: "2017",
           address: {

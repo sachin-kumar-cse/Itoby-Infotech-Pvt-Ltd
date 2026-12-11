@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import BlogPostClient from "./BlogPostClient";
 import { fallbackBlogs } from "@/data/blogsData";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,11 +36,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPost(slug);
 
-  const title = post?.title || `${slug.replace(/-/g, " ")} - Blog`;
-  const fullTitle = `${title} | Itoby Infotech`;
-  const description = post?.excerpt || "Read this article on Itoby Infotech's official tech blog.";
+  if (!post) {
+    return {
+      title: "Article Not Found | Itoby Infotech",
+    };
+  }
+
+  const fullTitle = `${post.title} | Itoby Infotech`;
+  const description = post.excerpt || "Read this article on Itoby Infotech's official tech blog.";
   const canonicalUrl = `https://www.itobyinfotech.com/blog/${slug}`;
-  const ogImage = post?.image
+  const ogImage = post.image
     ? post.image.startsWith("http")
       ? post.image
       : `https://www.itobyinfotech.com${post.image}`
@@ -54,9 +60,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonicalUrl,
       siteName: "Itoby Infotech",
       type: "article",
-      ...(post?.created_at ? { publishedTime: post.created_at } : {}),
-      ...(post?.updated_at ? { modifiedTime: post.updated_at } : {}),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      ...(post.created_at ? { publishedTime: post.created_at } : {}),
+      ...(post.updated_at ? { modifiedTime: post.updated_at } : {}),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -74,8 +80,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getBlogPost(slug);
-  const blogJsonLd = post ? generateBlogJsonLd(post) : null;
-  const breadcrumbJsonLd = post ? generateBreadcrumbJsonLd(post) : null;
+  if (!post) {
+    notFound();
+  }
+
+  const blogJsonLd = generateBlogJsonLd(post);
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd(post);
 
   return (
     <>

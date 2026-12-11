@@ -1,12 +1,25 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+function redirectToCanonical(request: NextRequest, targetPath: string, status: 301 | 308 = 301) {
+  const host = request.headers.get('host') || '';
+  const url = request.nextUrl.clone();
+  url.pathname = targetPath;
+  if (host === 'itobyinfotech.com' || host === 'www.itobyinfotech.com') {
+    url.protocol = 'https';
+    url.host = 'www.itobyinfotech.com';
+    url.port = '';
+  }
+  return NextResponse.redirect(url, { status });
+}
+
 export function middleware(request: NextRequest) {
   const host = request.headers.get('host') || '';
   const proto = request.headers.get('x-forwarded-proto') || 'https';
   const pathname = request.nextUrl.pathname;
+  const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
 
-  // 301 Redirect legacy job UUIDs to SEO slugs
+  // 301 Redirect legacy job UUIDs to SEO slugs (single-hop even with trailing slash or non-www)
   const legacyJobSlugs: Record<string, string> = {
     '944ab032-029a-4258-b9fb-47d4114fcdbd': 'ui-ux-designer',
     'b9874691-759d-4849-a25b-b243ab71aef4': 'senior-full-stack-developer',
@@ -16,36 +29,34 @@ export function middleware(request: NextRequest) {
     '67c55a7e-1355-4949-9497-0f1677f854a2': 'devops-engineer',
   };
 
-  if (pathname.startsWith('/careers/')) {
-    const jobParam = pathname.replace('/careers/', '');
+  if (normalizedPath.startsWith('/careers/')) {
+    const jobParam = normalizedPath.slice('/careers/'.length);
     if (legacyJobSlugs[jobParam]) {
-      const url = request.nextUrl.clone();
-      url.pathname = `/careers/${legacyJobSlugs[jobParam]}`;
-      return NextResponse.redirect(url, { status: 301 });
+      return redirectToCanonical(request, `/careers/${legacyJobSlugs[jobParam]}`, 301);
     }
   }
 
   // 301 Redirect /about-us to /about
-  if (pathname === '/about-us' || pathname.startsWith('/about-us/')) {
-    return NextResponse.redirect('https://www.itobyinfotech.com/about', { status: 301 });
+  if (normalizedPath === '/about-us' || normalizedPath.startsWith('/about-us/')) {
+    return redirectToCanonical(request, '/about', 301);
   }
 
   // 301 Redirect /home to root homepage /
-  if (pathname === '/home' || pathname.startsWith('/home/')) {
-    return NextResponse.redirect('https://www.itobyinfotech.com/', { status: 301 });
+  if (normalizedPath === '/home' || normalizedPath.startsWith('/home/')) {
+    return redirectToCanonical(request, '/', 301);
   }
 
-  // 301 Redirects for removed portfolio projects with relevant replacements
-  const portfolioRedirects: Record<string, string> = {
+  // 301 Redirects for removed portfolio projects & duplicate service slugs in a single hop
+  const legacyRedirects: Record<string, string> = {
     '/portfolio/luxe-fashion': '/portfolio/easy2buy',
     '/portfolio/b2b-saas': '/portfolio/lead-itoby',
+    '/services/custom-software-development': '/services/software-solutions',
+    '/services/mobile-app-development': '/services/mobile-app',
+    '/services/web-development-company': '/services/web-design',
   };
 
-  const normalizedPath = pathname.replace(/\/$/, '');
-  if (portfolioRedirects[normalizedPath]) {
-    const url = request.nextUrl.clone();
-    url.pathname = portfolioRedirects[normalizedPath];
-    return NextResponse.redirect(url, { status: 301 });
+  if (legacyRedirects[normalizedPath]) {
+    return redirectToCanonical(request, legacyRedirects[normalizedPath], 301);
   }
 
   // 410 Gone for removed fictional portfolio projects with no direct replacement

@@ -289,7 +289,7 @@ export default function RootLayout({
           title="Itoby Infotech Blog RSS"
           href="https://www.itobyinfotech.com/rss.xml"
         />
-        
+
         {/* Organization, LocalBusiness & Website JSON-LD */}
         <script
           type="application/ld+json"

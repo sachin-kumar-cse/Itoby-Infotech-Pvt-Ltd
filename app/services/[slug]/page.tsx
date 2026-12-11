@@ -25,8 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+const REDIRECTED_SERVICE_SLUGS = new Set([
+  "custom-software-development",
+  "mobile-app-development",
+  "web-development-company",
+]);
+
 export async function generateStaticParams() {
-  return detailedServicesList.map((s) => ({ slug: s.slug }));
+  return detailedServicesList
+    .filter((s) => !REDIRECTED_SERVICE_SLUGS.has(s.slug))
+    .map((s) => ({ slug: s.slug }));
 }
 
 export default async function ServiceSlugPage({ params }: Props) {

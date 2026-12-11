@@ -94,7 +94,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
 
   const normalizeInternalHref = (href?: string) => {
     if (!href) return "#";
-    let clean = href
+    const clean = href
       .replace("https://www.itobyinfotech.com", "")
       .replace("https://itobyinfotech.com", "");
     const linkRewrites: Record<string, string> = {

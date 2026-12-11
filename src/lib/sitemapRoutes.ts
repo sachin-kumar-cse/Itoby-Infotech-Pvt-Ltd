@@ -143,11 +143,21 @@ export function getSitemapRoutes(): SitemapRoute[] {
     lastModified: careerLastModified,
   }));
 
+const DUPLICATE_SERVICE_SLUGS = new Set([
+  "custom-software-development",
+  "mobile-app-development",
+  "web-development-company",
+]);
+
   return [
     ...staticRoutes,
     ...dynamicRoutes("products", "src/data/productsData.ts", productsList.map((p) => p.slug)),
     ...dynamicRoutes("case-studies", "src/data/caseStudiesData.ts", caseStudiesList.map((cs) => cs.slug)),
-    ...dynamicRoutes("services", "src/data/servicesData.ts", detailedServicesList.map((s) => s.slug)),
+    ...dynamicRoutes(
+      "services",
+      "src/data/servicesData.ts",
+      detailedServicesList.map((s) => s.slug).filter((slug) => !DUPLICATE_SERVICE_SLUGS.has(slug))
+    ),
     ...blogRoutes,
     ...dynamicRoutes("industries", "src/data/industriesData.ts", industriesList.map((i) => i.slug)),
     ...dynamicRoutes("technology", "src/data/technologyData.ts", technologyList.map((t) => t.slug)),

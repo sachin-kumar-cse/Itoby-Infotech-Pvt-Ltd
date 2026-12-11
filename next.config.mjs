@@ -124,6 +124,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/services/custom-software-development',
+        destination: '/services/software-solutions',
+        permanent: true,
+      },
+      {
+        source: '/services/mobile-app-development',
+        destination: '/services/mobile-app',
+        permanent: true,
+      },
+      {
+        source: '/services/web-development-company',
+        destination: '/services/web-design',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           {

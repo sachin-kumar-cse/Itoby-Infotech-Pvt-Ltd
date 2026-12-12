@@ -1,380 +1,254 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import Link from "next/link";
-import { Floating3DBubbles } from "@/components/ui/floating-3d-bubbles";
-import { TechStack3DOrbit } from "@/components/ui/tech-stack-3d-orbit";
 import { TechArchitectureModal } from "@/components/ui/tech-architecture-modal";
-import { Button } from "@/components/ui/button";
-import {
-  Activity,
-  ArrowRight,
-  ArrowUpRight,
-  Bot,
-  Cloud,
-  Code2,
-  Cpu,
-  Database,
-  Globe,
-  Layers,
-  Server,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Workflow,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Workflow } from "lucide-react";
 
-type TechCategory = "Frontend" | "Backend" | "AI" | "Cloud";
+type BrandIconComponent = ({ className }: { className?: string }) => JSX.Element;
 
-interface TechItem {
+const NextJsMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M9 16V8l8.2 10.5M15 8v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const ReactMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" strokeWidth="1.4" />
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" stroke="currentColor" strokeWidth="1.4" />
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" stroke="currentColor" strokeWidth="1.4" />
+  </svg>
+);
+
+const FlutterMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M13.8 3L5 11.8l2.7 2.7L19.2 3h-5.4zM13.8 11.7l-4.6 4.6 4.6 4.7h5.4l-4.7-4.7 4.7-4.6h-5.4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+);
+
+const NodeJsMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 2.5L20.2 7.2v9.6L12 21.5 3.8 16.8V7.2L12 2.5z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M9.5 14.2V9.8l5 4.4V9.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const PythonMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M11.8 3.5c-3 0-3.3 1.4-3.3 2.8v2.2h6v1H7.2c-2.2 0-3.7 1.4-3.7 3.7v1.6c0 2.1 1.4 3.4 3.4 3.4h1.6v-2.4c0-1.6 1.2-2.8 2.9-2.8h4.2c1.4 0 2.4-1 2.4-2.4V6.4c0-1.7-1.3-2.9-3.5-2.9h-2.7z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    <path d="M12.2 20.5c3 0 3.3-1.4 3.3-2.8v-2.2h-6v-1h7.3c2.2 0 3.7-1.4 3.7-3.7V9.2c0-2.1-1.4-3.4-3.4-3.4h-1.6v2.4c0 1.6-1.2 2.8-2.9 2.8H8.4c-1.4 0-2.4 1-2.4 2.4v4.2c0 1.7 1.3 2.9 3.5 2.9h2.7z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+  </svg>
+);
+
+const PostgresMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <ellipse cx="12" cy="6.5" rx="7" ry="3" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M5 6.5v5.5c0 1.66 3.13 3 7 3s7-1.34 7-3V6.5" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M5 12v5.5c0 1.66 3.13 3 7 3s7-1.34 7-3V12" stroke="currentColor" strokeWidth="1.6" />
+  </svg>
+);
+
+const SupabaseMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M13.2 3L4.8 13.8h6.7L10.8 21l8.4-10.8h-6.7L13.2 3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+  </svg>
+);
+
+const OpenAIMark: BrandIconComponent = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6L12 3.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M12 7.2l4.2 2.4v4.8L12 16.8l-4.2-2.4V9.6L12 7.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+);
+
+interface StackEntry {
   name: string;
   slug: string;
-  category: TechCategory;
-  role: string;
-  spec: string;
-  metric: string;
-  icon: LucideIcon;
+  note: string;
+  Mark: BrandIconComponent;
 }
 
-const techStack: TechItem[] = [
-  {
-    name: "Next.js 15",
-    slug: "nextjs",
-    category: "Frontend",
-    role: "Edge SSR Framework",
-    spec: "App Router · Server Actions · Streaming SSR",
-    metric: "100 CWV",
-    icon: Globe,
-  },
-  {
-    name: "React 18",
-    slug: "react",
-    category: "Frontend",
-    role: "Interactive UI Engine",
-    spec: "Concurrent UI · Modular Design Systems",
-    metric: "60 FPS",
-    icon: Code2,
-  },
-  {
-    name: "Flutter",
-    slug: "flutter",
-    category: "Frontend",
-    role: "Native Cross-Platform",
-    spec: "Single Codebase iOS & Android Apps",
-    metric: "iOS + Android",
-    icon: Smartphone,
-  },
-  {
-    name: "Node.js",
-    slug: "nodejs",
-    category: "Backend",
-    role: "API & Microservices",
-    spec: "High-Concurrency REST & Webhook Runtimes",
-    metric: "< 40ms API",
-    icon: Server,
-  },
-  {
-    name: "Python",
-    slug: "python",
-    category: "Backend",
-    role: "AI & Data Pipelines",
-    spec: "FastAPI Backends · ML Inference Services",
-    metric: "Async ML",
-    icon: Cpu,
-  },
-  {
-    name: "PostgreSQL",
-    slug: "postgresql-development",
-    category: "Backend",
-    role: "Relational Core DB",
-    spec: "ACID Ledgers · pgvector Semantic Indexing",
-    metric: "ACID + Vector",
-    icon: Database,
-  },
-  {
-    name: "Supabase",
-    slug: "supabase-development",
-    category: "Cloud",
-    role: "Managed Cloud BaaS",
-    spec: "Zero-Trust RLS · Realtime WebSockets · Auth",
-    metric: "99.9% SLA",
-    icon: Cloud,
-  },
-  {
-    name: "OpenAI API",
-    slug: "openai-integration",
-    category: "AI",
-    role: "LLM & Voice Engines",
-    spec: "RAG Retrieval · Function Calling · Realtime Audio",
-    metric: "Streaming AI",
-    icon: Sparkles,
-  },
-  {
-    name: "AI Automation",
-    slug: "ai-automation",
-    category: "AI",
-    role: "Autonomous Workflows",
-    spec: "Multi-Agent Pipelines · CRM & Ops Triggers",
-    metric: "24/7 Agents",
-    icon: Bot,
-  },
-];
-
-interface PipelineLayer {
-  step: string;
-  title: string;
-  category: TechCategory;
-  stack: string;
-  sla: string;
-  icon: LucideIcon;
+interface StackGroup {
+  label: string;
+  summary: string;
+  items: StackEntry[];
 }
 
-const architecturePipeline: PipelineLayer[] = [
+const stackGroups: StackGroup[] = [
   {
-    step: "01",
-    title: "Edge & Client",
-    category: "Frontend",
-    stack: "Next.js · React · Flutter",
-    sla: "< 50ms TTFB",
-    icon: Layers,
+    label: "Frontend & Mobile",
+    summary: "Fast interfaces that score high in search and feel native on phones.",
+    items: [
+      {
+        name: "Next.js",
+        slug: "nextjs",
+        note: "App Router, SSR & static delivery",
+        Mark: NextJsMark,
+      },
+      {
+        name: "React",
+        slug: "react",
+        note: "Maintainable UI systems",
+        Mark: ReactMark,
+      },
+      {
+        name: "Flutter",
+        slug: "flutter",
+        note: "Shared iOS & Android builds",
+        Mark: FlutterMark,
+      },
+    ],
   },
   {
-    step: "02",
-    title: "AI Intelligence",
-    category: "AI",
-    stack: "OpenAI · RAG · Voice AI",
-    sla: "Autonomous Ops",
-    icon: Workflow,
+    label: "APIs & Databases",
+    summary: "Typed services and relational schemas built to hold up under real load.",
+    items: [
+      {
+        name: "Node.js",
+        slug: "nodejs",
+        note: "REST APIs, webhooks & queues",
+        Mark: NodeJsMark,
+      },
+      {
+        name: "Python",
+        slug: "python",
+        note: "FastAPI services & data jobs",
+        Mark: PythonMark,
+      },
+      {
+        name: "PostgreSQL",
+        slug: "postgresql-development",
+        note: "Relational ledgers & pgvector",
+        Mark: PostgresMark,
+      },
+    ],
   },
   {
-    step: "03",
-    title: "Core Runtimes",
-    category: "Backend",
-    stack: "Node.js · Python · PostgreSQL",
-    sla: "ACID + Async",
-    icon: Zap,
-  },
-  {
-    step: "04",
-    title: "Cloud Security",
-    category: "Cloud",
-    stack: "Supabase RLS · Edge CDN",
-    sla: "Zero-Trust 99.9%",
-    icon: ShieldCheck,
+    label: "Cloud & AI",
+    summary: "Row-level data isolation paired with practical AI workflows.",
+    items: [
+      {
+        name: "Supabase",
+        slug: "supabase-development",
+        note: "Auth, RLS policies & realtime",
+        Mark: SupabaseMark,
+      },
+      {
+        name: "OpenAI API",
+        slug: "openai-integration",
+        note: "RAG search & tool calling",
+        Mark: OpenAIMark,
+      },
+      {
+        name: "AI Automation",
+        slug: "ai-automation",
+        note: "Voice agents & ops pipelines",
+        Mark: ({ className }) => <Workflow className={className} />,
+      },
+    ],
   },
 ];
-
-const categoryBadgeStyles: Record<TechCategory, string> = {
-  Frontend: "bg-primary/10 text-primary border-primary/25",
-  Backend: "bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border-indigo-500/25",
-  AI: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25",
-  Cloud: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25",
-};
 
 export const TechStackSection = () => {
-  const [activeCategory, setActiveCategory] = useState<"All" | TechCategory>("All");
   const [isArchOpen, setIsArchOpen] = useState(false);
 
-  const categories: ("All" | TechCategory)[] = [
-    "All",
-    "Frontend",
-    "Backend",
-    "AI",
-    "Cloud",
-  ];
-
-  const filteredTech =
-    activeCategory === "All"
-      ? techStack
-      : techStack.filter((tech) => tech.category === activeCategory);
-
   return (
-    <section className="section-padding bg-background dark:bg-[#161616] relative overflow-hidden">
-      <div className="absolute inset-0 bg-card/15 pointer-events-none" />
+    <section className="section-padding bg-background dark:bg-[#161616] border-t border-border/60 dark:border-white/[0.06] relative">
       <TechArchitectureModal
         isOpen={isArchOpen}
         onClose={() => setIsArchOpen(false)}
       />
-      <Floating3DBubbles count={16} />
-      <TechStack3DOrbit />
 
-      <div className="container-wide relative z-10 px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12"
-        >
-          <div className="max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
-            <span className="inline-flex items-center gap-2 text-primary font-semibold uppercase tracking-wider text-xs sm:text-sm">
-              <Cpu className="w-3.5 h-3.5" />
-              Production Stack Architecture
+      <div className="container-wide px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Sticky Editorial Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5 lg:sticky lg:top-28 space-y-5"
+          >
+            <span className="inline-block text-xs font-mono uppercase tracking-[0.18em] text-primary">
+              Engineering Stack
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2.5 mb-3">
-              Engineering <span className="gradient-text">Tech Stack</span>
+
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.12] text-foreground">
+              Tools we trust in production.
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base lg:text-lg leading-relaxed">
-              Modular full-stack foundations engineered for sub-second speed, strict row-level security, and autonomous AI workflows.
+
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md">
+              We prefer proven, readable software over passing hype—choosing technologies that keep client products fast to ship and easy for your team to maintain years later.
             </p>
-          </div>
 
-          {/* Primary Blueprint CTA positioned prominently for fast inspection */}
-          <div className="flex justify-center lg:justify-end shrink-0">
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setIsArchOpen(true)}
-              className="w-full sm:w-auto h-auto py-3 px-5 rounded-2xl gap-2.5 border-primary/40 bg-card/60 backdrop-blur-md text-primary hover:bg-primary hover:text-primary-foreground shadow-lg shadow-primary/10 text-xs sm:text-sm font-semibold transition-all duration-300"
-            >
-              <Activity className="w-4 h-4 shrink-0" />
-              <span>Inspect System Architecture Blueprints</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Button>
-          </div>
-        </motion.div>
-
-        {/* Interactive 4-Layer Architecture Pipeline Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8 sm:mb-10">
-          {architecturePipeline.map((layer) => {
-            const LayerIcon = layer.icon;
-            const isLayerSelected = activeCategory === layer.category;
-            return (
+            <div className="pt-2">
               <button
-                key={layer.step}
                 type="button"
-                onClick={() =>
-                  setActiveCategory(isLayerSelected ? "All" : layer.category)
-                }
-                className={`group text-left p-3.5 sm:p-4 rounded-2xl border backdrop-blur-xl transition-all duration-300 cursor-pointer ${
-                  isLayerSelected
-                    ? "bg-primary/10 border-primary/50 shadow-lg shadow-primary/10"
-                    : "bg-card/60 dark:bg-[#1C1C1C]/80 border-border/70 dark:border-white/[0.08] hover:border-primary/35"
-                }`}
+                onClick={() => setIsArchOpen(true)}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary border-b border-border hover:border-primary pb-1.5 transition-colors cursor-pointer group"
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] font-bold text-primary tracking-wider">
-                    LAYER {layer.step}
-                  </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary/80 text-muted-foreground border border-border/50">
-                    {layer.sla}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-105 transition-transform">
-                    <LayerIcon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-display font-bold text-xs sm:text-sm text-foreground truncate">
-                      {layer.title}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground truncate">
-                      {layer.stack}
-                    </p>
-                  </div>
-                </div>
+                <span>Inspect system architecture blueprints</span>
+                <ArrowRight className="w-4 h-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
               </button>
-            );
-          })}
-        </div>
+            </div>
+          </motion.div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6 sm:mb-8">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              className={`px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 relative cursor-pointer ${
-                activeCategory === category
-                  ? "text-primary-foreground font-bold"
-                  : "text-muted-foreground hover:text-foreground bg-card/50 border border-border/60"
-              }`}
-            >
-              {activeCategory === category && (
-                <motion.div
-                  layoutId="activeTechTab"
-                  className="absolute inset-0 bg-primary rounded-full -z-10"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              {category === "All" ? `All Stack (${techStack.length})` : category}
-            </button>
-          ))}
-        </div>
+          {/* Right Discipline Matrix */}
+          <div className="lg:col-span-7 divide-y divide-border/70 dark:divide-white/[0.08] border-y border-border/70 dark:border-white/[0.08]">
+            {stackGroups.map((group, groupIndex) => (
+              <motion.div
+                key={group.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: groupIndex * 0.06 }}
+                className="py-7 sm:py-8 first:pt-6 last:pb-6"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-5">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground/90 font-semibold">
+                    {group.label}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {group.summary}
+                  </p>
+                </div>
 
-        {/* Modern Tech Specification Bento Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredTech.map((tech) => {
-              const Icon = tech.icon;
-              return (
-                <motion.div
-                  key={tech.slug}
-                  layout
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.25 }}
-                  whileHover={{ y: -4 }}
-                >
-                  <Link
-                    href={`/technology/${tech.slug}`}
-                    className="group relative flex flex-col justify-between h-full p-5 sm:p-6 rounded-2xl bg-card/85 dark:bg-[#1C1C1C]/90 backdrop-blur-xl border border-border/80 dark:border-white/[0.08] hover:border-primary/50 hover:shadow-[0_18px_40px_hsl(var(--primary)/0.14)] transition-all duration-300 overflow-hidden"
-                  >
-                    {/* Subtle Corner Radial Spotlight on Hover */}
-                    <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                    {/* Top Row: Icon + Layer Badge + Arrow */}
-                    <div className="flex items-start justify-between gap-3 mb-4 relative z-10">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300 shadow-sm">
-                          <Icon className="w-5 h-5" />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                  {group.items.map((tech) => {
+                    const Mark = tech.Mark;
+                    return (
+                      <Link
+                        key={tech.slug}
+                        href={`/technology/${tech.slug}`}
+                        className="group flex flex-col justify-between p-4 rounded-xl bg-card/50 dark:bg-[#1B1B1E] border border-border/70 dark:border-white/[0.08] hover:border-primary/50 hover:bg-card dark:hover:bg-[#202026] transition-colors duration-200"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-foreground/85 group-hover:text-primary transition-colors">
+                            <Mark className="w-5 h-5" />
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/60 opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all duration-200" />
                         </div>
-                        <div className="min-w-0">
-                          <h3 className="font-display font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors truncate">
+
+                        <div>
+                          <p className="font-display font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                             {tech.name}
-                          </h3>
-                          <p className="text-xs font-medium text-muted-foreground truncate">
-                            {tech.role}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
+                            {tech.note}
                           </p>
                         </div>
-                      </div>
-
-                      <div className="w-8 h-8 rounded-full border border-border/70 dark:border-white/10 flex items-center justify-center text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:rotate-45 transition-all duration-300 shrink-0">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    {/* Middle Spec Summary */}
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4 relative z-10">
-                      {tech.spec}
-                    </p>
-
-                    {/* Footer Telemetry Pill + Explore Label */}
-                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/50 dark:border-white/[0.06] relative z-10">
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${categoryBadgeStyles[tech.category]}`}
-                      >
-                        {tech.category}
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-foreground/80 group-hover:text-primary transition-colors">
-                        {tech.metric}
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

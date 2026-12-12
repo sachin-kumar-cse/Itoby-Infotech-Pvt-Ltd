@@ -67,6 +67,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/services/saas-development',
+        destination: '/services/saas-development-company',
+        permanent: true,
+      },
+      {
         source: '/services/mobile-app-development',
         destination: '/services/mobile-app',
         permanent: true,
@@ -136,6 +141,11 @@ const nextConfig = {
       {
         source: '/services/web-development-company',
         destination: '/services/web-design',
+        permanent: true,
+      },
+      {
+        source: '/services/saas-development',
+        destination: '/services/saas-development-company',
         permanent: true,
       },
       {

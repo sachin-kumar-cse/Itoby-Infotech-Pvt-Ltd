@@ -493,7 +493,7 @@ export default function WebDesignClient() {
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-primary mb-3">Related Engineering & Technology Clusters:</p>
             <div className="flex flex-wrap gap-2.5">
-              <Link href="/services/custom-software-development" className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
+              <Link href="/services/software-solutions" className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
                 Custom Software Development
               </Link>
               <Link href="/services/saas-development-company" className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
@@ -509,7 +509,7 @@ export default function WebDesignClient() {
                 Next.js 15 Web Engineering
               </Link>
               <Link href="/technology/react" className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
-                React 19 Frontend
+                React 18 Frontend
               </Link>
               <Link href="/technology/nodejs" className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
                 Node.js Backend APIs
@@ -531,7 +531,7 @@ export default function WebDesignClient() {
                 <Link href="/blog/top-10-web-architecture-patterns-enterprise-saas" className="p-3 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
                   → Learn top 10 enterprise SaaS web architecture patterns
                 </Link>
-                <Link href="/services/mobile-app-development" className="p-3 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
+                <Link href="/services/mobile-app" className="p-3 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
                   → Discover cross-platform Mobile App Development Services
                 </Link>
               </div>

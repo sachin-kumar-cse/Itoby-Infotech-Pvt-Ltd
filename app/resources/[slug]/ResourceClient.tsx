@@ -135,7 +135,7 @@ export default function ResourceClient({ resource }: Props) {
                 → Next.js 15 App Router performance optimization guide
               </Link>
             )}
-            <Link href="/services/mobile-app-development" className="p-3.5 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
+            <Link href="/services/mobile-app" className="p-3.5 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
               → Discover cross-platform Mobile App Development Services
             </Link>
             <Link href="/install" className="p-3.5 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">

@@ -53,6 +53,7 @@ export function middleware(request: NextRequest) {
     '/services/custom-software-development': '/services/software-solutions',
     '/services/mobile-app-development': '/services/mobile-app',
     '/services/web-development-company': '/services/web-design',
+    '/services/saas-development': '/services/saas-development-company',
   };
 
   if (legacyRedirects[normalizedPath]) {

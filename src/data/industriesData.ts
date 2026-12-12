@@ -261,7 +261,7 @@ export const industriesList: IndustryData[] = [
     relatedServices: [
       { name: "Web Development Company", path: "/services/web-design" },
       { name: "Mobile App Development", path: "/services/mobile-app" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" }
+      { name: "Custom Software Development", path: "/services/software-solutions" }
     ],
     relatedCaseStudies: [
       { name: "Easy2Buy Shopping Platform", path: "/portfolio/easy2buy", description: "Omnichannel e-commerce and retail integration." }

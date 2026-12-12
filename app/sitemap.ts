@@ -4,6 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const revalidate = 3600;
 
+const REDIRECTED_BLOG_SLUGS = new Set([
+  "b2b-lead-generation-google-maps-scraping-ai-audits",
+]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticAndCatalog = getSitemapRoutes();
   const seenPaths = new Set(staticAndCatalog.map((r) => r.path));
@@ -17,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     if (!error && data) {
       for (const row of data) {
+        if (REDIRECTED_BLOG_SLUGS.has(row.slug)) continue;
         const path = `/blog/${row.slug}`;
         if (seenPaths.has(path)) continue;
         seenPaths.add(path);

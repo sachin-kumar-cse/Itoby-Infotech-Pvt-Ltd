@@ -43,8 +43,8 @@ const reportToGA = (metric: PerformanceMetric) => {
   }
 };
 
-const observePaint = (entryName: string, metricName: string) => {
-  if (typeof PerformanceObserver === "undefined") return;
+const observePaint = (entryName: string, metricName: string): PerformanceObserver | null => {
+  if (typeof PerformanceObserver === "undefined") return null;
 
   try {
     const observer = new PerformanceObserver((list) => {
@@ -63,8 +63,9 @@ const observePaint = (entryName: string, metricName: string) => {
     });
 
     observer.observe({ type: "paint", buffered: true });
-  } catch (e) {
-    // Observer not supported
+    return observer;
+  } catch {
+    return null;
   }
 };
 
@@ -72,8 +73,31 @@ export const usePerformanceMonitoring = () => {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    const observers: PerformanceObserver[] = [];
+
     // Observe Paint Timing (FCP)
-    observePaint("first-contentful-paint", "FCP");
+    const paintObserver = observePaint("first-contentful-paint", "FCP");
+    if (paintObserver) observers.push(paintObserver);
+
+    let clsValue = 0;
+    let clsReported = false;
+    const reportCls = () => {
+      if (clsReported) return;
+      clsReported = true;
+      const rating = getRating("CLS", clsValue);
+      const metric = { name: "CLS", value: clsValue, rating };
+      if (isDev) {
+        console.log(`[Perf] CLS: ${clsValue.toFixed(3)} (${rating})`);
+      }
+      reportToGA(metric);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        reportCls();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     // Observe LCP
     if (typeof PerformanceObserver !== "undefined") {
@@ -93,13 +117,13 @@ export const usePerformanceMonitoring = () => {
           }
         });
         lcpObserver.observe({ type: "largest-contentful-paint", buffered: true });
+        observers.push(lcpObserver);
       } catch {
         // LCP observer not supported
       }
 
-      // Observe CLS
+      // Observe CLS (accumulated cleanly and reported on page hide/unmount)
       try {
-        let clsValue = 0;
         const clsObserver = new PerformanceObserver((list) => {
           list.getEntries().forEach((entry) => {
             const layoutShift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
@@ -107,16 +131,9 @@ export const usePerformanceMonitoring = () => {
               clsValue += layoutShift.value;
             }
           });
-
-          const rating = getRating("CLS", clsValue);
-          const metric = { name: "CLS", value: clsValue, rating };
-
-          if (isDev) {
-            console.log(`[Perf] CLS: ${clsValue.toFixed(3)} (${rating})`);
-          }
-          reportToGA(metric);
         });
         clsObserver.observe({ type: "layout-shift", buffered: true });
+        observers.push(clsObserver);
       } catch {
         // Layout-shift observer not supported
       }
@@ -137,6 +154,7 @@ export const usePerformanceMonitoring = () => {
           });
         });
         fidObserver.observe({ type: "first-input", buffered: true });
+        observers.push(fidObserver);
       } catch {
         // First-input observer not supported
       }
@@ -158,5 +176,10 @@ export const usePerformanceMonitoring = () => {
         }
       }
     }
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      observers.forEach((observer) => observer.disconnect());
+    };
   }, []);
 };

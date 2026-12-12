@@ -5,6 +5,10 @@ import { SITE_URL } from "@/lib/seo";
 
 export const revalidate = 3600;
 
+const REDIRECTED_BLOG_SLUGS = new Set([
+  "b2b-lead-generation-google-maps-scraping-ai-audits",
+]);
+
 function escapeXml(str: string): string {
   return str
     .replace(/&/g, "&amp;")
@@ -37,6 +41,7 @@ export async function GET() {
 
     if (!error && data) {
       for (const row of data) {
+        if (REDIRECTED_BLOG_SLUGS.has(row.slug)) continue;
         postsBySlug.set(row.slug, {
           slug: row.slug,
           title: row.title,

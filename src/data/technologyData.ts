@@ -293,7 +293,7 @@ export const technologyList: TechnologyData[] = [
     ],
     relatedServices: [
       { name: "Mobile App Development", path: "/services/mobile-app" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" }
+      { name: "Custom Software Development", path: "/services/software-solutions" }
     ],
     relatedIndustries: [
       { name: "Software for Healthcare", path: "/industries/healthcare" },
@@ -614,7 +614,7 @@ export const technologyList: TechnologyData[] = [
     relatedServices: [
       { name: "AI Development Company", path: "/services/ai-development-company" },
       { name: "AI Agent Development Company", path: "/services/ai-agent-development" },
-      { name: "Custom Software Development", path: "/services/custom-software-development" }
+      { name: "Custom Software Development", path: "/services/software-solutions" }
     ],
     relatedIndustries: [
       { name: "Software for Healthcare", path: "/industries/healthcare" },

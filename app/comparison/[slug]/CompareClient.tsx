@@ -128,7 +128,7 @@ export default function CompareClient({ comparison }: Props) {
           <p className="text-xs font-bold uppercase tracking-wider text-primary">Related Engineering Guides & Services:</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             {comparison.slug === "flutter-vs-react-native" && (
-              <Link href="/services/mobile-app-development" className="p-3.5 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
+              <Link href="/services/mobile-app" className="p-3.5 rounded-xl bg-card border border-border/60 hover:border-primary text-foreground hover:text-primary transition-all font-medium">
                 → Discover cross-platform Mobile App Development Services for iOS & Android
               </Link>
             )}

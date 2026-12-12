@@ -402,7 +402,7 @@ export default function ServicesSlugClient({ slug }: { slug: string }) {
                 ))
               ) : (
                 <>
-                  <Link href="/services/custom-software-development" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
+                  <Link href="/services/software-solutions" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
                     Custom Software Development
                   </Link>
                   <Link href="/services/erp-development" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-card border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">

@@ -94,9 +94,10 @@ export default function BlogPostClient({ slug }: { slug: string }) {
 
   const normalizeInternalHref = (href?: string) => {
     if (!href) return "#";
-    const clean = href
-      .replace("https://www.itobyinfotech.com", "")
-      .replace("https://itobyinfotech.com", "");
+    const clean =
+      href
+        .replace(/^https?:\/\/(www\.)?itobyinfotech\.com/i, "")
+        .replace(/\/$/, "") || "/";
     const linkRewrites: Record<string, string> = {
       "/services/saas-development": "/services/saas-development-company",
       "/services/custom-software-development": "/services/software-solutions",
@@ -105,6 +106,11 @@ export default function BlogPostClient({ slug }: { slug: string }) {
     };
     return linkRewrites[clean] || href;
   };
+
+  const sanitizeHtmlContent = (html: string) =>
+    html
+      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+      .replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 
   const isHtmlContent = /^\s*<(?:p|h[1-6]|div|section|article|ul|ol|blockquote)\b/i.test(
     post.content
@@ -164,7 +170,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
         <div className="max-w-4xl mx-auto">
           <div className="relative aspect-[2/1] rounded-2xl overflow-hidden">
             <Image
-              src={post.image}
+              src={post.image || "/images/og-default.png"}
               alt={post.title}
               fill
               priority
@@ -191,7 +197,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                   prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
               >
                 {isHtmlContent ? (
-                  <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtmlContent(post.content) }} />
                 ) : (
                   <ReactMarkdown
                     components={{
@@ -288,7 +294,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
-                      src={relPost.image}
+                      src={relPost.image || "/images/og-default.png"}
                       alt={relPost.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

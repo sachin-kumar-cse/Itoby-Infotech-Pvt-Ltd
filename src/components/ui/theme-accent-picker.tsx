@@ -52,7 +52,7 @@ export const ThemeAccentPicker = () => {
                 </button>
               </div>
 
-              {/* 5 Executive Themes List */}
+              {/* Executive Themes List */}
               <div className="space-y-1.5">
                 {presets.map((preset) => {
                   const isSelected = activeAccent.id === preset.id;

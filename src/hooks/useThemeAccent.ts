@@ -21,7 +21,7 @@ export interface AccentPreset {
 }
 
 /**
- * 5 Curated Executive Themes for Itoby Infotech.
+ * 6 Curated Executive Themes for Itoby Infotech.
  * Tone-on-tone gradient pairs and matched glowing ambient layers
  * ensure 100% visual harmony with zero clashing or rainbow effects.
  * Royal Blue (#003BA1) is the permanent official brand anchor (Default).
@@ -101,6 +101,23 @@ export const ACCENT_PRESETS: AccentPreset[] = [
       hsl: "35 90% 34%",
       gradientEnd: "45 85% 30%",
       glowSecondary: "35 90% 34%",
+    },
+  },
+  {
+    id: "lime",
+    name: "Electric Lime",
+    hex: "#B8F625",
+    dark: {
+      hsl: "77.8 92.1% 55.5%", // exact #B8F625
+      gradientEnd: "77.8 92.1% 48%",
+      glowSecondary: "77.8 92.1% 62%",
+      foreground: "222 47% 11%", // Dark slate ink for AAA contrast on #B8F625
+    },
+    light: {
+      hsl: "77.8 92.1% 55.5%", // exact #B8F625
+      gradientEnd: "77.8 92.1% 48%",
+      glowSecondary: "77.8 92.1% 62%",
+      foreground: "222 47% 11%", // Dark slate ink for contrast on #B8F625 buttons
     },
   },
 ];
